@@ -67,6 +67,9 @@ SkillSwap/
 ├── next.config.mjs                 # Configuração do Next.js App Router
 ├── middleware.ts                   # Proteção Edge JWT para rotas privadas (/skills, /matches, /exchanges, /calendar)
 │
+├── docs/
+│   └── INTERACOES_IA.md            # Registro completo dos prompts e interações com a IA por fase
+│
 ├── prisma/
 │   ├── schema.prisma               # Modelagem das 6 tabelas e 4 enums no PostgreSQL
 │   └── seed.ts                     # População inicial: Felipe, Maria + 4 colegas, 10 skills e 5 trocas
@@ -226,3 +229,21 @@ Na tela **`/login`**, você pode clicar diretamente nos botões de **Acesso Ráp
 - `npm run db:studio` — Abre a interface visual do **Prisma Studio** para inspecionar as tabelas do PostgreSQL no navegador.
 - `npm run db:seed` — Restaura o banco de dados para o estado inicial de demonstração.
 - `npm run build && npm run start` — Compila e executa a aplicação em modo de produção (testando a pré-renderização `generateStaticParams` da Receita 21).
+
+---
+
+## 🤖 8. Registro de Interações com a IA (Prompts do Desenvolvimento)
+
+O desenvolvimento do **SkillSwap** foi conduzido de forma incremental com auxílio de Inteligência Artificial, estruturado a partir de um **prompt arquitetural inicial em 4 fases** seguido de refinamentos técnicos para aderência às **Receitas 13 a 23**, execução local e versionamento modular.
+
+| Etapa | Resumo do Prompt | Principais Entregas |
+| :--- | :--- | :--- |
+| **1. Prompt Inicial + Fase 1** | Especificação completa de arquitetura, paleta acadêmica, regra Felipe ↔ Maria, 6 estados, modelagem Prisma e entrega da Fase 1 | `package.json`, `docker-compose.yml`, `prisma/schema.prisma`, `prisma/seed.ts`, `src/lib/prisma.ts`, `validators.ts`, `layout.tsx`, `globals.css` |
+| **2. Fase 2** | Avanço para autenticação, shell visual e CRUD de habilidades | `src/lib/auth.ts`, `middleware.ts`, `actions/auth.ts`, `actions/skills.ts`, `Sidebar.tsx`, `Topbar.tsx`, `/`, `/login`, `/register`, `/skills` |
+| **3. Alinhamento Receitas 13–23** | Envio dos links oficiais das Receitas 13 a 23 para aderência estrita aos padrões do curso | `<Form>` de `next/form`, `await searchParams`, Route Handlers + consumo via `fetch()`, `generateStaticParams` e UI Streaming (`loading.tsx`) |
+| **4. Fase 3** | Avanço para o motor de compatibilidade e páginas de descoberta/perfil | `geolocation.ts` (Haversine), `matching.ts`, `GET /api/matches`, `GET /api/skills`, `/matches`, `/discover` e `/profiles/[id]` |
+| **5. Fase 4** | Avanço para o fluxo de trocas, avaliações e agenda acadêmica | `exchange-state.ts`, `google-calendar.ts`, `GET /api/calendar/[meetingId]/ics`, `actions/reviews.ts`, `actions/meetings.ts`, `/exchanges` e `/calendar` |
+| **6. Documentação & Execução** | Pedidos de comentários didáticos, README completo, execução local e commits separados por módulo | Ajustes de compatibilidade Next 15/React 19, porta Docker `5433`, `README.md` completo e histórico Git modularizado |
+
+📄 **Leia o registro completo (incluindo o prompt inicial na íntegra e cada etapa detalhada) em:** [`docs/INTERACOES_IA.md`](./docs/INTERACOES_IA.md)
+
