@@ -9,6 +9,7 @@ import {
   CheckCircle2,
   Loader2,
 } from "lucide-react";
+import InfoPopover from "@/components/ui/InfoPopover";
 
 const initialState: AuthActionState = {};
 
@@ -41,14 +42,12 @@ export default function RegisterForm() {
           lng: Number(position.coords.longitude.toFixed(6)),
         });
         setGeoStatus("success");
-        setGeoMessage(
-          "Coordenadas capturadas para cálculo de proximidade (Haversine)."
-        );
+        setGeoMessage("Localização capturada.");
       },
       () => {
         setGeoStatus("error");
         setGeoMessage(
-          "Permissão de localização negada. Você ainda pode se cadastrar normalmente informando sua cidade."
+          "Permissão negada. O cadastro funciona normalmente apenas com a cidade."
         );
       },
       { enableHighAccuracy: true, timeout: 8000 }
@@ -83,18 +82,11 @@ export default function RegisterForm() {
             required
             autoComplete="name"
             aria-invalid={Boolean(state.fieldErrors?.name)}
-            aria-describedby={
-              state.fieldErrors?.name ? "register-name-error" : undefined
-            }
             placeholder="Ex.: Ana Beatriz Costa"
             className="input-academic"
           />
           {state.fieldErrors?.name && (
-            <p
-              id="register-name-error"
-              role="alert"
-              className="text-xs text-danger-ink mt-1.5 font-medium"
-            >
+            <p role="alert" className="text-xs text-danger-ink mt-1.5 font-medium">
               {state.fieldErrors.name[0]}
             </p>
           )}
@@ -102,7 +94,7 @@ export default function RegisterForm() {
 
         <div>
           <label htmlFor="email" className="label-academic">
-            E-mail Institucional ou Pessoal
+            E-mail
           </label>
           <input
             id="email"
@@ -111,18 +103,11 @@ export default function RegisterForm() {
             required
             autoComplete="email"
             aria-invalid={Boolean(state.fieldErrors?.email)}
-            aria-describedby={
-              state.fieldErrors?.email ? "register-email-error" : undefined
-            }
             placeholder="ana.costa@ufrn.edu.br"
             className="input-academic"
           />
           {state.fieldErrors?.email && (
-            <p
-              id="register-email-error"
-              role="alert"
-              className="text-xs text-danger-ink mt-1.5 font-medium"
-            >
+            <p role="alert" className="text-xs text-danger-ink mt-1.5 font-medium">
               {state.fieldErrors.email[0]}
             </p>
           )}
@@ -132,7 +117,7 @@ export default function RegisterForm() {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label htmlFor="institutionOrArea" className="label-academic">
-            Curso / Área — Instituição
+            Curso / Instituição
           </label>
           <input
             id="institutionOrArea"
@@ -140,20 +125,11 @@ export default function RegisterForm() {
             type="text"
             required
             aria-invalid={Boolean(state.fieldErrors?.institutionOrArea)}
-            aria-describedby={
-              state.fieldErrors?.institutionOrArea
-                ? "register-inst-error"
-                : undefined
-            }
-            placeholder="Ex.: Ciência da Computação — UFRN"
+            placeholder="Ex.: Computação — UFRN"
             className="input-academic"
           />
           {state.fieldErrors?.institutionOrArea && (
-            <p
-              id="register-inst-error"
-              role="alert"
-              className="text-xs text-danger-ink mt-1.5 font-medium"
-            >
+            <p role="alert" className="text-xs text-danger-ink mt-1.5 font-medium">
               {state.fieldErrors.institutionOrArea[0]}
             </p>
           )}
@@ -170,18 +146,11 @@ export default function RegisterForm() {
             required
             autoComplete="address-level2"
             aria-invalid={Boolean(state.fieldErrors?.city)}
-            aria-describedby={
-              state.fieldErrors?.city ? "register-city-error" : undefined
-            }
             placeholder="Ex.: Natal, RN"
             className="input-academic"
           />
           {state.fieldErrors?.city && (
-            <p
-              id="register-city-error"
-              role="alert"
-              className="text-xs text-danger-ink mt-1.5 font-medium"
-            >
+            <p role="alert" className="text-xs text-danger-ink mt-1.5 font-medium">
               {state.fieldErrors.city[0]}
             </p>
           )}
@@ -189,9 +158,19 @@ export default function RegisterForm() {
       </div>
 
       <div>
-        <label htmlFor="password" className="label-academic">
-          Senha de Acesso
-        </label>
+        <div className="flex items-center gap-1.5 mb-1.5">
+          <label htmlFor="password" className="label-academic mb-0">
+            Senha
+          </label>
+          <InfoPopover
+            label="Requisitos da senha"
+            title="Segurança"
+            compact
+            align="left"
+          >
+            Mínimo de 6 caracteres para proteger sua credencial acadêmica.
+          </InfoPopover>
+        </div>
         <input
           id="password"
           name="password"
@@ -200,23 +179,11 @@ export default function RegisterForm() {
           minLength={6}
           autoComplete="new-password"
           aria-invalid={Boolean(state.fieldErrors?.password)}
-          aria-describedby={
-            state.fieldErrors?.password
-              ? "register-password-hint register-password-error"
-              : "register-password-hint"
-          }
           placeholder="••••••••"
           className="input-academic"
         />
-        <p id="register-password-hint" className="text-[11px] text-ink-muted mt-1">
-          Use ao menos 6 caracteres para proteger sua credencial acadêmica.
-        </p>
         {state.fieldErrors?.password && (
-          <p
-            id="register-password-error"
-            role="alert"
-            className="text-xs text-danger-ink mt-1 font-medium"
-          >
+          <p role="alert" className="text-xs text-danger-ink mt-1 font-medium">
             {state.fieldErrors.password[0]}
           </p>
         )}
@@ -224,52 +191,56 @@ export default function RegisterForm() {
 
       <div>
         <label htmlFor="bio" className="label-academic">
-          Resumo Acadêmico & Objetivos de Estudo (Opcional)
+          Resumo Acadêmico (Opcional)
         </label>
         <textarea
           id="bio"
           name="bio"
-          rows={3}
-          placeholder="Conte brevemente sobre sua área de pesquisa, projetos atuais e o que gostaria de trocar com colegas..."
+          rows={2}
+          placeholder="Área de pesquisa, projetos atuais e interesses..."
           className="input-academic resize-none leading-relaxed"
         />
         {state.fieldErrors?.bio && (
-          <p
-            role="alert"
-            className="text-xs text-danger-ink mt-1.5 font-medium"
-          >
+          <p role="alert" className="text-xs text-danger-ink mt-1.5 font-medium">
             {state.fieldErrors.bio[0]}
           </p>
         )}
       </div>
 
-      {/* Geolocalização Opcional para Bônus Haversine */}
-      <div className="p-4 rounded-2xl bg-stone/70 border border-edge space-y-2.5">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-          <div>
-            <span className="text-xs font-semibold text-ink block">
-              Proximidade para Encontros Presenciais (Opcional)
+      {/* Geolocalização Opcional Compacta com (i) */}
+      <div className="p-3.5 rounded-2xl bg-mist/70 border border-edge space-y-2">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-1.5 min-w-0">
+            <MapPin
+              className="w-4 h-4 text-brand-ink shrink-0"
+              aria-hidden="true"
+            />
+            <span className="text-xs font-semibold text-ink truncate">
+              Proximidade no campus (Opcional)
             </span>
-            <span className="text-[11px] text-ink-muted leading-relaxed block mt-0.5">
-              Permite priorizar colegas do mesmo campus ou cidade no algoritmo
-              de match.
-            </span>
+            <InfoPopover
+              label="Por que informar coordenadas"
+              title="Bônus Geográfico (Haversine)"
+              compact
+              align="left"
+            >
+              Suas coordenadas permitem priorizar colegas próximos para encontros
+              presenciais sem expor seu endereço exato.
+            </InfoPopover>
           </div>
+
           <button
             type="button"
             onClick={handleCaptureLocation}
             disabled={geoStatus === "loading"}
-            className="btn-secondary text-xs py-2 px-4 shrink-0"
+            className="btn-secondary text-xs py-1.5 px-3.5 shrink-0"
           >
             {geoStatus === "loading" ? (
               <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" />
             ) : (
-              <MapPin
-                className="w-3.5 h-3.5 text-terracotta-ink"
-                aria-hidden="true"
-              />
+              <MapPin className="w-3.5 h-3.5 text-brand-ink" aria-hidden="true" />
             )}
-            {coords ? "Atualizar Coordenadas" : "Capturar Localização"}
+            {coords ? "Atualizar GPS" : "Capturar GPS"}
           </button>
         </div>
 
@@ -278,7 +249,7 @@ export default function RegisterForm() {
 
         <div role="status" aria-live="polite">
           {geoStatus === "success" && coords && (
-            <p className="text-xs text-olive-ink font-medium flex items-center gap-1.5 tabular-nums">
+            <p className="text-xs text-sage-ink font-medium flex items-center gap-1.5 tabular-nums">
               <CheckCircle2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span>
                 {geoMessage} ({coords.lat}, {coords.lng})
@@ -287,7 +258,7 @@ export default function RegisterForm() {
           )}
 
           {geoStatus === "error" && (
-            <p className="text-xs text-ochre-ink flex items-center gap-1.5">
+            <p className="text-xs text-amber-ink flex items-center gap-1.5">
               <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span>{geoMessage}</span>
             </p>
@@ -295,15 +266,9 @@ export default function RegisterForm() {
         </div>
       </div>
 
-      <button
-        type="submit"
-        disabled={isPending}
-        className="btn-primary w-full mt-2"
-      >
+      <button type="submit" disabled={isPending} className="btn-primary w-full">
         <UserPlus className="w-4 h-4" aria-hidden="true" />
-        {isPending
-          ? "Criando Perfil Acadêmico..."
-          : "Concluir Cadastro e Configurar Competências"}
+        {isPending ? "Criando conta..." : "Concluir Cadastro"}
       </button>
     </form>
   );

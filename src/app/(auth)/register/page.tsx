@@ -16,7 +16,7 @@ export default function RegisterPage() {
           className="inline-flex items-center gap-2 min-h-[44px] px-3.5 py-2 rounded-full text-xs font-semibold text-ink-secondary hover:text-ink hover:bg-surface-hover transition-colors"
         >
           <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-          Voltar para a página institucional
+          Início
         </Link>
         <ThemeToggle />
       </header>
@@ -24,23 +24,22 @@ export default function RegisterPage() {
       <main
         id="main-content"
         tabIndex={-1}
-        className="flex-1 flex flex-col justify-center py-8 px-5 sm:px-6 focus:outline-none"
+        className="flex-1 flex flex-col justify-center py-6 px-5 sm:px-6 focus:outline-none"
       >
         <div className="max-w-xl w-full mx-auto space-y-6">
-          <div className="text-center space-y-2.5">
+          <div className="text-center space-y-2">
             <Link
               href="/"
               aria-label="Página inicial do SkillSwap"
-              className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-terracotta text-white shadow-xs mx-auto hover:bg-terracotta-hover transition-colors"
+              className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-brand text-white shadow-xs mx-auto hover:bg-brand-hover transition-colors"
             >
               <BookOpen className="w-5 h-5" aria-hidden="true" />
             </Link>
             <h1 className="text-2xl sm:text-3xl font-display font-bold text-ink pt-1">
-              Criar Credencial Acadêmica
+              Criar Conta Acadêmica
             </h1>
-            <p className="text-sm text-ink-secondary leading-relaxed">
-              Junte-se à comunidade de aprendizagem colaborativa e conecte-se
-              com mentores e colegas.
+            <p className="text-xs sm:text-sm text-ink-secondary">
+              Conecte-se com colegas para ensinar e aprender.
             </p>
           </div>
 
@@ -48,12 +47,12 @@ export default function RegisterPage() {
             <RegisterForm />
 
             <div className="mt-6 pt-5 border-t border-edge text-center text-xs text-ink-secondary">
-              Já possui uma conta cadastrada?{" "}
+              Já possui conta?{" "}
               <Link
                 href="/login"
-                className="font-semibold text-terracotta-ink hover:underline inline-flex items-center min-h-[36px]"
+                className="font-semibold text-brand-ink hover:underline inline-flex items-center min-h-[36px]"
               >
-                Fazer login na plataforma
+                Fazer login
               </Link>
             </div>
           </div>

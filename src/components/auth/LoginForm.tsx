@@ -10,6 +10,7 @@ import {
   Mail,
   CheckCircle2,
 } from "lucide-react";
+import InfoPopover from "@/components/ui/InfoPopover";
 
 const initialState: AuthActionState = {};
 
@@ -34,38 +35,39 @@ export default function LoginForm({ callbackUrl = "/matches" }: LoginFormProps) 
   const isMaria = email === "maria@skillswap.edu.br";
 
   return (
-    <div className="space-y-6">
-      {/* Seletor Rápido de Contas Acadêmicas do Seed */}
-      <div className="p-4 rounded-2xl bg-stone/70 border border-edge space-y-3">
-        <div className="flex items-center gap-2 text-xs font-semibold text-terracotta-ink">
-          <Sparkles className="w-4 h-4 shrink-0" aria-hidden="true" />
-          <span>Acesso Rápido de Demonstração (Seed Acadêmico)</span>
+    <div className="space-y-5">
+      {/* Seletor Rápido Compacto de Contas Demo */}
+      <div className="p-3.5 rounded-2xl bg-mist/70 border border-edge space-y-2.5">
+        <div className="flex items-center justify-between gap-2">
+          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-ink">
+            <Sparkles className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            Contas Demo
+          </span>
+          <InfoPopover
+            label="Informações sobre as contas demo"
+            title="Perfis de Teste (Seed)"
+            compact
+          >
+            Clique em um perfil para preencher e-mail e senha automaticamente:
+            Felipe (Python ↔ Inglês) e Maria (Inglês ↔ Python).
+          </InfoPopover>
         </div>
-        <p className="text-xs text-ink-secondary leading-relaxed">
-          Selecione um estudante para preencher automaticamente as credenciais:
-        </p>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-0.5">
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
           <button
             type="button"
             aria-pressed={isFelipe}
             onClick={() => fillDemoAccount("felipe@skillswap.edu.br")}
-            className={`text-left p-3 min-h-[56px] rounded-2xl border text-xs transition-all duration-200 ease-fluid flex items-start justify-between gap-2 ${
+            className={`text-left px-3.5 py-2.5 min-h-[48px] rounded-2xl border text-xs transition-all duration-200 ease-fluid flex items-center justify-between gap-2 ${
               isFelipe
-                ? "bg-surface border-terracotta ring-2 ring-terracotta/25 text-ink shadow-xs"
-                : "bg-surface/75 border-edge text-ink-secondary hover:bg-surface hover:border-edge-strong/60"
+                ? "bg-surface border-brand ring-2 ring-brand/20 text-ink shadow-xs font-semibold"
+                : "bg-surface/75 border-edge text-ink-secondary hover:bg-surface"
             }`}
           >
-            <div className="min-w-0">
-              <span className="font-semibold block text-ink">
-                Felipe Eduardo (UFRN)
-              </span>
-              <span className="text-[11px] text-ink-muted block mt-0.5">
-                Ensina Python • Aprende Inglês
-              </span>
-            </div>
+            <span className="truncate">Felipe Eduardo</span>
             {isFelipe && (
               <CheckCircle2
-                className="w-4 h-4 text-terracotta shrink-0 mt-0.5"
+                className="w-4 h-4 text-brand shrink-0"
                 aria-hidden="true"
               />
             )}
@@ -75,23 +77,16 @@ export default function LoginForm({ callbackUrl = "/matches" }: LoginFormProps) 
             type="button"
             aria-pressed={isMaria}
             onClick={() => fillDemoAccount("maria@skillswap.edu.br")}
-            className={`text-left p-3 min-h-[56px] rounded-2xl border text-xs transition-all duration-200 ease-fluid flex items-start justify-between gap-2 ${
+            className={`text-left px-3.5 py-2.5 min-h-[48px] rounded-2xl border text-xs transition-all duration-200 ease-fluid flex items-center justify-between gap-2 ${
               isMaria
-                ? "bg-surface border-terracotta ring-2 ring-terracotta/25 text-ink shadow-xs"
-                : "bg-surface/75 border-edge text-ink-secondary hover:bg-surface hover:border-edge-strong/60"
+                ? "bg-surface border-brand ring-2 ring-brand/20 text-ink shadow-xs font-semibold"
+                : "bg-surface/75 border-edge text-ink-secondary hover:bg-surface"
             }`}
           >
-            <div className="min-w-0">
-              <span className="font-semibold block text-ink">
-                Maria Clara (UFRN)
-              </span>
-              <span className="text-[11px] text-ink-muted block mt-0.5">
-                Ensina Inglês • Aprende Python
-              </span>
-            </div>
+            <span className="truncate">Maria Clara</span>
             {isMaria && (
               <CheckCircle2
-                className="w-4 h-4 text-terracotta shrink-0 mt-0.5"
+                className="w-4 h-4 text-brand shrink-0"
                 aria-hidden="true"
               />
             )}
@@ -118,7 +113,7 @@ export default function LoginForm({ callbackUrl = "/matches" }: LoginFormProps) 
 
         <div>
           <label htmlFor="email" className="label-academic">
-            E-mail Acadêmico ou Pessoal
+            E-mail
           </label>
           <div className="relative">
             <Mail
@@ -154,7 +149,7 @@ export default function LoginForm({ callbackUrl = "/matches" }: LoginFormProps) 
 
         <div>
           <label htmlFor="password" className="label-academic">
-            Senha de Acesso
+            Senha
           </label>
           <div className="relative">
             <Lock
@@ -196,7 +191,7 @@ export default function LoginForm({ callbackUrl = "/matches" }: LoginFormProps) 
           className="btn-primary w-full mt-2"
         >
           <LogIn className="w-4 h-4" aria-hidden="true" />
-          {isPending ? "Autenticando..." : "Entrar no Ambiente Acadêmico"}
+          {isPending ? "Entrando..." : "Entrar"}
         </button>
       </form>
     </div>
