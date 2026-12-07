@@ -9,6 +9,7 @@ import {
   CheckCircle2,
   Loader2,
 } from "lucide-react";
+import InfoPopover from "@/components/ui/InfoPopover";
 
 const initialState: AuthActionState = {};
 
@@ -41,14 +42,12 @@ export default function RegisterForm() {
           lng: Number(position.coords.longitude.toFixed(6)),
         });
         setGeoStatus("success");
-        setGeoMessage(
-          "Coordenadas capturadas para cálculo de proximidade (Haversine)."
-        );
+        setGeoMessage("Localização capturada.");
       },
       () => {
         setGeoStatus("error");
         setGeoMessage(
-          "Permissão de localização negada. Você ainda pode se cadastrar normalmente informando sua cidade."
+          "Permissão negada. O cadastro funciona normalmente apenas com a cidade."
         );
       },
       { enableHighAccuracy: true, timeout: 8000 }
@@ -58,8 +57,15 @@ export default function RegisterForm() {
   return (
     <form action={formAction} className="space-y-4">
       {state.error && (
-        <div className="p-3.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-xs flex items-start gap-2.5">
-          <AlertCircle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+        <div
+          role="alert"
+          aria-live="assertive"
+          className="p-3.5 rounded-2xl bg-danger-soft border border-danger-border text-danger-ink text-xs flex items-start gap-2.5"
+        >
+          <AlertCircle
+            className="w-4 h-4 text-danger-ink shrink-0 mt-0.5"
+            aria-hidden="true"
+          />
           <span>{state.error}</span>
         </div>
       )}
@@ -74,11 +80,13 @@ export default function RegisterForm() {
             name="name"
             type="text"
             required
+            autoComplete="name"
+            aria-invalid={Boolean(state.fieldErrors?.name)}
             placeholder="Ex.: Ana Beatriz Costa"
             className="input-academic"
           />
           {state.fieldErrors?.name && (
-            <p className="text-xs text-amber-700 mt-1">
+            <p role="alert" className="text-xs text-danger-ink mt-1.5 font-medium">
               {state.fieldErrors.name[0]}
             </p>
           )}
@@ -86,18 +94,20 @@ export default function RegisterForm() {
 
         <div>
           <label htmlFor="email" className="label-academic">
-            E-mail Institucional ou Pessoal
+            E-mail
           </label>
           <input
             id="email"
             name="email"
             type="email"
             required
+            autoComplete="email"
+            aria-invalid={Boolean(state.fieldErrors?.email)}
             placeholder="ana.costa@ufrn.edu.br"
             className="input-academic"
           />
           {state.fieldErrors?.email && (
-            <p className="text-xs text-amber-700 mt-1">
+            <p role="alert" className="text-xs text-danger-ink mt-1.5 font-medium">
               {state.fieldErrors.email[0]}
             </p>
           )}
@@ -107,18 +117,19 @@ export default function RegisterForm() {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label htmlFor="institutionOrArea" className="label-academic">
-            Curso / Área — Instituição
+            Curso / Instituição
           </label>
           <input
             id="institutionOrArea"
             name="institutionOrArea"
             type="text"
             required
-            placeholder="Ex.: Ciência da Computação — UFRN"
+            aria-invalid={Boolean(state.fieldErrors?.institutionOrArea)}
+            placeholder="Ex.: Computação — UFRN"
             className="input-academic"
           />
           {state.fieldErrors?.institutionOrArea && (
-            <p className="text-xs text-amber-700 mt-1">
+            <p role="alert" className="text-xs text-danger-ink mt-1.5 font-medium">
               {state.fieldErrors.institutionOrArea[0]}
             </p>
           )}
@@ -133,11 +144,13 @@ export default function RegisterForm() {
             name="city"
             type="text"
             required
+            autoComplete="address-level2"
+            aria-invalid={Boolean(state.fieldErrors?.city)}
             placeholder="Ex.: Natal, RN"
             className="input-academic"
           />
           {state.fieldErrors?.city && (
-            <p className="text-xs text-amber-700 mt-1">
+            <p role="alert" className="text-xs text-danger-ink mt-1.5 font-medium">
               {state.fieldErrors.city[0]}
             </p>
           )}
@@ -145,20 +158,32 @@ export default function RegisterForm() {
       </div>
 
       <div>
-        <label htmlFor="password" className="label-academic">
-          Senha (mínimo de 6 caracteres)
-        </label>
+        <div className="flex items-center gap-1.5 mb-1.5">
+          <label htmlFor="password" className="label-academic mb-0">
+            Senha
+          </label>
+          <InfoPopover
+            label="Requisitos da senha"
+            title="Segurança"
+            compact
+            align="left"
+          >
+            Mínimo de 6 caracteres para proteger sua credencial acadêmica.
+          </InfoPopover>
+        </div>
         <input
           id="password"
           name="password"
           type="password"
           required
           minLength={6}
+          autoComplete="new-password"
+          aria-invalid={Boolean(state.fieldErrors?.password)}
           placeholder="••••••••"
           className="input-academic"
         />
         {state.fieldErrors?.password && (
-          <p className="text-xs text-amber-700 mt-1">
+          <p role="alert" className="text-xs text-danger-ink mt-1 font-medium">
             {state.fieldErrors.password[0]}
           </p>
         )}
@@ -166,72 +191,84 @@ export default function RegisterForm() {
 
       <div>
         <label htmlFor="bio" className="label-academic">
-          Resumo Acadêmico & Objetivos de Estudo (Opcional)
+          Resumo Acadêmico (Opcional)
         </label>
         <textarea
           id="bio"
           name="bio"
-          rows={3}
-          placeholder="Conte brevemente sobre sua área de pesquisa, projetos atuais e o que gostaria de trocar com colegas..."
-          className="input-academic resize-none"
+          rows={2}
+          placeholder="Área de pesquisa, projetos atuais e interesses..."
+          className="input-academic resize-none leading-relaxed"
         />
         {state.fieldErrors?.bio && (
-          <p className="text-xs text-amber-700 mt-1">
+          <p role="alert" className="text-xs text-danger-ink mt-1.5 font-medium">
             {state.fieldErrors.bio[0]}
           </p>
         )}
       </div>
 
-      {/* Geolocalização Opcional para Bônus Haversine */}
-      <div className="p-3.5 rounded-lg bg-slate-50 border border-slate-200 space-y-2">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-          <div>
-            <span className="text-xs font-semibold text-slate-800 block">
-              Proximidade para Encontros Presenciais (Opcional)
+      {/* Geolocalização Opcional Compacta com (i) */}
+      <div className="p-3.5 rounded-2xl bg-mist/70 border border-edge space-y-2">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-1.5 min-w-0">
+            <MapPin
+              className="w-4 h-4 text-brand-ink shrink-0"
+              aria-hidden="true"
+            />
+            <span className="text-xs font-semibold text-ink truncate">
+              Proximidade no campus (Opcional)
             </span>
-            <span className="text-[11px] text-slate-500">
-              Permite priorizar colegas do mesmo campus ou cidade no algoritmo de match.
-            </span>
+            <InfoPopover
+              label="Por que informar coordenadas"
+              title="Bônus Geográfico (Haversine)"
+              compact
+              align="left"
+            >
+              Suas coordenadas permitem priorizar colegas próximos para encontros
+              presenciais sem expor seu endereço exato.
+            </InfoPopover>
           </div>
+
           <button
             type="button"
             onClick={handleCaptureLocation}
             disabled={geoStatus === "loading"}
-            className="btn-secondary text-xs py-1.5 px-3 shrink-0"
+            className="btn-secondary text-xs py-1.5 px-3.5 shrink-0"
           >
             {geoStatus === "loading" ? (
-              <Loader2 className="w-3.5 h-3.5 animate-spin" />
+              <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" />
             ) : (
-              <MapPin className="w-3.5 h-3.5 text-indigo-900" />
+              <MapPin className="w-3.5 h-3.5 text-brand-ink" aria-hidden="true" />
             )}
-            {coords ? "Atualizar Coordenadas" : "Capturar Localização"}
+            {coords ? "Atualizar GPS" : "Capturar GPS"}
           </button>
         </div>
 
         <input type="hidden" name="latitude" value={coords?.lat ?? ""} />
         <input type="hidden" name="longitude" value={coords?.lng ?? ""} />
 
-        {geoStatus === "success" && coords && (
-          <p className="text-xs text-emerald-700 flex items-center gap-1.5">
-            <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
-            <span>
-              {geoMessage} ({coords.lat}, {coords.lng})
-            </span>
-          </p>
-        )}
+        <div role="status" aria-live="polite">
+          {geoStatus === "success" && coords && (
+            <p className="text-xs text-sage-ink font-medium flex items-center gap-1.5 tabular-nums">
+              <CheckCircle2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <span>
+                {geoMessage} ({coords.lat}, {coords.lng})
+              </span>
+            </p>
+          )}
 
-        {geoStatus === "error" && (
-          <p className="text-xs text-amber-700">{geoMessage}</p>
-        )}
+          {geoStatus === "error" && (
+            <p className="text-xs text-amber-ink flex items-center gap-1.5">
+              <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <span>{geoMessage}</span>
+            </p>
+          )}
+        </div>
       </div>
 
-      <button
-        type="submit"
-        disabled={isPending}
-        className="btn-primary w-full py-2.5 mt-2"
-      >
-        <UserPlus className="w-4 h-4" />
-        {isPending ? "Criando Perfil Acadêmico..." : "Concluir Cadastro e Configurar Competências"}
+      <button type="submit" disabled={isPending} className="btn-primary w-full">
+        <UserPlus className="w-4 h-4" aria-hidden="true" />
+        {isPending ? "Criando conta..." : "Concluir Cadastro"}
       </button>
     </form>
   );

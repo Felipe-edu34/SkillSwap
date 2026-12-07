@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -34,38 +34,65 @@ interface SidebarProps {
 export default function Sidebar({ user, pendingExchangesCount }: SidebarProps) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const mobileToggleRef = useRef<HTMLButtonElement>(null);
+  const closeDrawerRef = useRef<HTMLButtonElement>(null);
+  const wasOpenRef = useRef(false);
+
+  useEffect(() => {
+    if (mobileOpen) {
+      wasOpenRef.current = true;
+      const previousOverflow = document.body.style.overflow;
+      document.body.style.overflow = "hidden";
+      closeDrawerRef.current?.focus();
+
+      const handleKeyDown = (e: KeyboardEvent) => {
+        if (e.key === "Escape") {
+          setMobileOpen(false);
+        }
+      };
+      window.addEventListener("keydown", handleKeyDown);
+
+      return () => {
+        document.body.style.overflow = previousOverflow;
+        window.removeEventListener("keydown", handleKeyDown);
+      };
+    } else if (wasOpenRef.current) {
+      wasOpenRef.current = false;
+      mobileToggleRef.current?.focus();
+    }
+  }, [mobileOpen]);
 
   const navItems = [
     {
-      label: "Sugestões de Match",
+      label: "Matches",
       href: "/matches",
       icon: Sparkles,
-      description: "Reciprocidade acadêmica",
+      hint: "Pares por reciprocidade acadêmica e proximidade",
     },
     {
-      label: "Explorar Catálogo",
+      label: "Explorar",
       href: "/discover",
       icon: Compass,
-      description: "Colegas & disciplinas",
+      hint: "Catálogo de colegas e disciplinas",
     },
     {
-      label: "Minhas Competências",
+      label: "Competências",
       href: "/skills",
       icon: GraduationCap,
-      description: "O que ensino e aprendo",
+      hint: "O que você ensina e quer aprender",
     },
     {
-      label: "Painel de Trocas",
+      label: "Trocas",
       href: "/exchanges",
       icon: ArrowLeftRight,
       badge: pendingExchangesCount > 0 ? pendingExchangesCount : undefined,
-      description: "Propostas e avaliações",
+      hint: "Propostas, etapas e avaliações",
     },
     {
-      label: "Agenda Acadêmica",
+      label: "Agenda",
       href: "/calendar",
       icon: Calendar,
-      description: "Sessões online e campus",
+      hint: "Sessões online e presenciais",
     },
   ];
 
@@ -74,42 +101,53 @@ export default function Sidebar({ user, pendingExchangesCount }: SidebarProps) {
       label: "Meu Histórico",
       href: `/profiles/${user.id}`,
       icon: UserCheck,
-      description: "Currículo de trocas",
+      hint: "Currículo de trocas certificadas",
     });
   }
 
   const isActive = (href: string) =>
     pathname === href || pathname.startsWith(`${href}/`);
 
-  const sidebarContent = (
-    <div className="flex flex-col h-full bg-white border-r border-slate-200 w-72 select-none">
+  const renderSidebarContent = (isMobileDrawer: boolean) => (
+    <div className="flex flex-col h-full bg-surface/80 backdrop-blur-lg supports-[not(backdrop-filter:blur(12px))]:bg-surface border-r border-edge w-68 lg:w-64 select-none">
       {/* Cabeçalho Institucional da Marca */}
-      <div className="p-6 border-b border-slate-200">
+      <div className="p-5 border-b border-edge flex items-center justify-between gap-2">
         <Link
           href="/"
           onClick={() => setMobileOpen(false)}
-          className="flex items-center gap-3 group"
+          className="flex items-center gap-3 group rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
         >
-          <div className="w-10 h-10 rounded-xl bg-indigo-900 flex items-center justify-center text-white shadow-xs group-hover:bg-indigo-800 transition-colors">
-            <BookOpen className="w-5 h-5" />
+          <div className="w-10 h-10 rounded-2xl bg-brand flex items-center justify-center text-white shadow-xs group-hover:bg-brand-hover transition-colors">
+            <BookOpen className="w-5 h-5" aria-hidden="true" />
           </div>
           <div>
-            <span className="text-xl font-serif font-bold text-slate-900 tracking-tight block leading-none">
+            <span className="text-lg font-display font-bold text-ink tracking-tight block leading-none">
               SkillSwap
             </span>
-            <span className="text-[11px] font-medium uppercase tracking-widest text-slate-500 mt-1 block">
+            <span className="text-[10px] font-semibold uppercase tracking-widest text-ink-muted mt-1 block">
               Rede Acadêmica
             </span>
           </div>
         </Link>
+
+        {isMobileDrawer && (
+          <button
+            ref={closeDrawerRef}
+            type="button"
+            onClick={() => setMobileOpen(false)}
+            aria-label="Fechar menu de navegação"
+            className="btn-icon"
+          >
+            <X className="w-5 h-5" aria-hidden="true" />
+          </button>
+        )}
       </div>
 
-      {/* Menu Principal */}
-      <div className="flex-1 overflow-y-auto py-5 px-3.5 space-y-1">
-        <p className="px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2">
-          Ambiente de Estudo
-        </p>
-
+      {/* Menu Principal Enxuto e Orientado a Ícones */}
+      <nav
+        aria-label="Menu principal da plataforma"
+        className="flex-1 overflow-y-auto py-4 px-3 space-y-1.5"
+      >
         {navItems.map((item) => {
           const Icon = item.icon;
           const active = isActive(item.href);
@@ -118,37 +156,37 @@ export default function Sidebar({ user, pendingExchangesCount }: SidebarProps) {
             <Link
               key={item.href}
               href={item.href}
+              title={item.hint}
+              aria-current={active ? "page" : undefined}
               onClick={() => setMobileOpen(false)}
-              className={`flex items-center justify-between px-3 py-2.5 rounded-lg text-sm transition-all ${
+              className={`flex items-center justify-between min-h-[46px] px-3 py-2 rounded-2xl text-sm transition-all duration-200 ease-fluid focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand ${
                 active
-                  ? "bg-indigo-900 text-white font-medium shadow-xs"
-                  : "text-slate-700 hover:bg-slate-100 hover:text-slate-900"
+                  ? "bg-brand text-white font-semibold shadow-xs"
+                  : "text-ink-secondary hover:bg-surface-hover hover:text-ink font-medium"
               }`}
             >
               <div className="flex items-center gap-3 min-w-0">
-                <Icon
-                  className={`w-4 h-4 shrink-0 ${
-                    active ? "text-indigo-200" : "text-slate-500"
+                <span
+                  className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
+                    active
+                      ? "bg-white/15 text-white"
+                      : "bg-mist text-ink-secondary"
                   }`}
-                />
-                <div className="truncate">
-                  <span className="block leading-tight">{item.label}</span>
-                  <span
-                    className={`text-[11px] block truncate ${
-                      active ? "text-indigo-200" : "text-slate-400"
-                    }`}
-                  >
-                    {item.description}
-                  </span>
-                </div>
+                >
+                  <Icon className="w-4 h-4" aria-hidden="true" />
+                </span>
+                <span className="truncate">{item.label}</span>
               </div>
 
               {item.badge !== undefined && (
                 <span
-                  className={`ml-2 px-2 py-0.5 text-xs font-semibold rounded-full ${
+                  aria-label={`${item.badge} ${
+                    item.badge === 1 ? "troca pendente" : "trocas pendentes"
+                  }`}
+                  className={`ml-2 px-2.5 py-0.5 text-xs font-bold rounded-full tabular-nums shrink-0 ${
                     active
-                      ? "bg-amber-400 text-slate-950"
-                      : "bg-amber-100 text-amber-800 border border-amber-200"
+                      ? "bg-white text-brand-ink"
+                      : "bg-amber-soft text-amber-ink border border-amber-border"
                   }`}
                 >
                   {item.badge}
@@ -157,14 +195,17 @@ export default function Sidebar({ user, pendingExchangesCount }: SidebarProps) {
             </Link>
           );
         })}
-      </div>
+      </nav>
 
       {/* Rodapé com Credencial Acadêmica do Estudante Logado */}
-      <div className="p-4 border-t border-slate-200 bg-slate-50/70">
+      <div className="p-4 border-t border-edge bg-mist/60">
         {user ? (
           <div className="space-y-3">
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-full bg-indigo-100 border border-indigo-200 text-indigo-900 font-serif font-bold text-sm flex items-center justify-center shrink-0">
+              <div
+                aria-hidden="true"
+                className="w-9 h-9 rounded-full bg-brand-soft border border-brand-border text-brand-ink font-display font-bold text-xs flex items-center justify-center shrink-0"
+              >
                 {user.name
                   .split(" ")
                   .map((n) => n[0])
@@ -173,10 +214,10 @@ export default function Sidebar({ user, pendingExchangesCount }: SidebarProps) {
                   .toUpperCase()}
               </div>
               <div className="min-w-0 flex-1">
-                <p className="text-sm font-semibold text-slate-900 truncate">
+                <p className="text-xs font-semibold text-ink truncate">
                   {user.name}
                 </p>
-                <p className="text-xs text-slate-500 truncate">
+                <p className="text-[11px] text-ink-muted truncate">
                   {user.institutionOrArea || user.email}
                 </p>
               </div>
@@ -185,23 +226,18 @@ export default function Sidebar({ user, pendingExchangesCount }: SidebarProps) {
             <form action={logoutAction}>
               <button
                 type="submit"
-                className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-xs font-medium text-slate-600 bg-white border border-slate-200 hover:bg-slate-100 hover:text-slate-900 transition-colors"
+                className="btn-secondary w-full text-xs py-2"
               >
-                <LogOut className="w-3.5 h-3.5" />
-                Encerrar Sessão
+                <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
+                Sair
               </button>
             </form>
           </div>
         ) : (
-          <div className="space-y-2">
-            <p className="text-xs text-slate-600">
-              Acesse sua conta para propor trocas e gerenciar competências.
-            </p>
-            <Link href="/login" className="btn-primary w-full text-xs py-2">
-              <LogIn className="w-3.5 h-3.5" />
-              Entrar na Plataforma
-            </Link>
-          </div>
+          <Link href="/login" className="btn-primary w-full text-xs py-2">
+            <LogIn className="w-3.5 h-3.5" aria-hidden="true" />
+            Entrar
+          </Link>
         )}
       </div>
     </div>
@@ -210,30 +246,52 @@ export default function Sidebar({ user, pendingExchangesCount }: SidebarProps) {
   return (
     <>
       {/* Botão Mobile */}
-      <div className="lg:hidden fixed top-3.5 left-4 z-50">
+      <div className="lg:hidden fixed top-3 left-4 z-50">
         <button
+          ref={mobileToggleRef}
           type="button"
           onClick={() => setMobileOpen(!mobileOpen)}
-          aria-label="Abrir menu de navegação"
-          className="p-2 rounded-lg bg-white border border-slate-200 text-slate-700 shadow-xs hover:bg-slate-50"
+          aria-expanded={mobileOpen}
+          aria-controls="mobile-navigation-drawer"
+          aria-label={
+            mobileOpen
+              ? "Fechar menu de navegação"
+              : "Abrir menu de navegação"
+          }
+          className="surface-glass inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-full text-ink hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand transition-colors"
         >
-          {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          {mobileOpen ? (
+            <X className="w-5 h-5" aria-hidden="true" />
+          ) : (
+            <Menu className="w-5 h-5" aria-hidden="true" />
+          )}
         </button>
       </div>
 
       {/* Drawer Mobile */}
       {mobileOpen && (
-        <div className="lg:hidden fixed inset-0 z-40 flex">
+        <div
+          id="mobile-navigation-drawer"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Menu de navegação móvel"
+          className="lg:hidden fixed inset-0 z-40 flex"
+        >
           <div
-            className="fixed inset-0 bg-slate-900/40 backdrop-blur-xs"
+            aria-hidden="true"
+            className="fixed inset-0 bg-black/45 backdrop-blur-sm"
             onClick={() => setMobileOpen(false)}
           />
-          <div className="relative z-50 flex">{sidebarContent}</div>
+          <div className="relative z-50 flex animate-fade-slide">
+            {renderSidebarContent(true)}
+          </div>
         </div>
       )}
 
       {/* Sidebar Fixa Desktop */}
-      <aside className="hidden lg:flex lg:shrink-0">{sidebarContent}</aside>
+      <aside className="hidden lg:flex lg:shrink-0 lg:sticky lg:top-0 lg:h-screen">
+        {renderSidebarContent(false)}
+      </aside>
     </>
   );
 }

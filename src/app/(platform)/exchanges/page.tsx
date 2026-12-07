@@ -2,6 +2,7 @@ import { requireCurrentUser } from "@/lib/auth";
 import prisma from "@/lib/prisma";
 import ExchangesTabs from "@/components/exchanges/ExchangesTabs";
 import type { ExchangeItemData } from "@/components/exchanges/ExchangeCard";
+import InfoPopover from "@/components/ui/InfoPopover";
 import { ArrowLeftRight, Inbox, Send, Award } from "lucide-react";
 
 export const metadata = {
@@ -97,67 +98,90 @@ export default async function ExchangesPage() {
   );
 
   return (
-    <div className="space-y-8">
-      {/* Resumo Estatístico das Trocas */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="academic-card p-4 flex items-center gap-3.5">
-          <div className="w-10 h-10 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-900 flex items-center justify-center">
-            <ArrowLeftRight className="w-5 h-5" />
-          </div>
-          <div>
-            <span className="text-xl font-serif font-bold text-slate-900 block leading-none">
-              {serialized.length}
-            </span>
-            <span className="text-xs text-slate-500">
-              Total de intercâmbios
-            </span>
-          </div>
-        </div>
-
-        <div className="academic-card p-4 flex items-center gap-3.5">
-          <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200 text-amber-700 flex items-center justify-center">
-            <Inbox className="w-5 h-5" />
-          </div>
-          <div>
-            <span className="text-xl font-serif font-bold text-slate-900 block leading-none">
-              {receivedExchanges.length}
-            </span>
-            <span className="text-xs text-slate-500">
-              Recebidas em andamento
-            </span>
-          </div>
-        </div>
-
-        <div className="academic-card p-4 flex items-center gap-3.5">
-          <div className="w-10 h-10 rounded-xl bg-slate-100 border border-slate-200 text-slate-700 flex items-center justify-center">
-            <Send className="w-5 h-5" />
-          </div>
-          <div>
-            <span className="text-xl font-serif font-bold text-slate-900 block leading-none">
-              {sentExchanges.length}
-            </span>
-            <span className="text-xs text-slate-500">
-              Enviadas em andamento
-            </span>
-          </div>
-        </div>
-
-        <div className="academic-card p-4 flex items-center gap-3.5">
-          <div className="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center">
-            <Award className="w-5 h-5" />
-          </div>
-          <div>
-            <span className="text-xl font-serif font-bold text-slate-900 block leading-none">
-              {historyExchanges.length}
-            </span>
-            <span className="text-xs text-slate-500">
-              Concluídas & avaliadas
-            </span>
-          </div>
-        </div>
+    <div className="space-y-7">
+      <div className="flex items-center gap-2">
+        <h1 className="text-2xl sm:text-3xl font-display font-bold text-ink">
+          Painel de Trocas
+        </h1>
+        <InfoPopover
+          label="Sobre o fluxo de 6 etapas"
+          title="Ciclo de 6 Etapas"
+          align="left"
+          compact
+        >
+          1. Enviada → 2. Aguardando aceite → 3. Confirmada → 4. Em andamento →
+          5. Concluída → 6. Avaliada. Passe o mouse ou ative o ícone (i) em cada
+          etapa do card para detalhes.
+        </InfoPopover>
       </div>
 
-      {/* Painel em Abas (Recebidas, Enviadas, Histórico) com Stepper de 6 Estados */}
+      {/* Resumo Estatístico Compacto */}
+      <section
+        aria-label="Indicadores de intercâmbios"
+        className="grid grid-cols-2 lg:grid-cols-4 gap-3.5"
+      >
+        <div className="academic-card rounded-2xl p-4 flex items-center gap-3">
+          <div
+            aria-hidden="true"
+            className="w-10 h-10 rounded-2xl bg-brand-soft border border-brand-border text-brand-ink flex items-center justify-center shrink-0"
+          >
+            <ArrowLeftRight className="w-4 h-4" />
+          </div>
+          <div>
+            <span className="text-xl font-display font-bold text-ink block leading-none tabular-nums">
+              {serialized.length}
+            </span>
+            <span className="text-xs text-ink-muted mt-1 block">Total</span>
+          </div>
+        </div>
+
+        <div className="academic-card rounded-2xl p-4 flex items-center gap-3">
+          <div
+            aria-hidden="true"
+            className="w-10 h-10 rounded-2xl bg-amber-soft border border-amber-border text-amber-ink flex items-center justify-center shrink-0"
+          >
+            <Inbox className="w-4 h-4" />
+          </div>
+          <div>
+            <span className="text-xl font-display font-bold text-ink block leading-none tabular-nums">
+              {receivedExchanges.length}
+            </span>
+            <span className="text-xs text-ink-muted mt-1 block">Recebidas</span>
+          </div>
+        </div>
+
+        <div className="academic-card rounded-2xl p-4 flex items-center gap-3">
+          <div
+            aria-hidden="true"
+            className="w-10 h-10 rounded-2xl bg-mist border border-edge text-ink-secondary flex items-center justify-center shrink-0"
+          >
+            <Send className="w-4 h-4" />
+          </div>
+          <div>
+            <span className="text-xl font-display font-bold text-ink block leading-none tabular-nums">
+              {sentExchanges.length}
+            </span>
+            <span className="text-xs text-ink-muted mt-1 block">Enviadas</span>
+          </div>
+        </div>
+
+        <div className="academic-card rounded-2xl p-4 flex items-center gap-3">
+          <div
+            aria-hidden="true"
+            className="w-10 h-10 rounded-2xl bg-sage-soft border border-sage-border text-sage-ink flex items-center justify-center shrink-0"
+          >
+            <Award className="w-4 h-4" />
+          </div>
+          <div>
+            <span className="text-xl font-display font-bold text-ink block leading-none tabular-nums">
+              {historyExchanges.length}
+            </span>
+            <span className="text-xs text-ink-muted mt-1 block">Histórico</span>
+          </div>
+        </div>
+      </section>
+
+      {/* Painel em Abas com Stepper de 6 Estados */}
       <ExchangesTabs
         currentUserId={user.id}
         receivedExchanges={receivedExchanges}

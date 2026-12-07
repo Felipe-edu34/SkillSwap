@@ -4,6 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Bell, MapPin, GraduationCap, PlusCircle } from "lucide-react";
 import type { SidebarUser } from "./Sidebar";
+import ThemeToggle from "./ThemeToggle";
+import InfoPopover from "@/components/ui/InfoPopover";
 
 interface TopbarProps {
   user: SidebarUser | null;
@@ -15,27 +17,27 @@ const SECTION_META: Record<
   { title: string; subtitle: string }
 > = {
   "/matches": {
-    title: "Motor de Compatibilidade Acadêmica",
+    title: "Matches Acadêmicos",
     subtitle:
-      "Pares ordenados por reciprocidade direta de conhecimentos, afinidade de área e proximidade.",
+      "Pares ordenados por reciprocidade direta de conhecimentos, afinidade de área e proximidade geográfica (Haversine).",
   },
   "/discover": {
-    title: "Catálogo de Mentores e Competências",
+    title: "Catálogo da Rede",
     subtitle:
       "Pesquise estudantes, pesquisadores e habilidades disponíveis para intercâmbio.",
   },
   "/skills": {
-    title: "Portfólio de Competências",
+    title: "Competências",
     subtitle:
       "Gerencie as disciplinas que você pode ensinar e os temas que deseja aprender.",
   },
   "/exchanges": {
-    title: "Painel Pedagógico de Trocas",
+    title: "Painel de Trocas",
     subtitle:
       "Acompanhe o progresso nas 6 etapas, aceite solicitações e registre avaliações.",
   },
   "/calendar": {
-    title: "Agenda Acadêmica de Encontros",
+    title: "Agenda Acadêmica",
     subtitle:
       "Sessões online e presenciais com exportação para Google Calendar e arquivo .ics.",
   },
@@ -48,63 +50,83 @@ export default function Topbar({ user, pendingExchangesCount }: TopbarProps) {
     SECTION_META[pathname] ||
     (pathname.startsWith("/profiles/")
       ? {
-          title: "Histórico & Currículo Acadêmico",
+          title: "Currículo Acadêmico",
           subtitle:
             "Competências certificadas pela comunidade, trocas concluídas e pareceres.",
         }
       : {
-          title: "Ambiente Acadêmico SkillSwap",
+          title: "SkillSwap Acadêmico",
           subtitle: "Aprendizado colaborativo baseado em reciprocidade.",
         });
 
   return (
-    <header className="bg-white border-b border-slate-200 px-6 py-4 sticky top-0 z-30">
-      <div className="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pl-10 lg:pl-0">
-        <div>
-          <h2 className="text-lg font-serif font-bold text-slate-900">
+    <header className="surface-glass sticky top-0 z-30 border-b border-edge/80 px-5 sm:px-6 lg:px-8 py-3">
+      <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3 pl-12 lg:pl-0">
+        <div className="flex items-center gap-2 min-w-0">
+          <p className="text-base sm:text-lg font-display font-bold text-ink truncate">
             {currentSection.title}
-          </h2>
-          <p className="text-xs text-slate-600">{currentSection.subtitle}</p>
+          </p>
+          <InfoPopover
+            label={`Sobre a seção ${currentSection.title}`}
+            title={currentSection.title}
+            align="left"
+            compact
+          >
+            {currentSection.subtitle}
+          </InfoPopover>
         </div>
 
-        <div className="flex items-center gap-3 self-start sm:self-auto">
+        <div className="flex items-center gap-2.5">
           {pendingExchangesCount > 0 && (
             <Link
               href="/exchanges"
-              className="badge-pending hover:bg-amber-100 transition-colors"
-              title="Solicitações ou avaliações pendentes"
-            >
-              <Bell className="w-3.5 h-3.5 text-amber-600" />
-              <span>
-                {pendingExchangesCount}{" "}
-                {pendingExchangesCount === 1
+              aria-label={`${pendingExchangesCount} ${
+                pendingExchangesCount === 1
                   ? "troca pendente"
-                  : "trocas pendentes"}
+                  : "trocas pendentes"
+              }`}
+              title="Solicitações ou avaliações pendentes"
+              className="badge-pending min-h-[44px] px-3.5 hover:bg-amber-border/40 transition-colors tabular-nums"
+            >
+              <Bell className="w-4 h-4 text-amber-ink shrink-0" aria-hidden="true" />
+              <span>{pendingExchangesCount}</span>
+              <span className="hidden sm:inline">
+                {pendingExchangesCount === 1 ? "pendente" : "pendentes"}
               </span>
             </Link>
           )}
 
           {user ? (
-            <div className="hidden md:flex items-center gap-3 pl-2 border-l border-slate-200 text-xs text-slate-600">
+            <div className="hidden md:flex items-center gap-2.5 pl-2.5 border-l border-edge text-xs text-ink-secondary">
               {user.institutionOrArea && (
-                <span className="inline-flex items-center gap-1.5 font-medium text-slate-700">
-                  <GraduationCap className="w-3.5 h-3.5 text-indigo-900" />
-                  {user.institutionOrArea}
+                <span
+                  title={user.institutionOrArea}
+                  className="inline-flex items-center gap-1.5 font-medium text-ink"
+                >
+                  <GraduationCap
+                    className="w-4 h-4 text-brand-ink shrink-0"
+                    aria-hidden="true"
+                  />
+                  <span className="truncate max-w-[200px]">
+                    {user.institutionOrArea}
+                  </span>
                 </span>
               )}
               {user.city && (
-                <span className="inline-flex items-center gap-1 text-slate-500">
-                  <MapPin className="w-3.5 h-3.5 text-slate-400" />
+                <span className="inline-flex items-center gap-1 text-ink-muted">
+                  <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                   {user.city}
                 </span>
               )}
             </div>
           ) : (
-            <Link href="/register" className="btn-primary text-xs py-1.5 px-3">
-              <PlusCircle className="w-3.5 h-3.5" />
-              Criar Conta Acadêmica
+            <Link href="/register" className="btn-primary text-xs px-4">
+              <PlusCircle className="w-4 h-4" aria-hidden="true" />
+              Criar Conta
             </Link>
           )}
+
+          <ThemeToggle />
         </div>
       </div>
     </header>

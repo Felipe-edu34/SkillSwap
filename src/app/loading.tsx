@@ -1,32 +1,38 @@
 export default function GlobalLoading() {
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col items-center justify-center p-6">
+    <div
+      role="status"
+      aria-live="polite"
+      aria-busy="true"
+      className="min-h-screen bg-canvas flex flex-col items-center justify-center p-6"
+    >
+      <span className="sr-only">Carregando ambiente acadêmico SkillSwap...</span>
       <div className="w-full max-w-4xl space-y-6 animate-pulse">
-        <div className="flex items-center justify-between border-b border-slate-200 pb-5">
+        <div className="flex items-center justify-between border-b border-edge pb-5">
           <div className="space-y-2.5">
-            <div className="h-4 w-32 bg-slate-200 rounded" />
-            <div className="h-7 w-72 bg-slate-200 rounded" />
+            <div className="h-4 w-32 bg-mist rounded-full" />
+            <div className="h-7 w-72 max-w-full bg-mist rounded-xl" />
           </div>
-          <div className="h-10 w-36 bg-slate-200 rounded-lg" />
+          <div className="h-11 w-36 bg-mist rounded-full" />
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           {[1, 2, 3].map((item) => (
             <div
               key={item}
-              className="bg-white border border-slate-200 rounded-xl p-6 space-y-4 shadow-xs"
+              className="academic-card rounded-3xl p-6 space-y-4"
             >
               <div className="flex items-center gap-3">
-                <div className="h-11 w-11 rounded-full bg-slate-200" />
+                <div className="h-11 w-11 rounded-2xl bg-mist" />
                 <div className="space-y-2 flex-1">
-                  <div className="h-4 w-3/4 bg-slate-200 rounded" />
-                  <div className="h-3 w-1/2 bg-slate-100 rounded" />
+                  <div className="h-4 w-3/4 bg-mist rounded-full" />
+                  <div className="h-3 w-1/2 bg-mist/70 rounded-full" />
                 </div>
               </div>
-              <div className="h-16 bg-slate-100 rounded-lg" />
+              <div className="h-16 bg-mist/60 rounded-2xl" />
               <div className="flex gap-2">
-                <div className="h-6 w-20 bg-emerald-50 rounded" />
-                <div className="h-6 w-20 bg-indigo-50 rounded" />
+                <div className="h-7 w-24 bg-sage-soft rounded-full" />
+                <div className="h-7 w-24 bg-brand-soft rounded-full" />
               </div>
             </div>
           ))}

@@ -38,14 +38,18 @@ export default async function PlatformLayout({
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 flex">
+    <div className="min-h-screen bg-canvas text-ink flex">
       {/* Barra lateral fixa em desktop e recolhível em mobile */}
       <Sidebar user={user} pendingExchangesCount={pendingExchangesCount} />
 
       {/* Área principal com barra superior contextual e conteúdo da rota ativa */}
       <div className="flex-1 flex flex-col min-w-0">
         <Topbar user={user} pendingExchangesCount={pendingExchangesCount} />
-        <main className="flex-1 p-6 lg:p-8 max-w-7xl w-full mx-auto">
+        <main
+          id="main-content"
+          tabIndex={-1}
+          className="flex-1 p-5 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto focus:outline-none"
+        >
           {children}
         </main>
       </div>

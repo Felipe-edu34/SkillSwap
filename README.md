@@ -62,7 +62,7 @@ SkillSwap/
 ├── .gitignore                      # Arquivos ignorados pelo controle de versão Git
 ├── package.json                    # Scripts npm e dependências do projeto
 ├── tsconfig.json                   # Configuração TypeScript estrita (strict: true)
-├── tailwind.config.ts              # Configuração de fontes (Source Serif 4 + Inter) e sombras
+├── tailwind.config.ts              # Configuração de fontes (Plus Jakarta Sans + Inter), tokens azul/verde e sombras
 ├── postcss.config.mjs              # Processamento do Tailwind CSS
 ├── next.config.mjs                 # Configuração do Next.js App Router
 ├── middleware.ts                   # Proteção Edge JWT para rotas privadas (/skills, /matches, /exchanges, /calendar)
@@ -76,8 +76,8 @@ SkillSwap/
 │
 └── src/
     ├── app/
-    │   ├── globals.css             # Paleta acadêmica (Slate/Indigo-900/Emerald-700/Amber-600) e classes base
-    │   ├── layout.tsx              # RootLayout com carregamento otimizado de fontes Google
+    │   ├── globals.css             # Paleta calma azul/verde (Light/Dark), glassmorphism e acessibilidade WCAG 2.2
+    │   ├── layout.tsx              # RootLayout com Inter + Plus Jakarta Sans, skip-link e tema
     │   ├── loading.tsx             # Skeleton global de carregamento
     │   ├── error.tsx               # Boundary global de recuperação de erros
     │   ├── not-found.tsx           # Página 404 global com estilo acadêmico
@@ -126,8 +126,11 @@ SkillSwap/
         │   ├── LoginForm.tsx       # Formulário de login com seletor rápido de contas demo
         │   └── RegisterForm.tsx    # Formulário de cadastro com captura Browser Geolocation API
         ├── layout/
-        │   ├── Sidebar.tsx         # Barra lateral acadêmica fixa em desktop e drawer em mobile
-        │   └── Topbar.tsx          # Cabeçalho contextual com alerta de trocas pendentes
+        │   ├── Sidebar.tsx         # Barra lateral translúcida fixa em desktop e drawer acessível em mobile
+        │   ├── Topbar.tsx          # Cabeçalho contextual com botão (i) informativo e alerta de pendências
+        │   └── ThemeToggle.tsx     # Alternância acessível entre modo claro névoa e escuro ardósia
+        ├── ui/
+        │   └── InfoPopover.tsx     # Popover acessível de revelação progressiva (hover, focus e clique em (i))
         ├── skills/
         │   ├── SkillForm.tsx       # Formulário para adicionar habilidades de ensino ou aprendizado
         │   └── UserSkillCard.tsx   # Card com edição inline de nível/ementa e exclusão com confirmação
@@ -244,6 +247,8 @@ O desenvolvimento do **SkillSwap** foi conduzido de forma incremental com auxíl
 | **4. Fase 3** | Avanço para o motor de compatibilidade e páginas de descoberta/perfil | `geolocation.ts` (Haversine), `matching.ts`, `GET /api/matches`, `GET /api/skills`, `/matches`, `/discover` e `/profiles/[id]` |
 | **5. Fase 4** | Avanço para o fluxo de trocas, avaliações e agenda acadêmica | `exchange-state.ts`, `google-calendar.ts`, `GET /api/calendar/[meetingId]/ics`, `actions/reviews.ts`, `actions/meetings.ts`, `/exchanges` e `/calendar` |
 | **6. Documentação & Execução** | Pedidos de comentários didáticos, README completo, execução local e commits separados por módulo | Ajustes de compatibilidade Next 15/React 19, porta Docker `5433`, `README.md` completo e histórico Git modularizado |
+| **7. Redesign UI/UX & Acessibilidade (Terroso)** | Redesign visual completo com glassmorphism, fontes `Inter` + `Plus Jakarta Sans` (SIL OFL), paleta terrosa e WCAG 2.2 AA/AAA | Tokens em `tailwind.config.ts`/`globals.css`, `ThemeToggle.tsx`, WAI-ARIA Tabs/Stepper/Modais, ícones não cromáticos e 7 commits na branch inicial |
+| **8. Paleta Azul/Verde & Revelação Progressiva** | Migração para paleta calma azul/verde para estudos, redução de texto, foco em ícones e detalhes sob demanda (`hover` + `(i)`) | `InfoPopover.tsx`, tokens azul/verde (`brand`/`sage`/`amber`), simplificação visual de todas as telas e consolidação na branch `ui-redesign` |
 
 📄 **Leia o registro completo (incluindo o prompt inicial na íntegra e cada etapa detalhada) em:** [`docs/INTERACOES_IA.md`](./docs/INTERACOES_IA.md)
 

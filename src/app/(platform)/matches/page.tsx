@@ -3,6 +3,7 @@ import { requireCurrentUser } from "@/lib/auth";
 import { computeMatchesForUser } from "@/lib/matching";
 import MentorCard from "@/components/matches/MentorCard";
 import MatchesApiVerifier from "@/components/matches/MatchesApiVerifier";
+import InfoPopover from "@/components/ui/InfoPopover";
 import {
   Sparkles,
   GraduationCap,
@@ -33,137 +34,147 @@ export default async function MatchesPage() {
   );
 
   return (
-    <div className="space-y-8">
-      {/* Resumo de Critérios do Usuário Logado */}
-      <div className="academic-card p-6 space-y-4">
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-slate-200 pb-4">
-          <div>
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-indigo-900">
-              Algoritmo de Reciprocidade & Proximidade Haversine
-            </span>
-            <h1 className="text-2xl font-serif font-bold text-slate-900">
-              Combinações Recomendadas para {user.name.split(" ")[0]}
+    <div className="space-y-7">
+      {/* Resumo Compacto de Critérios do Usuário Logado */}
+      <section
+        aria-labelledby="matches-summary-heading"
+        className="surface-glass-strong rounded-3xl p-5 sm:p-6 space-y-4"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-edge pb-3.5">
+          <div className="flex items-center gap-2">
+            <h1
+              id="matches-summary-heading"
+              className="text-xl sm:text-2xl font-display font-bold text-ink"
+            >
+              Matches para {user.name.split(" ")[0]}
             </h1>
+            <InfoPopover
+              label="Como calculamos sua compatibilidade"
+              title="Motor de Compatibilidade"
+              align="left"
+              compact
+            >
+              Prioriza pares com troca direta (você ensina o que o colega busca e
+              vice-versa), afinidade interdisciplinar e proximidade no campus
+              calculada via Haversine.
+            </InfoPopover>
           </div>
 
-          <Link href="/skills" className="btn-secondary text-xs self-start">
-            <PlusCircle className="w-3.5 h-3.5" />
-            Gerenciar Minhas Competências
+          <Link href="/skills" className="btn-secondary text-xs py-2 px-4">
+            <PlusCircle className="w-4 h-4" aria-hidden="true" />
+            Competências
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-          <div className="p-3.5 rounded-lg bg-emerald-50/50 border border-emerald-200 flex items-start gap-3">
-            <GraduationCap className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
-            <div>
-              <span className="font-semibold text-emerald-950 block mb-1">
-                O que você oferece para ensinar:
-              </span>
-              {userTeachSkills.length > 0 ? (
-                <div className="flex flex-wrap gap-1.5">
-                  {userTeachSkills.map((s) => (
-                    <span key={s.skillId} className="badge-teach">
-                      {s.name}
-                    </span>
-                  ))}
-                </div>
-              ) : (
-                <span className="text-slate-500 italic">
-                  Nenhuma habilidade de ensino cadastrada.
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+          <div className="p-3.5 rounded-2xl bg-sage-soft/75 border border-sage-border flex items-center gap-2.5 flex-wrap">
+            <span className="inline-flex items-center gap-1.5 font-bold text-sage-ink shrink-0">
+              <GraduationCap className="w-4 h-4" aria-hidden="true" />
+              Ensina:
+            </span>
+            {userTeachSkills.length > 0 ? (
+              userTeachSkills.map((s) => (
+                <span key={s.skillId} className="badge-teach py-0.5">
+                  {s.name}
                 </span>
-              )}
-            </div>
+              ))
+            ) : (
+              <span className="text-ink-muted italic">Não cadastrado</span>
+            )}
           </div>
 
-          <div className="p-3.5 rounded-lg bg-indigo-50/50 border border-indigo-200 flex items-start gap-3">
-            <BookOpen className="w-4 h-4 text-indigo-900 shrink-0 mt-0.5" />
-            <div>
-              <span className="font-semibold text-indigo-950 block mb-1">
-                O que você procura aprender:
-              </span>
-              {userLearnSkills.length > 0 ? (
-                <div className="flex flex-wrap gap-1.5">
-                  {userLearnSkills.map((s) => (
-                    <span key={s.skillId} className="badge-learn">
-                      {s.name}
-                    </span>
-                  ))}
-                </div>
-              ) : (
-                <span className="text-slate-500 italic">
-                  Nenhum objetivo de aprendizado cadastrado.
+          <div className="p-3.5 rounded-2xl bg-brand-soft/75 border border-brand-border flex items-center gap-2.5 flex-wrap">
+            <span className="inline-flex items-center gap-1.5 font-bold text-brand-ink shrink-0">
+              <BookOpen className="w-4 h-4" aria-hidden="true" />
+              Aprende:
+            </span>
+            {userLearnSkills.length > 0 ? (
+              userLearnSkills.map((s) => (
+                <span key={s.skillId} className="badge-learn py-0.5">
+                  {s.name}
                 </span>
-              )}
-            </div>
+              ))
+            ) : (
+              <span className="text-ink-muted italic">Não cadastrado</span>
+            )}
           </div>
         </div>
-      </div>
+      </section>
 
-      {/* Verificador Client-Side da API Própria GET /api/matches (Receitas 18, 19 e 23) */}
+      {/* Verificador Client-Side da API Própria GET /api/matches */}
       <MatchesApiVerifier />
 
       {/* Empty State Guiado caso o estudante ainda não tenha cadastrado habilidades */}
       {!userReady ? (
-        <div className="academic-card p-10 text-center space-y-4">
-          <div className="w-12 h-12 rounded-full bg-amber-50 border border-amber-200 text-amber-600 flex items-center justify-center mx-auto">
-            <Sparkles className="w-6 h-6" />
+        <div className="academic-card rounded-3xl p-10 text-center space-y-4">
+          <div className="w-12 h-12 rounded-2xl bg-amber-soft border border-amber-border text-amber-ink flex items-center justify-center mx-auto">
+            <Sparkles className="w-5 h-5" aria-hidden="true" />
           </div>
           <div className="space-y-1.5 max-w-md mx-auto">
-            <h2 className="text-xl font-serif font-bold text-slate-900">
-              Complete suas competências para liberar o Match Recíproco
+            <h2 className="text-lg font-display font-bold text-ink">
+              Complete suas competências
             </h2>
-            <p className="text-sm text-slate-600 leading-relaxed">
-              Cadastre ao menos uma habilidade que você domina e uma que deseja aprender para liberar sugestões personalizadas de troca.
+            <p className="text-xs sm:text-sm text-ink-secondary">
+              Cadastre ao menos 1 habilidade de ensino e 1 de aprendizado para
+              liberar sugestões.
             </p>
           </div>
-          <div className="pt-2">
-            <Link href="/skills" className="btn-primary">
-              <PlusCircle className="w-4 h-4" />
-              Cadastrar Competências Agora
-            </Link>
-          </div>
+          <Link href="/skills" className="btn-primary text-xs">
+            <PlusCircle className="w-4 h-4" aria-hidden="true" />
+            Cadastrar Agora
+          </Link>
         </div>
       ) : matches.length === 0 ? (
-        <div className="academic-card p-10 text-center space-y-4">
-          <h2 className="text-xl font-serif font-bold text-slate-900">
-            Nenhum par direto encontrado para suas disciplinas atuais
+        <div className="academic-card rounded-3xl p-10 text-center space-y-4">
+          <h2 className="text-lg font-display font-bold text-ink">
+            Nenhum par encontrado ainda
           </h2>
-          <p className="text-sm text-slate-600 max-w-md mx-auto">
-            Explore o catálogo completo de estudantes ou adicione novas áreas de interesse ao seu portfólio acadêmico.
+          <p className="text-xs sm:text-sm text-ink-secondary max-w-md mx-auto">
+            Explore o catálogo ou adicione novas áreas ao seu portfólio.
           </p>
-          <div className="flex justify-center gap-3">
-            <Link href="/discover" className="btn-primary">
-              <Compass className="w-4 h-4" />
-              Explorar Catálogo Geral
+          <div className="flex flex-wrap justify-center gap-3">
+            <Link href="/discover" className="btn-primary text-xs">
+              <Compass className="w-4 h-4" aria-hidden="true" />
+              Explorar Catálogo
             </Link>
-            <Link href="/skills" className="btn-secondary">
-              Adicionar Mais Competências
+            <Link href="/skills" className="btn-secondary text-xs">
+              Editar Competências
             </Link>
           </div>
         </div>
       ) : (
-        <div className="space-y-10">
-          {/* Seção 1: Matches Diretos Recíprocos (Peso Alto — Ex.: Felipe <-> Maria) */}
+        <div className="space-y-9">
+          {/* Seção 1: Matches Diretos Recíprocos */}
           {directReciprocalMatches.length > 0 && (
-            <section className="space-y-4">
-              <div className="flex items-center justify-between border-b border-slate-200 pb-3">
-                <div>
-                  <span className="text-xs font-bold uppercase tracking-wider text-emerald-700">
-                    Prioridade Máxima • Match Direto (A ↔ B)
-                  </span>
-                  <h2 className="text-xl font-serif font-bold text-slate-900">
-                    Reciprocidade Exata de Conhecimentos
+            <section
+              aria-labelledby="direct-matches-heading"
+              className="space-y-4"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-edge pb-3">
+                <div className="flex items-center gap-2">
+                  <h2
+                    id="direct-matches-heading"
+                    className="text-lg sm:text-xl font-display font-bold text-ink"
+                  >
+                    Reciprocidade Exata
                   </h2>
+                  <InfoPopover
+                    label="Sobre reciprocidade exata"
+                    title="Match Direto (A ↔ B)"
+                    align="left"
+                    compact
+                  >
+                    Pares onde você domina exatamente o tema que o outro
+                    estudante procura aprender e vice-versa.
+                  </InfoPopover>
                 </div>
-                <span className="badge-teach">
-                  {directReciprocalMatches.length}{" "}
-                  {directReciprocalMatches.length === 1
-                    ? "par ideal"
-                    : "pares ideais"}
+                <span className="badge-teach tabular-nums">
+                  <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+                  {directReciprocalMatches.length}
                 </span>
               </div>
 
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
                 {directReciprocalMatches.map((m) => (
                   <MentorCard
                     key={m.userId}
@@ -193,24 +204,36 @@ export default async function MatchesPage() {
             </section>
           )}
 
-          {/* Seção 2: Matches Complementares por Categoria & Afinidade */}
+          {/* Seção 2: Matches Complementares */}
           {complementaryMatches.length > 0 && (
-            <section className="space-y-4">
-              <div className="flex items-center justify-between border-b border-slate-200 pb-3">
-                <div>
-                  <span className="text-xs font-bold uppercase tracking-wider text-indigo-900">
-                    Sinergia Interdisciplinar • Categoria & Afinidade
-                  </span>
-                  <h2 className="text-xl font-serif font-bold text-slate-900">
-                    Mentores Complementares por Área de Estudo
+            <section
+              aria-labelledby="complementary-matches-heading"
+              className="space-y-4"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-edge pb-3">
+                <div className="flex items-center gap-2">
+                  <h2
+                    id="complementary-matches-heading"
+                    className="text-lg sm:text-xl font-display font-bold text-ink"
+                  >
+                    Mentores Complementares
                   </h2>
+                  <InfoPopover
+                    label="Sobre mentores complementares"
+                    title="Sinergia Interdisciplinar"
+                    align="left"
+                    compact
+                  >
+                    Colegas com afinidade de área acadêmica ou correspondência
+                    parcial de interesses.
+                  </InfoPopover>
                 </div>
-                <span className="badge-learn">
-                  {complementaryMatches.length} sugestão(ões)
+                <span className="badge-learn tabular-nums">
+                  {complementaryMatches.length}
                 </span>
               </div>
 
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
                 {complementaryMatches.map((m) => (
                   <MentorCard
                     key={m.userId}

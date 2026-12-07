@@ -3,6 +3,7 @@ import { requireCurrentUser } from "@/lib/auth";
 import prisma from "@/lib/prisma";
 import SkillForm from "@/components/skills/SkillForm";
 import UserSkillCard from "@/components/skills/UserSkillCard";
+import InfoPopover from "@/components/ui/InfoPopover";
 import {
   GraduationCap,
   BookOpen,
@@ -36,82 +37,95 @@ export default async function SkillsPage() {
   const isReadyForMatches = teachSkills.length > 0 && learnSkills.length > 0;
 
   return (
-    <div className="space-y-8">
-      {/* Banner de Status de Reciprocidade */}
-      <div
-        className={`academic-card p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 ${
-          isReadyForMatches
-            ? "bg-emerald-50/60 border-emerald-200"
-            : "bg-amber-50/70 border-amber-200"
-        }`}
-      >
-        <div className="flex items-start gap-3.5">
-          <div
-            className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
-              isReadyForMatches
-                ? "bg-emerald-700 text-white"
-                : "bg-amber-600 text-white"
-            }`}
+    <div className="space-y-7">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-2.5">
+          <h1 className="text-2xl sm:text-3xl font-display font-bold text-ink">
+            Portfólio de Competências
+          </h1>
+          <InfoPopover
+            label="Como funciona o portfólio"
+            title="Reciprocidade"
+            align="left"
+            compact
           >
-            {isReadyForMatches ? (
-              <Sparkles className="w-5 h-5" />
-            ) : (
-              <Info className="w-5 h-5" />
-            )}
-          </div>
-          <div>
-            <h3 className="text-base font-serif font-bold text-slate-900">
-              {isReadyForMatches
-                ? "Portfólio apto para o Motor de Compatibilidade!"
-                : "Complete seu perfil de reciprocidade"}
-            </h3>
-            <p className="text-xs text-slate-600 mt-0.5">
-              {isReadyForMatches
-                ? `Você cadastrou ${teachSkills.length} competência(s) de ensino e ${learnSkills.length} de aprendizado. O algoritmo já pode calcular seus pares recíprocos.`
-                : "Cadastre ao menos uma habilidade que você domina (Ensina) e uma que deseja aprender para liberar sugestões completas de troca."}
-            </p>
-          </div>
+            Cadastre o que domina para ensinar e o que deseja aprender. Com ao
+            menos 1 competência em cada coluna, o motor de match sugere pares
+            ideais.
+          </InfoPopover>
         </div>
 
-        {isReadyForMatches && (
-          <Link href="/matches" className="btn-primary shrink-0 text-xs">
-            Ver Meus Matches
-            <ArrowRight className="w-3.5 h-3.5" />
-          </Link>
-        )}
+        {/* Status Compacto de Reciprocidade */}
+        <div
+          role="status"
+          aria-live="polite"
+          className={`inline-flex flex-wrap items-center gap-2.5 px-4 py-2 rounded-full border text-xs font-semibold ${
+            isReadyForMatches
+              ? "bg-sage-soft border-sage-border text-sage-ink"
+              : "bg-amber-soft border-amber-border text-amber-ink"
+          }`}
+        >
+          {isReadyForMatches ? (
+            <Sparkles className="w-4 h-4 shrink-0" aria-hidden="true" />
+          ) : (
+            <Info className="w-4 h-4 shrink-0" aria-hidden="true" />
+          )}
+          <span className="tabular-nums">
+            {teachSkills.length} ensina • {learnSkills.length} aprende
+          </span>
+          {isReadyForMatches ? (
+            <Link
+              href="/matches"
+              className="inline-flex items-center gap-1 underline font-bold ml-1"
+            >
+              Ver Matches
+              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </Link>
+          ) : (
+            <InfoPopover
+              label="O que falta para liberar os matches"
+              title="Complete seu perfil"
+              compact
+            >
+              Adicione ao menos 1 habilidade em &ldquo;Posso Ensinar&rdquo; e 1 em
+              &ldquo;Quero Aprender&rdquo; para ativar sugestões de reciprocidade.
+            </InfoPopover>
+          )}
+        </div>
       </div>
 
       {/* Formulário CRUD via Server Action */}
       <SkillForm catalogSkills={catalogSkills} />
 
       {/* Duas Colunas Semânticas: O que Ensino vs O que Quero Aprender */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        {/* Coluna 1: Competências que Ensino (Emerald) */}
-        <section className="space-y-4">
-          <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-7">
+        {/* Coluna 1: Competências que Ensino (Sage) */}
+        <section aria-labelledby="teach-skills-heading" className="space-y-3.5">
+          <div className="flex items-center justify-between border-b border-edge pb-3">
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center">
+              <div
+                aria-hidden="true"
+                className="w-9 h-9 rounded-2xl bg-sage-soft border border-sage-border text-sage-ink flex items-center justify-center"
+              >
                 <GraduationCap className="w-4 h-4" />
               </div>
-              <div>
-                <h3 className="text-base font-serif font-bold text-slate-900">
-                  Pode Ensinar (Mentoria)
-                </h3>
-                <p className="text-xs text-slate-500">
-                  Disciplinas e temas que você compartilha com colegas
-                </p>
-              </div>
+              <h2
+                id="teach-skills-heading"
+                className="text-base sm:text-lg font-display font-bold text-ink"
+              >
+                Pode Ensinar
+              </h2>
             </div>
-            <span className="badge-teach">{teachSkills.length}</span>
+            <span className="badge-teach tabular-nums">{teachSkills.length}</span>
           </div>
 
           {teachSkills.length === 0 ? (
-            <div className="academic-card p-8 text-center space-y-2 border-dashed">
-              <p className="text-sm font-semibold text-slate-700">
-                Nenhuma habilidade de ensino cadastrada
+            <div className="academic-card rounded-2xl p-8 text-center space-y-1.5 border-dashed border-edge-strong/50">
+              <p className="text-sm font-semibold text-ink">
+                Nenhuma competência de ensino
               </p>
-              <p className="text-xs text-slate-500 max-w-sm mx-auto">
-                Adicione acima ao menos uma disciplina ou ferramenta que você domina para oferecer em troca de mentoria.
+              <p className="text-xs text-ink-muted">
+                Adicione acima uma disciplina que você domina.
               </p>
             </div>
           ) : (
@@ -123,32 +137,33 @@ export default async function SkillsPage() {
           )}
         </section>
 
-        {/* Coluna 2: Competências que Quero Aprender (Indigo) */}
-        <section className="space-y-4">
-          <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+        {/* Coluna 2: Competências que Quero Aprender (Brand Blue) */}
+        <section aria-labelledby="learn-skills-heading" className="space-y-3.5">
+          <div className="flex items-center justify-between border-b border-edge pb-3">
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-indigo-50 border border-indigo-200 text-indigo-900 flex items-center justify-center">
+              <div
+                aria-hidden="true"
+                className="w-9 h-9 rounded-2xl bg-brand-soft border border-brand-border text-brand-ink flex items-center justify-center"
+              >
                 <BookOpen className="w-4 h-4" />
               </div>
-              <div>
-                <h3 className="text-base font-serif font-bold text-slate-900">
-                  Quer Aprender (Objetivos)
-                </h3>
-                <p className="text-xs text-slate-500">
-                  Conhecimentos que você busca desenvolver
-                </p>
-              </div>
+              <h2
+                id="learn-skills-heading"
+                className="text-base sm:text-lg font-display font-bold text-ink"
+              >
+                Quer Aprender
+              </h2>
             </div>
-            <span className="badge-learn">{learnSkills.length}</span>
+            <span className="badge-learn tabular-nums">{learnSkills.length}</span>
           </div>
 
           {learnSkills.length === 0 ? (
-            <div className="academic-card p-8 text-center space-y-2 border-dashed">
-              <p className="text-sm font-semibold text-slate-700">
-                Nenhum objetivo de aprendizado registrado
+            <div className="academic-card rounded-2xl p-8 text-center space-y-1.5 border-dashed border-edge-strong/50">
+              <p className="text-sm font-semibold text-ink">
+                Nenhum objetivo registrado
               </p>
-              <p className="text-xs text-slate-500 max-w-sm mx-auto">
-                Selecione &ldquo;Quero Aprender&rdquo; no formulário acima para indicar quais disciplinas você procura na rede.
+              <p className="text-xs text-ink-muted">
+                Selecione &ldquo;Quero Aprender&rdquo; acima para adicionar.
               </p>
             </div>
           ) : (

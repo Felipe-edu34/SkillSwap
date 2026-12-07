@@ -10,6 +10,7 @@ import {
 import { advanceExchangeStatusAction } from "@/actions/exchanges";
 import ExchangeStepper from "@/components/exchanges/ExchangeStepper";
 import ReviewModal from "@/components/exchanges/ReviewModal";
+import InfoPopover from "@/components/ui/InfoPopover";
 import {
   ArrowLeftRight,
   Calendar,
@@ -19,6 +20,9 @@ import {
   CheckCircle2,
   AlertCircle,
   MessageSquare,
+  Inbox,
+  Send,
+  Clock,
 } from "lucide-react";
 
 export interface ExchangeItemData {
@@ -77,7 +81,6 @@ export default function ExchangeCard({
   const role: "requester" | "receiver" = isRequester ? "requester" : "receiver";
   const partner = isRequester ? exchange.receiver : exchange.requester;
 
-  // Do ponto de vista do usuário logado: o que ele ensina e o que ele aprende nesta troca
   const myTaughtSkill = isRequester
     ? exchange.offeredSkill
     : exchange.requestedSkill;
@@ -117,160 +120,188 @@ export default function ExchangeCard({
     });
   };
 
+  const isDone =
+    exchange.status === "CONCLUIDA" || exchange.status === "AVALIADA";
+  const isWaiting =
+    exchange.status === "SOLICITACAO_ENVIADA" ||
+    exchange.status === "AGUARDANDO_ACEITE";
+
   return (
-    <article className="academic-card p-6 space-y-5">
-      {/* Cabeçalho da Troca */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-slate-200 pb-4">
+    <article className="academic-card rounded-3xl p-5 sm:p-6 space-y-4">
+      {/* Cabeçalho Compacto da Troca */}
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-edge pb-3.5">
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-2">
             <span
-              className={`px-2.5 py-0.5 rounded text-[11px] font-semibold uppercase tracking-wider border ${
+              className={
                 isRequester
-                  ? "bg-indigo-50 text-indigo-900 border-indigo-200"
-                  : "bg-amber-50 text-amber-800 border-amber-200"
-              }`}
+                  ? "badge-learn text-[11px] py-0.5"
+                  : "badge-pending text-[11px] py-0.5"
+              }
             >
-              {isRequester ? "Solicitação Enviada por Você" : "Solicitação Recebida"}
+              {isRequester ? (
+                <Send className="w-3 h-3" aria-hidden="true" />
+              ) : (
+                <Inbox className="w-3 h-3" aria-hidden="true" />
+              )}
+              {isRequester ? "Enviada" : "Recebida"}
             </span>
-            <span className="text-xs text-slate-400">
-              • Atualizada em{" "}
+            <span className="text-[11px] text-ink-muted tabular-nums">
               {new Date(exchange.updatedAt).toLocaleDateString("pt-BR")}
             </span>
+            {exchange.message && (
+              <InfoPopover
+                label="Ler mensagem da proposta"
+                title="Mensagem da Proposta"
+                triggerIcon={<MessageSquare className="w-3.5 h-3.5" aria-hidden="true" />}
+                triggerText="Mensagem"
+                align="left"
+              >
+                {exchange.message}
+              </InfoPopover>
+            )}
           </div>
 
-          <h3 className="text-lg font-serif font-bold text-slate-900">
-            Intercâmbio com{" "}
+          <h3 className="text-base sm:text-lg font-display font-bold text-ink">
             <Link
               href={`/profiles/${partner.id}`}
-              className="text-indigo-900 hover:underline"
+              className="hover:text-brand-ink transition-colors"
             >
               {partner.name}
             </Link>
+            {partner.institutionOrArea && (
+              <span className="text-xs font-normal text-ink-muted ml-2">
+                • {partner.institutionOrArea}
+              </span>
+            )}
           </h3>
-          <p className="text-xs text-slate-500">
-            {partner.institutionOrArea || "Estudante / Mentor"}
-            {partner.city ? ` • ${partner.city}` : ""}
-          </p>
         </div>
 
-        {/* Badge de Status Atual */}
-        <div className="flex items-center gap-2 self-start sm:self-center">
-          <span
-            className={
-              exchange.status === "CONCLUIDA" || exchange.status === "AVALIADA"
-                ? "badge-teach"
-                : exchange.status === "SOLICITACAO_ENVIADA" ||
-                  exchange.status === "AGUARDANDO_ACEITE"
-                ? "badge-pending"
-                : "badge-learn"
-            }
-          >
-            Etapa {stepMeta.stepNumber}/6: {stepMeta.label}
-          </span>
-        </div>
+        <span
+          className={`self-start sm:self-center tabular-nums ${
+            isDone
+              ? "badge-teach"
+              : isWaiting
+              ? "badge-pending"
+              : "badge-learn"
+          }`}
+        >
+          {isDone ? (
+            <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
+          ) : (
+            <Clock className="w-3.5 h-3.5" aria-hidden="true" />
+          )}
+          Etapa {stepMeta.stepNumber}/6: {stepMeta.label}
+        </span>
       </div>
 
       {/* Par Recíproco de Disciplinas */}
-      <div className="grid grid-cols-1 md:grid-cols-11 gap-3 items-center">
-        <div className="md:col-span-5 p-3.5 rounded-xl bg-emerald-50/50 border border-emerald-200 flex items-center justify-between">
-          <div>
-            <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-800 flex items-center gap-1.5">
-              <GraduationCap className="w-3.5 h-3.5" />
-              Você Ensina
-            </span>
-            <p className="text-sm font-serif font-bold text-slate-900 mt-0.5">
-              {myTaughtSkill.name}
-            </p>
+      <div className="grid grid-cols-1 md:grid-cols-11 gap-2.5 items-center">
+        <div className="md:col-span-5 px-4 py-3 rounded-2xl bg-sage-soft/75 border border-sage-border flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2 min-w-0">
+            <GraduationCap
+              className="w-4 h-4 text-sage-ink shrink-0"
+              aria-hidden="true"
+            />
+            <div className="min-w-0">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-sage-ink block">
+                Você ensina
+              </span>
+              <span className="text-sm font-display font-bold text-ink truncate block">
+                {myTaughtSkill.name}
+              </span>
+            </div>
           </div>
-          <span className="badge-neutral text-[10px]">
+          <span className="badge-neutral text-[10px] py-0.5 shrink-0">
             {myTaughtSkill.category}
           </span>
         </div>
 
         <div className="md:col-span-1 flex justify-center">
-          <div className="w-8 h-8 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-indigo-900">
-            <ArrowLeftRight className="w-4 h-4" />
+          <div
+            aria-hidden="true"
+            className="w-8 h-8 rounded-full bg-mist border border-edge flex items-center justify-center text-brand-ink"
+          >
+            <ArrowLeftRight className="w-3.5 h-3.5" />
           </div>
         </div>
 
-        <div className="md:col-span-5 p-3.5 rounded-xl bg-indigo-50/50 border border-indigo-200 flex items-center justify-between">
-          <div>
-            <span className="text-[11px] font-bold uppercase tracking-wider text-indigo-900 flex items-center gap-1.5">
-              <BookOpen className="w-3.5 h-3.5" />
-              {partner.name.split(" ")[0]} Ensina
-            </span>
-            <p className="text-sm font-serif font-bold text-slate-900 mt-0.5">
-              {myLearnedSkill.name}
-            </p>
+        <div className="md:col-span-5 px-4 py-3 rounded-2xl bg-brand-soft/75 border border-brand-border flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2 min-w-0">
+            <BookOpen
+              className="w-4 h-4 text-brand-ink shrink-0"
+              aria-hidden="true"
+            />
+            <div className="min-w-0">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-brand-ink block">
+                {partner.name.split(" ")[0]} ensina
+              </span>
+              <span className="text-sm font-display font-bold text-ink truncate block">
+                {myLearnedSkill.name}
+              </span>
+            </div>
           </div>
-          <span className="badge-neutral text-[10px]">
+          <span className="badge-neutral text-[10px] py-0.5 shrink-0">
             {myLearnedSkill.category}
           </span>
         </div>
       </div>
 
-      {/* Mensagem da Proposta */}
-      {exchange.message && (
-        <div className="p-3.5 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-700 flex items-start gap-2.5">
-          <MessageSquare className="w-4 h-4 text-slate-400 shrink-0 mt-0.5" />
-          <div>
-            <span className="font-semibold text-slate-900">
-              Mensagem da proposta:{" "}
-            </span>
-            <span>{exchange.message}</span>
-          </div>
-        </div>
-      )}
-
       {/* Stepper Pedagógico de 6 Estados */}
       <ExchangeStepper currentStatus={exchange.status} role={role} />
 
       {feedbackError && (
-        <div className="p-3 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-xs flex items-center gap-2">
-          <AlertCircle className="w-4 h-4 text-amber-600 shrink-0" />
+        <div
+          role="alert"
+          className="p-3.5 rounded-2xl bg-danger-soft border border-danger-border text-danger-ink text-xs flex items-center gap-2.5"
+        >
+          <AlertCircle
+            className="w-4 h-4 text-danger-ink shrink-0"
+            aria-hidden="true"
+          />
           <span>{feedbackError}</span>
         </div>
       )}
 
-      {/* Avaliações já registradas nesta troca */}
+      {/* Avaliações já registradas */}
       {exchange.reviews.length > 0 && (
-        <div className="pt-2 space-y-2">
-          <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-            Pareceres Acadêmicos Registrados ({exchange.reviews.length})
-          </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {exchange.reviews.map((rev) => (
-              <div
-                key={rev.id}
-                className="p-3 rounded-lg bg-amber-50/40 border border-amber-200 text-xs space-y-1"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="font-semibold text-slate-900">
-                    {rev.authorName}
-                  </span>
-                  <span className="inline-flex items-center gap-1 font-bold text-amber-700">
-                    <Star className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />
-                    {rev.rating}.0
-                  </span>
-                </div>
-                <p className="text-slate-600 italic">&ldquo;{rev.comment}&rdquo;</p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+          {exchange.reviews.map((rev) => (
+            <div
+              key={rev.id}
+              className="p-3 rounded-2xl bg-amber-soft/65 border border-amber-border text-xs space-y-1"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-semibold text-ink">{rev.authorName}</span>
+                <span className="inline-flex items-center gap-1 font-bold text-amber-ink tabular-nums">
+                  <Star
+                    className="w-3.5 h-3.5 fill-amber-vivid text-amber-vivid"
+                    aria-hidden="true"
+                  />
+                  {rev.rating}.0
+                </span>
               </div>
-            ))}
-          </div>
+              <p className="text-ink-secondary italic leading-relaxed">
+                &ldquo;{rev.comment}&rdquo;
+              </p>
+            </div>
+          ))}
         </div>
       )}
 
-      {/* Barra de Ações Contextuais por Papel do Usuário */}
-      <div className="pt-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-3 text-xs text-slate-500">
+      {/* Barra de Ações */}
+      <div className="pt-3 border-t border-edge flex flex-wrap items-center justify-between gap-3">
+        <div>
           {canScheduleMeeting && (
             <Link
               href={`/calendar?exchangeId=${exchange.id}`}
-              className="inline-flex items-center gap-1.5 font-semibold text-indigo-900 hover:underline"
+              className="btn-secondary text-xs py-2 px-4 tabular-nums"
             >
-              <Calendar className="w-3.5 h-3.5" />
-              Agendar Sessão ({exchange.meetingsCount} encontro
-              {exchange.meetingsCount === 1 ? "" : "s"})
+              <Calendar
+                className="w-3.5 h-3.5 text-brand-ink"
+                aria-hidden="true"
+              />
+              Agendar ({exchange.meetingsCount})
             </Link>
           )}
         </div>
@@ -284,13 +315,13 @@ export default function ExchangeCard({
               onClick={() => handleTransition(act.nextStatus)}
               className={
                 act.variant === "emerald"
-                  ? "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-emerald-700 text-white hover:bg-emerald-800 disabled:opacity-50 transition-colors"
+                  ? "btn-sage text-xs py-2 px-4"
                   : act.variant === "primary"
-                  ? "btn-primary text-xs py-2 px-3.5"
-                  : "btn-secondary text-xs py-2 px-3.5"
+                  ? "btn-primary text-xs py-2 px-4"
+                  : "btn-secondary text-xs py-2 px-4"
               }
             >
-              <CheckCircle2 className="w-3.5 h-3.5" />
+              <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
               {isPending ? "Atualizando..." : act.buttonLabel}
             </button>
           ))}

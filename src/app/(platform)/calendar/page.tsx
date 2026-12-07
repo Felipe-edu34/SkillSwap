@@ -8,7 +8,8 @@ import MeetingForm, {
 import MeetingCard, {
   type MeetingCardItem,
 } from "@/components/calendar/MeetingCard";
-import { Calendar as CalendarIcon, CheckCircle2 } from "lucide-react";
+import InfoPopover from "@/components/ui/InfoPopover";
+import { Calendar as CalendarIcon } from "lucide-react";
 
 export const metadata = {
   title: "Agenda Acadêmica de Encontros",
@@ -22,7 +23,6 @@ export default async function CalendarPage({
   const { exchangeId: preselectedExchangeId } = await searchParams;
   const user = await requireCurrentUser();
 
-  // Busca trocas confirmadas ou em andamento para o seletor de agendamento
   const activeExchanges = await prisma.exchange.findMany({
     where: {
       OR: [{ requesterId: user.id }, { receiverId: user.id }],
@@ -73,7 +73,6 @@ export default async function CalendarPage({
     }
   );
 
-  // Busca todos os encontros vinculados às trocas do usuário logado
   const meetings = await prisma.meeting.findMany({
     where: {
       exchange: {
@@ -163,8 +162,24 @@ export default async function CalendarPage({
   });
 
   return (
-    <div className="space-y-8">
-      {/* Formulário de Agendamento de Sessão (Online ou Presencial com Geolocation) */}
+    <div className="space-y-7">
+      <div className="flex items-center gap-2">
+        <h1 className="text-2xl sm:text-3xl font-display font-bold text-ink">
+          Agenda Acadêmica
+        </h1>
+        <InfoPopover
+          label="Sobre exportação e integração de agenda"
+          title="Integração Híbrida"
+          align="left"
+          compact
+        >
+          Os agendamentos geram links diretos para o Google Calendar,
+          sincronizam via OAuth2 quando configurado e oferecem download em
+          formato universal <code>.ics</code> (RFC 5545).
+        </InfoPopover>
+      </div>
+
+      {/* Formulário de Agendamento de Sessão */}
       <MeetingForm
         exchanges={schedulableOptions}
         defaultExchangeId={preselectedExchangeId}
@@ -173,35 +188,33 @@ export default async function CalendarPage({
       />
 
       {/* Lista Cronológica de Encontros Agendados */}
-      <section className="space-y-4">
-        <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+      <section aria-labelledby="scheduled-meetings-heading" className="space-y-4">
+        <div className="flex items-center justify-between border-b border-edge pb-3">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-indigo-50 border border-indigo-200 text-indigo-900 flex items-center justify-center">
+            <div
+              aria-hidden="true"
+              className="w-9 h-9 rounded-2xl bg-brand-soft border border-brand-border text-brand-ink flex items-center justify-center"
+            >
               <CalendarIcon className="w-4 h-4" />
             </div>
-            <div>
-              <h2 className="text-lg font-serif font-bold text-slate-900">
-                Sessões de Mentoria Agendadas
-              </h2>
-              <p className="text-xs text-slate-500">
-                Exporte qualquer encontro para o Google Calendar ou baixe o arquivo universal .ICS
-              </p>
-            </div>
+            <h2
+              id="scheduled-meetings-heading"
+              className="text-base sm:text-lg font-display font-bold text-ink"
+            >
+              Sessões Agendadas
+            </h2>
           </div>
 
-          <span className="badge-learn">
-            {meetingItems.length}{" "}
-            {meetingItems.length === 1 ? "sessão" : "sessões"}
-          </span>
+          <span className="badge-learn tabular-nums">{meetingItems.length}</span>
         </div>
 
         {meetingItems.length === 0 ? (
-          <div className="academic-card p-10 text-center space-y-2 border-dashed">
-            <p className="text-sm font-semibold text-slate-700">
-              Nenhum encontro agendado até o momento
+          <div className="academic-card rounded-3xl p-10 text-center space-y-1.5 border-dashed border-edge-strong/50">
+            <p className="text-sm font-semibold text-ink">
+              Nenhum encontro agendado
             </p>
-            <p className="text-xs text-slate-500 max-w-md mx-auto">
-              Utilize o formulário acima para definir a data, horário e modalidade (Online ou Presencial no campus) da sua próxima mentoria.
+            <p className="text-xs text-ink-muted">
+              Use o formulário acima para agendar sua próxima sessão.
             </p>
           </div>
         ) : (
@@ -212,14 +225,6 @@ export default async function CalendarPage({
           </div>
         )}
       </section>
-
-      {/* Nota Técnica de Compatibilidade Google Calendar & RFC 5545 */}
-      <div className="academic-card p-4 bg-slate-50/80 border-slate-200 flex items-center gap-3 text-xs text-slate-600">
-        <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0" />
-        <span>
-          <strong>Integração Híbrida Ativa:</strong> Os agendamentos geram automaticamente links diretos para o <strong>Google Calendar</strong>, sincronizam via OAuth2 quando configurado no servidor e disponibilizam download nativo em formato <code>.ics</code> (RFC 5545) via <code>/api/calendar/[meetingId]/ics</code>.
-        </span>
-      </div>
     </div>
   );
 }
