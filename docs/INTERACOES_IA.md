@@ -162,3 +162,82 @@ O projeto foi conduzido por meio de **engenharia de prompt estruturada e entrega
   9. `feat(exchanges)`: máquina de 6 estados, stepper pedagógico e avaliações
   10. `feat(calendar)`: agenda, integração Google Calendar, rota `.ics` e documentação
   11. `docs(readme)`: detalhamento completo do `README.md`
+
+---
+
+### Interação 8 — Redesign Visual e Acessibilidade Universal (Paleta Terrosa, Glassmorphism & Tipografia Aberta)
+
+**Objetivo:** Redesenhar integralmente a camada visual e interativa do SkillSwap com design system acessível (WCAG 2.2 AA/AAA), mantendo intactas todas as regras de negócio, rotas, Server Actions e Route Handlers.
+
+**Prompt utilizado:**
+> Atue como um Principal Product Designer e Design Engineer especialista em UI/UX moderno, design systems acessíveis (WCAG 2.2 AA/AAA) e Next.js (App Router + Tailwind CSS).
+>
+> Quero redesenhar completamente a camada visual e interativa do projeto **SkillSwap**, mantendo 100% intactas as regras de negócio, rotas, Server Actions, Route Handlers, `<Form>` de `next/form`, máquina de 6 estados de troca, cálculo de compatibilidade/Haversine e funcionalidades existentes.
+>
+> - **Direção Estética & Surface System:** Glassmorphism & blur contido (`backdrop-blur-md` / `backdrop-blur-xl`) com fallbacks sólidos, cantos consistentes (`rounded-2xl`/`rounded-3xl`, `rounded-full`, `rounded-xl`) e animações suaves respeitando `@media (prefers-reduced-motion: reduce)`.
+> - **Tipografia Legível:** `Inter` (`tabular-nums`) para UI/dados + fonte open-source (`Plus Jakarta Sans` via `next/font/google`, SIL OFL) para títulos.
+> - **Paleta de Cores em Tom Terroso:** fundos areia quente/espresso (`#F7F4EF` / `#181512`), primária terracota (`#9A431E` / `#B4532A`), apoio oliva (`#4D6A53`) e ocre (`#A87428`).
+> - **Acessibilidade Universal (Visual, Motora, Auditiva e Cognitiva):** contraste WCAG AA/AAA, nunca depender apenas de cor (ícones + rótulos), landmarks semânticos, `skip-link`, alvos mínimos `44x44px`, `Esc` e focus trap em modais, `aria-live` e suporte a zoom 200%.
+
+**Principais resultados gerados pela IA:**
+- Atualização de `tailwind.config.ts`, `src/app/globals.css` e `src/app/layout.tsx` com tokens terrosos (Light e Dark Espresso), fontes `Inter` + `Plus Jakarta Sans`, `.skip-link`, fallbacks `@supports not (backdrop-filter)` / `prefers-reduced-transparency` e `@media (prefers-reduced-motion: reduce)`.
+- Criação do componente `src/components/layout/ThemeToggle.tsx` com persistência em `localStorage`.
+- Redesign completo de `/`, `/login`, `/register`, `Sidebar.tsx`, `Topbar.tsx`, `/skills` (`SkillForm.tsx`, `UserSkillCard.tsx`), `/matches`, `/discover` (`DiscoverFilters.tsx`, `MentorCard.tsx`, `ProposeExchangeModal.tsx`), `/profiles/[id]`, `/exchanges` (`ExchangesTabs.tsx`, `ExchangeStepper.tsx`, `ExchangeCard.tsx`, `ReviewModal.tsx`), `/calendar` (`MeetingForm.tsx`, `MeetingCard.tsx`) e estados globais `loading.tsx`/`error.tsx`/`not-found.tsx`.
+- Implementação de indicadores não cromáticos de nível (`SignalLow`, `SignalMedium`, `SignalHigh`), padrão WAI-ARIA Tabs/Radiogroup, modais acessíveis com focus trap e validações limpas com `npx tsc --noEmit` e `npm run build`.
+
+---
+
+### Interação 9 — Versionamento do Redesign em Nova Branch (Git Flow & Conventional Commits)
+
+**Prompt utilizado:**
+> faça os commits das alterações para uma nova branch, seguindo git flow e conventional commits
+
+**Principais resultados gerados pela IA:**
+- Criação da branch `feature/ui-redesign-terroso` a partir de `main`.
+- Separação das alterações em 7 commits semânticos seguindo *Conventional Commits*:
+  1. `11bafb9` — `feat(design-system): configurar paleta terrosa, tipografia Inter/Plus Jakarta Sans, glassmorphism e acessibilidade`
+  2. `f736e43` — `feat(layout): redesenhar shell da plataforma (Sidebar, Topbar) e estados globais de feedback`
+  3. `d184f09` — `feat(auth): redesenhar landing page e fluxos de login e cadastro com acessibilidade`
+  4. `fa45f9f` — `feat(skills): redesenhar portfolio de competencias e formularios com indicadores nao cromaticos`
+  5. `122eaa9` — `feat(discover): redesenhar matches, catalogo com filtros glassmorphism, MentorCard e perfis`
+  6. `984bcaa` — `feat(exchanges): redesenhar painel de trocas, abas WAI-ARIA, stepper de 6 etapas e modal de avaliacao`
+  7. `6bb3e60` — `feat(calendar): redesenhar agenda academica, formulario de sessao e cards de encontro`
+
+---
+
+### Interação 10 — Evolução do Design System: Paleta Calma Azul/Verde para Estudos, Minimalismo & Revelação Progressiva (`hover` + `(i)`)
+
+**Objetivo:** Migrar o design system para uma paleta calma de azul e verde propícia aos estudos, reduzir drasticamente o texto fixo na tela priorizando ícones expressivos e mover detalhes secundários para revelação sob demanda via `hover` / `focus` e ícone de informação `(i)`.
+
+**Prompt utilizado:**
+> Atue como um Principal Product Designer e Design Engineer especialista em UI/UX moderno, design systems acessíveis (WCAG 2.2 AA/AAA) e Next.js (App Router + Tailwind CSS).
+>
+> Quero redesenhar a camada visual e interativa do projeto **SkillSwap**, mantendo 100% intactas as regras de negócio, rotas, Server Actions, Route Handlers, `<Form>` de `next/form`, máquina de 6 estados de troca, cálculo de compatibilidade/Haversine e funcionalidades existentes.
+>
+> - **Paleta de Cores Receptiva para Estudos (Azul e/ou Verde):** fundos claros azul-gelo / verde-névoa (`#F4F8F7`) e modo escuro azul-ardósia/verde-profundo (`#10191D` / `#162226`), primária azul petróleo sereno (`#1D5B79`), apoio verde acadêmico/sálvia (`#1B6B5A`) e bordas sutis (`#D6E2E0`).
+> - **Minimalismo, Prioridade a Ícones e Informação Sob Demanda (`hover` + `i`):** menos texto na tela, priorização de ícones expressivos e revelação progressiva (tooltip/popover no `hover`, `focus` e clique no botão `(i)` para toque/mobile) para explicações, bios, ementas, critérios de match, mensagens de proposta e etapas.
+> - **Estética Moderna, Tipografia e Acessibilidade Universal:** `backdrop-blur`, cantos arredondados, animações suaves (`prefers-reduced-motion`), `Inter` + `Plus Jakarta Sans`, WCAG 2.2 AA/AAA com `aria-expanded`, `aria-controls` e fechamento por `Esc`.
+
+**Principais resultados gerados pela IA:**
+- Migração dos tokens em `tailwind.config.ts` e `src/app/globals.css` para a paleta calma Azul & Verde (`brand`, `sage`, `amber`, `mist`, `canvas`, `surface`) nos modos claro (`#F4F8F7`) e escuro (`#10191D`).
+- Criação da primitiva acessível `src/components/ui/InfoPopover.tsx` com suporte simultâneo a `hover`, `focus`, clique/toque, `Esc` para fechar, `aria-expanded`, `aria-controls` e superfície glassmorphism.
+- Refatoração minimalista com revelação progressiva em `Topbar.tsx`, `Sidebar.tsx`, `/`, `/login`, `/register`, `/skills` (`UserSkillCard`, `SkillForm`), `/matches`, `/discover` (`MentorCard` com bios e razões de match sob `(i)`), `/profiles/[id]`, `/exchanges` (`ExchangeStepper` com descrições das 6 etapas sob `(i)` e `ExchangeCard` com mensagem da proposta sob popover) e `/calendar`.
+- Validação completa com `npx tsc --noEmit` e `npm run build` (19/19 rotas geradas sem alterações em lógica de negócio).
+
+---
+
+### Interação 11 — Commits da Paleta Azul/Verde e Renomeação da Branch para `ui-redesign`
+
+**Prompt utilizado:**
+> faça os commits e troque o nome da branch para "ui-redesign"
+
+**Principais resultados gerados pela IA:**
+- Renomeação da branch de trabalho para `ui-redesign`.
+- Registro de 7 commits atômicos em *Conventional Commits*:
+  1. `5e42f9a` — `feat(design-system): migrar tokens para paleta azul e verde e criar componente InfoPopover`
+  2. `c84c933` — `feat(layout): atualizar shell e estados globais com paleta azul/verde e informacao sob demanda`
+  3. `043f7a4` — `feat(auth): aplicar paleta azul/verde, minimalismo e popovers informativos na landing e auth`
+  4. `75158f3` — `feat(skills): simplificar portfolio de competencias com ementas sob demanda`
+  5. `55c5326` — `feat(discover): aplicar paleta azul/verde, icones e revelacao progressiva em matches, catalogo e perfis`
+  6. `3c05675` — `feat(exchanges): simplificar painel de trocas, stepper de 6 etapas e avaliacoes com popovers`
+  7. `0ecead4` — `feat(calendar): atualizar agenda academica com paleta azul/verde e detalhes sob demanda`
