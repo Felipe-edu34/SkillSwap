@@ -11,8 +11,6 @@ interface DiscoverFiltersProps {
 
 /**
  * Formulário de Pesquisa e Filtragem via URL searchParams (Receitas 16 e 17).
- * Utiliza o componente <Form action="/discover"> de "next/form" ensinado na Receita 17,
- * realizando navegação client-side para atualizar os searchParams sem recarregar o layout.
  */
 export default function DiscoverFilters({
   currentQuery,
@@ -26,16 +24,15 @@ export default function DiscoverFilters({
   return (
     <section
       aria-label="Filtros de busca do catálogo"
-      className="surface-glass-strong rounded-3xl p-5 sm:p-6 space-y-4"
+      className="surface-glass-strong rounded-3xl p-5 space-y-4"
     >
       <Form
         action="/discover"
-        className="grid grid-cols-1 md:grid-cols-12 gap-4 items-end"
+        className="grid grid-cols-1 md:grid-cols-12 gap-3.5 items-end"
       >
-        {/* Busca textual por habilidade, mentor, curso ou cidade */}
         <div className="md:col-span-5">
           <label htmlFor="idSearchQuery" className="label-academic">
-            Pesquisar Disciplina, Mentor ou Instituição
+            Buscar
           </label>
           <div className="relative">
             <Search
@@ -47,16 +44,15 @@ export default function DiscoverFilters({
               name="q"
               type="text"
               defaultValue={currentQuery}
-              placeholder="Ex.: Python, Inglês, Cálculo, UFRN..."
+              placeholder="Disciplina, mentor, curso ou cidade..."
               className="input-academic pl-10"
             />
           </div>
         </div>
 
-        {/* Filtro por Categoria Acadêmica */}
         <div className="md:col-span-3">
           <label htmlFor="idCategoryFilter" className="label-academic">
-            Área / Categoria
+            Área
           </label>
           <select
             id="idCategoryFilter"
@@ -64,7 +60,7 @@ export default function DiscoverFilters({
             defaultValue={currentCategory}
             className="input-academic"
           >
-            <option value="">Todas as áreas acadêmicas</option>
+            <option value="">Todas as áreas</option>
             {categories.map((cat) => (
               <option key={cat} value={cat}>
                 {cat}
@@ -73,10 +69,9 @@ export default function DiscoverFilters({
           </select>
         </div>
 
-        {/* Filtro por Modalidade (Ensina / Quer Aprender) */}
         <div className="md:col-span-2">
           <label htmlFor="idTypeFilter" className="label-academic">
-            Papel na Disciplina
+            Papel
           </label>
           <select
             id="idTypeFilter"
@@ -84,13 +79,12 @@ export default function DiscoverFilters({
             defaultValue={currentType}
             className="input-academic"
           >
-            <option value="">Ensina ou Aprende</option>
-            <option value="TEACH">Pode Ensinar</option>
-            <option value="LEARN">Quer Aprender</option>
+            <option value="">Todos</option>
+            <option value="TEACH">Ensina</option>
+            <option value="LEARN">Aprende</option>
           </select>
         </div>
 
-        {/* Botões de Ação */}
         <div className="md:col-span-2 flex items-center gap-2">
           <button type="submit" className="btn-primary w-full">
             <Filter className="w-4 h-4" aria-hidden="true" />
@@ -109,21 +103,18 @@ export default function DiscoverFilters({
         </div>
       </Form>
 
-      {/* Atalhos Rápidos de Categoria via <Link> (Receita 15) */}
+      {/* Atalhos Rápidos de Categoria via <Link> */}
       <nav
         aria-label="Atalhos por área de estudo"
-        className="flex flex-wrap items-center gap-2 pt-3 border-t border-edge"
+        className="flex flex-wrap items-center gap-1.5 pt-3 border-t border-edge"
       >
-        <span className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted mr-1">
-          Áreas de estudo:
-        </span>
         <Link
           href="/discover"
           aria-current={!currentCategory ? "true" : undefined}
-          className={`inline-flex items-center min-h-[38px] px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors ${
+          className={`inline-flex items-center min-h-[36px] px-3.5 py-1 rounded-full text-xs font-semibold transition-colors ${
             !currentCategory
-              ? "bg-terracotta text-white shadow-xs"
-              : "bg-stone/75 text-ink-secondary hover:bg-stone hover:text-ink border border-edge"
+              ? "bg-brand text-white shadow-xs"
+              : "bg-mist/75 text-ink-secondary hover:bg-mist hover:text-ink border border-edge"
           }`}
         >
           Todas
@@ -138,10 +129,10 @@ export default function DiscoverFilters({
                 currentType ? `&type=${encodeURIComponent(currentType)}` : ""
               }${currentQuery ? `&q=${encodeURIComponent(currentQuery)}` : ""}`}
               aria-current={active ? "true" : undefined}
-              className={`inline-flex items-center min-h-[38px] px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors ${
+              className={`inline-flex items-center min-h-[36px] px-3.5 py-1 rounded-full text-xs font-semibold transition-colors ${
                 active
-                  ? "bg-terracotta text-white shadow-xs"
-                  : "bg-stone/75 text-ink-secondary hover:bg-stone hover:text-ink border border-edge"
+                  ? "bg-brand text-white shadow-xs"
+                  : "bg-mist/75 text-ink-secondary hover:bg-mist hover:text-ink border border-edge"
               }`}
             >
               {cat}

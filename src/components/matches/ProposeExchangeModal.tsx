@@ -14,6 +14,7 @@ import {
   AlertCircle,
   ExternalLink,
 } from "lucide-react";
+import InfoPopover from "@/components/ui/InfoPopover";
 
 export interface SkillOption {
   id: string;
@@ -147,22 +148,33 @@ export default function ProposeExchangeModal({
             aria-modal="true"
             aria-labelledby={titleId}
             aria-describedby={descId}
-            className="surface-glass-strong bg-surface/95 rounded-3xl max-w-lg w-full p-6 sm:p-7 space-y-5 shadow-earth-lg animate-modal-pop max-h-[90vh] overflow-y-auto"
+            className="surface-glass-strong bg-surface/95 rounded-3xl max-w-lg w-full p-6 space-y-4 shadow-calm-lg animate-modal-pop max-h-[90vh] overflow-y-auto"
           >
-            <div className="flex items-start justify-between gap-4 border-b border-edge pb-4">
-              <div>
-                <span
-                  id={descId}
-                  className="text-[11px] font-semibold uppercase tracking-wider text-terracotta-ink tabular-nums block"
+            <div className="flex items-start justify-between gap-4 border-b border-edge pb-3.5">
+              <div className="flex items-center gap-2">
+                <div>
+                  <span
+                    id={descId}
+                    className="text-[11px] font-semibold uppercase tracking-wider text-brand-ink tabular-nums block"
+                  >
+                    Etapa 1 de 6
+                  </span>
+                  <h2
+                    id={titleId}
+                    className="text-lg font-display font-bold text-ink mt-0.5"
+                  >
+                    Propor Troca com {receiverName}
+                  </h2>
+                </div>
+                <InfoPopover
+                  label="Como funciona a etapa 1"
+                  title="Formalização da Troca"
+                  align="left"
+                  compact
                 >
-                  Formalização de Intercâmbio • Etapa 1 de 6
-                </span>
-                <h2
-                  id={titleId}
-                  className="text-xl font-display font-bold text-ink mt-0.5"
-                >
-                  Propor Troca com {receiverName}
-                </h2>
+                  Ao enviar, o colega receberá sua proposta e poderá aceitá-la
+                  para liberar o agendamento de encontros na agenda.
+                </InfoPopover>
               </div>
               <button
                 type="button"
@@ -179,16 +191,13 @@ export default function ProposeExchangeModal({
               <div className="space-y-4">
                 <div
                   role="alert"
-                  className="p-4 rounded-2xl bg-ochre-soft border border-ochre-border text-ochre-ink text-xs space-y-1.5 leading-relaxed"
+                  className="p-4 rounded-2xl bg-amber-soft border border-amber-border text-amber-ink text-xs space-y-1.5 leading-relaxed"
                 >
-                  <p className="font-semibold">
-                    Requisitos para propor uma troca acadêmica:
-                  </p>
+                  <p className="font-semibold">Competências necessárias:</p>
                   <p>
-                    Você precisa ter ao menos uma competência cadastrada como{" "}
-                    <strong>&ldquo;Pode Ensinar&rdquo;</strong> em seu
-                    portfólio, e {firstName} deve possuir ao menos uma
-                    competência disponível para ensinar.
+                    Você precisa ter ao menos 1 competência em{" "}
+                    <strong>&ldquo;Pode Ensinar&rdquo;</strong> e {firstName}{" "}
+                    também deve possuir ao menos 1 competência ofertada.
                   </p>
                 </div>
                 <div className="flex flex-wrap justify-end gap-2">
@@ -200,37 +209,37 @@ export default function ProposeExchangeModal({
                     Fechar
                   </button>
                   <Link href="/skills" className="btn-primary text-xs">
-                    Cadastrar Minhas Competências
+                    Minhas Competências
                   </Link>
                 </div>
               </div>
             ) : state.success ? (
-              <div className="space-y-5 py-2">
+              <div className="space-y-4 py-2">
                 <div
                   role="status"
                   aria-live="polite"
-                  className="p-4 rounded-2xl bg-olive-soft border border-olive-border text-olive-ink text-sm flex items-start gap-3"
+                  className="p-4 rounded-2xl bg-sage-soft border border-sage-border text-sage-ink text-sm flex items-start gap-3"
                 >
                   <CheckCircle2
-                    className="w-5 h-5 text-olive-ink shrink-0 mt-0.5"
+                    className="w-5 h-5 text-sage-ink shrink-0 mt-0.5"
                     aria-hidden="true"
                   />
                   <div className="space-y-1">
-                    <p className="font-semibold">Proposta Registrada!</p>
+                    <p className="font-semibold">Proposta Enviada!</p>
                     <p className="text-xs leading-relaxed">{state.message}</p>
                   </div>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-end gap-3">
+                <div className="flex flex-wrap items-center justify-end gap-2.5">
                   <button
                     type="button"
                     onClick={() => setOpen(false)}
                     className="btn-secondary text-xs"
                   >
-                    Continuar Explorando
+                    Continuar
                   </button>
                   <Link href="/exchanges" className="btn-primary text-xs">
-                    Ir para Painel de Trocas
+                    Painel de Trocas
                     <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
                   </Link>
                 </div>
@@ -253,13 +262,13 @@ export default function ProposeExchangeModal({
                   </div>
                 )}
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   <div>
                     <label
                       htmlFor={offeredSelectId}
-                      className="label-academic text-olive-ink"
+                      className="label-academic text-sage-ink"
                     >
-                      O que você vai ensinar
+                      Você ensina
                     </label>
                     <select
                       id={offeredSelectId}
@@ -278,9 +287,9 @@ export default function ProposeExchangeModal({
                   <div>
                     <label
                       htmlFor={requestedSelectId}
-                      className="label-academic text-terracotta-ink"
+                      className="label-academic text-brand-ink"
                     >
-                      O que {firstName} vai ensinar
+                      {firstName} ensina
                     </label>
                     <select
                       id={requestedSelectId}
@@ -299,14 +308,14 @@ export default function ProposeExchangeModal({
 
                 <div>
                   <label htmlFor={messageTextareaId} className="label-academic">
-                    Mensagem Acadêmica & Sugestão de Plano de Estudo
+                    Mensagem
                   </label>
                   <textarea
                     id={messageTextareaId}
                     name="message"
                     required
-                    rows={4}
-                    defaultValue={`Olá ${firstName}! Vi nossa compatibilidade no SkillSwap. Posso organizar encontros práticos para te ajudar na disciplina que ensino em troca da sua mentoria. Como está sua disponibilidade nesta semana?`}
+                    rows={3}
+                    defaultValue={`Olá ${firstName}! Vi nossa compatibilidade no SkillSwap e gostaria de trocar mentorias esta semana.`}
                     className="input-academic text-xs resize-none leading-relaxed"
                   />
                   {state.fieldErrors?.message && (
@@ -333,9 +342,7 @@ export default function ProposeExchangeModal({
                     className="btn-primary text-xs"
                   >
                     <Send className="w-3.5 h-3.5" aria-hidden="true" />
-                    {isPending
-                      ? "Enviando Solicitação..."
-                      : "Enviar Solicitação (Etapa 1)"}
+                    {isPending ? "Enviando..." : "Enviar Proposta"}
                   </button>
                 </div>
               </form>

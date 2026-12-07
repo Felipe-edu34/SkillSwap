@@ -4,6 +4,7 @@ import { getCurrentUser } from "@/lib/auth";
 import { calculateHaversineDistanceKm } from "@/lib/geolocation";
 import DiscoverFilters from "@/components/matches/DiscoverFilters";
 import MentorCard from "@/components/matches/MentorCard";
+import InfoPopover from "@/components/ui/InfoPopover";
 import { Compass, RotateCcw } from "lucide-react";
 
 export const metadata = {
@@ -30,7 +31,6 @@ export default async function DiscoverPage({
 
   const currentUser = await getCurrentUser();
 
-  // Busca as habilidades de ensino do usuário logado para popular o modal "Propor Troca"
   let myTeachSkills: Array<{ id: string; name: string }> = [];
   if (currentUser) {
     const userSkills = await prisma.userSkill.findMany({
@@ -43,14 +43,12 @@ export default async function DiscoverPage({
     }));
   }
 
-  // Lista única de categorias disponíveis no catálogo
   const allSkills = await prisma.skill.findMany({
     select: { category: true },
     orderBy: { category: "asc" },
   });
   const categories = Array.from(new Set(allSkills.map((s) => s.category)));
 
-  // Consulta de mentores/estudantes filtrada no servidor a partir dos searchParams
   const users = await prisma.user.findMany({
     where: {
       AND: [
@@ -122,17 +120,31 @@ export default async function DiscoverPage({
 
   return (
     <div className="space-y-6">
-      <div className="space-y-1.5">
-        <span className="text-xs font-semibold uppercase tracking-wider text-terracotta-ink">
-          Diretório Colaborativo da Rede
-        </span>
-        <h1 className="text-2xl sm:text-3xl font-display font-bold text-ink">
-          Explorar Mentores, Estudantes e Disciplinas
-        </h1>
-        <p className="text-sm text-ink-secondary leading-relaxed max-w-2xl">
-          Filtre por disciplina, área acadêmica ou papel na troca para encontrar
-          parceiros de estudo compatíveis.
-        </p>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-2">
+          <h1 className="text-2xl sm:text-3xl font-display font-bold text-ink">
+            Explorar Catálogo
+          </h1>
+          <InfoPopover
+            label="Como usar o catálogo"
+            title="Busca e Filtros"
+            align="left"
+            compact
+          >
+            Pesquise por disciplina, mentor, instituição ou cidade, ou filtre
+            por área acadêmica e papel (Ensina / Aprende).
+          </InfoPopover>
+        </div>
+
+        <div
+          role="status"
+          aria-live="polite"
+          className="badge-neutral tabular-nums"
+        >
+          {users.length}{" "}
+          {users.length === 1 ? "perfil encontrado" : "perfis encontrados"}
+          {trimmedCategory ? ` • ${trimmedCategory}` : ""}
+        </div>
       </div>
 
       {/* Formulário de Pesquisa GET via next/form (Receita 17) */}
@@ -143,46 +155,27 @@ export default async function DiscoverPage({
         categories={categories}
       />
 
-      {/* Resumo dos Resultados com região aria-live para leitores de tela */}
-      <div
-        role="status"
-        aria-live="polite"
-        className="flex items-center justify-between text-xs sm:text-sm text-ink-secondary px-1"
-      >
-        <span className="tabular-nums">
-          Exibindo <strong className="text-ink">{users.length}</strong>{" "}
-          {users.length === 1
-            ? "estudante/mentor encontrado"
-            : "estudantes/mentores encontrados"}
-          {trimmedQ && ` para "${trimmedQ}"`}
-          {trimmedCategory && ` na área de ${trimmedCategory}`}
-          {validType === "TEACH" && " (filtrando por quem ensina)"}
-          {validType === "LEARN" && " (filtrando por quem quer aprender)"}
-        </span>
-      </div>
-
       {/* Grade de Fichas de Mentoria */}
       {users.length === 0 ? (
         <div className="academic-card rounded-3xl p-10 text-center space-y-4">
-          <div className="w-14 h-14 rounded-2xl bg-stone border border-edge text-ink-secondary flex items-center justify-center mx-auto">
-            <Compass className="w-6 h-6" aria-hidden="true" />
+          <div className="w-12 h-12 rounded-2xl bg-mist border border-edge text-ink-secondary flex items-center justify-center mx-auto">
+            <Compass className="w-5 h-5" aria-hidden="true" />
           </div>
-          <div className="space-y-1.5 max-w-md mx-auto">
+          <div className="space-y-1 max-w-md mx-auto">
             <h2 className="text-lg font-display font-bold text-ink">
-              Nenhum colega ou disciplina corresponde aos filtros aplicados
+              Nenhum resultado para os filtros aplicados
             </h2>
-            <p className="text-xs sm:text-sm text-ink-secondary leading-relaxed">
-              Tente remover o filtro de categoria ou buscar por um termo mais
-              abrangente.
+            <p className="text-xs sm:text-sm text-ink-secondary">
+              Remova algum filtro ou busque por outro termo.
             </p>
           </div>
           <Link href="/discover" className="btn-secondary text-xs">
             <RotateCcw className="w-4 h-4" aria-hidden="true" />
-            Limpar Filtros de Pesquisa
+            Limpar Filtros
           </Link>
         </div>
       ) : (
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
           {users.map((u) => {
             const teachSkills = u.skills
               .filter((us) => us.type === "TEACH")

@@ -6,7 +6,6 @@ import {
   BookOpen,
   Sparkles,
   UserCheck,
-  CheckCircle2,
   LogIn,
   SignalLow,
   SignalMedium,
@@ -16,6 +15,7 @@ import { formatDistanceKm } from "@/lib/geolocation";
 import ProposeExchangeModal, {
   type SkillOption,
 } from "@/components/matches/ProposeExchangeModal";
+import InfoPopover from "@/components/ui/InfoPopover";
 import type { SkillSummary } from "@/lib/matching";
 
 export interface MentorCardProps {
@@ -30,7 +30,6 @@ export interface MentorCardProps {
   reviewsCount: number;
   completedExchangesCount?: number;
   distanceKm?: number | null;
-  // Campos opcionais de Match (presentes em /matches e quando logado)
   score?: number;
   matchType?:
     | "RECIPROCO_DIRETO"
@@ -41,7 +40,6 @@ export interface MentorCardProps {
   reasons?: string[];
   suggestedOfferedSkillId?: string | null;
   suggestedRequestedSkillId?: string | null;
-  // Contexto do usuário logado para habilitar o modal "Propor Troca"
   isAuthenticated: boolean;
   isCurrentUser?: boolean;
   myTeachSkills: SkillOption[];
@@ -89,17 +87,17 @@ export default function MentorCard({
 
   return (
     <article
-      className={`academic-card academic-card-hover rounded-3xl p-6 flex flex-col justify-between space-y-5 ${
-        isTopReciprocal ? "ring-1 ring-olive/35 border-olive-border" : ""
+      className={`academic-card academic-card-hover rounded-3xl p-5 sm:p-6 flex flex-col justify-between space-y-4 ${
+        isTopReciprocal ? "ring-1 ring-sage/35 border-sage-border" : ""
       }`}
     >
       <div className="space-y-4">
-        {/* Cabeçalho da Ficha de Mentoria */}
+        {/* Cabeçalho Enxuto da Ficha */}
         <div className="flex items-start justify-between gap-3">
-          <div className="flex items-start gap-3.5 min-w-0">
+          <div className="flex items-start gap-3 min-w-0">
             <div
               aria-hidden="true"
-              className="w-12 h-12 rounded-2xl bg-terracotta-soft border border-terracotta-border text-terracotta-ink font-display font-bold text-base flex items-center justify-center shrink-0 shadow-xs"
+              className="w-11 h-11 rounded-2xl bg-brand-soft border border-brand-border text-brand-ink font-display font-bold text-sm flex items-center justify-center shrink-0 shadow-xs"
             >
               {name
                 .split(" ")
@@ -110,62 +108,101 @@ export default function MentorCard({
             </div>
 
             <div className="min-w-0">
-              <div className="flex flex-wrap items-center gap-2">
-                <h3 className="text-lg font-display font-bold text-ink truncate">
+              <div className="flex flex-wrap items-center gap-1.5">
+                <h3 className="text-base sm:text-lg font-display font-bold text-ink truncate">
                   <Link
                     href={`/profiles/${userId}`}
-                    className="hover:text-terracotta-ink transition-colors focus-visible:outline-none focus-visible:underline"
+                    className="hover:text-brand-ink transition-colors focus-visible:outline-none focus-visible:underline"
                   >
                     {name}
                   </Link>
                 </h3>
                 {isCurrentUser && (
-                  <span className="badge-neutral text-[11px] py-0.5">
+                  <span className="badge-neutral text-[10px] py-0.5">
                     Você
                   </span>
                 )}
+                {bio && (
+                  <InfoPopover
+                    label={`Sobre ${name}`}
+                    title={`Resumo de ${name.split(" ")[0]}`}
+                    align="left"
+                    compact
+                  >
+                    {bio}
+                  </InfoPopover>
+                )}
               </div>
 
-              <p className="text-xs font-medium text-terracotta-ink truncate mt-0.5">
-                {institutionOrArea || "Pesquisador / Estudante Universitário"}
+              <p className="text-xs font-medium text-brand-ink truncate mt-0.5">
+                {institutionOrArea || "Estudante / Pesquisador"}
               </p>
 
-              <div className="flex flex-wrap items-center gap-2.5 text-xs text-ink-muted mt-1.5">
+              <div className="flex flex-wrap items-center gap-2 text-[11px] text-ink-muted mt-1">
                 {city && (
                   <span className="inline-flex items-center gap-1">
-                    <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    <MapPin className="w-3 h-3 shrink-0" aria-hidden="true" />
                     {city}
                   </span>
                 )}
                 {formattedDistance && (
-                  <span className="inline-flex items-center gap-1 text-olive-ink font-semibold tabular-nums">
-                    • a {formattedDistance}
+                  <span className="text-sage-ink font-semibold tabular-nums">
+                    • ~{formattedDistance}
                   </span>
                 )}
               </div>
             </div>
           </div>
 
-          {/* Selo de Compatibilidade (%) + Avaliação Média */}
+          {/* Indicadores Numéricos: Compatibilidade + Nota + (i) Por quê? */}
           <div className="flex flex-col items-end gap-1.5 shrink-0">
             {score !== undefined && (
-              <div
-                className={`px-3 py-1 rounded-full text-xs font-bold border flex items-center gap-1.5 tabular-nums ${
-                  score >= 80
-                    ? "bg-olive-soft text-olive-ink border-olive-border"
-                    : score >= 60
-                    ? "bg-terracotta-soft text-terracotta-ink border-terracotta-border"
-                    : "bg-stone text-ink-secondary border-edge"
-                }`}
-              >
-                <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>{score}% Match</span>
+              <div className="flex items-center gap-1">
+                <span
+                  className={`px-2.5 py-1 rounded-full text-xs font-bold border inline-flex items-center gap-1 tabular-nums ${
+                    score >= 80
+                      ? "bg-sage-soft text-sage-ink border-sage-border"
+                      : score >= 60
+                      ? "bg-brand-soft text-brand-ink border-brand-border"
+                      : "bg-mist text-ink-secondary border-edge"
+                  }`}
+                >
+                  <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>{score}%</span>
+                </span>
+                {(headline || (reasons && reasons.length > 0)) && (
+                  <InfoPopover
+                    label={`Critérios do match com ${name}`}
+                    title={matchTypeLabel || "Critérios de Compatibilidade"}
+                    compact
+                  >
+                    <div className="space-y-1.5">
+                      {headline && (
+                        <p className="font-semibold text-ink">{headline}</p>
+                      )}
+                      {reasons && reasons.length > 0 && (
+                        <ul className="list-disc pl-4 space-y-0.5 text-[11px]">
+                          {reasons.map((r, i) => (
+                            <li key={i}>{r}</li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  </InfoPopover>
+                )}
               </div>
             )}
 
-            <div className="inline-flex items-center gap-1 text-xs font-semibold text-ochre-ink bg-ochre-soft border border-ochre-border px-2.5 py-0.5 rounded-full tabular-nums">
+            <div
+              className="badge-pending py-0.5 px-2.5 tabular-nums"
+              aria-label={
+                averageRating
+                  ? `Avaliação ${averageRating.toFixed(1)} com ${reviewsCount} pareceres`
+                  : "Novo mentor sem avaliações"
+              }
+            >
               <Star
-                className="w-3.5 h-3.5 fill-ochre-vivid text-ochre-vivid"
+                className="w-3.5 h-3.5 fill-amber-vivid text-amber-vivid"
                 aria-hidden="true"
               />
               {averageRating ? (
@@ -176,73 +213,35 @@ export default function MentorCard({
                   </span>
                 </span>
               ) : (
-                <span className="text-ink-secondary font-medium">
-                  Novo mentor
-                </span>
+                <span>Novo</span>
               )}
             </div>
           </div>
         </div>
 
-        {/* Bloco Explicativo do Porquê Houve Match */}
-        {headline && (
-          <div
-            className={`p-3.5 rounded-2xl border text-xs space-y-1.5 ${
-              isTopReciprocal
-                ? "bg-olive-soft/70 border-olive-border text-olive-ink"
-                : "bg-terracotta-soft/65 border-terracotta-border text-terracotta-ink"
-            }`}
-          >
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="font-bold flex items-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
-                {headline}
-              </span>
-              {matchTypeLabel && (
-                <span className="text-[10px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-surface border border-edge text-ink-secondary shrink-0">
-                  {matchTypeLabel}
-                </span>
-              )}
-            </div>
-
-            {reasons && reasons.length > 0 && (
-              <ul className="space-y-0.5 text-[11px] text-ink-secondary pl-5 list-disc leading-relaxed">
-                {reasons.map((r, i) => (
-                  <li key={i}>{r}</li>
-                ))}
-              </ul>
-            )}
-          </div>
-        )}
-
-        {/* Biografia Acadêmica Curta */}
-        {bio && (
-          <p className="text-xs sm:text-sm text-ink-secondary leading-relaxed line-clamp-2">
-            {bio}
-          </p>
-        )}
-
-        {/* Duas Seções Claramente Separadas: "Pode ensinar" vs. "Quer aprender" */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-          {/* Seção 1: Pode Ensinar */}
-          <div className="p-3.5 rounded-2xl bg-olive-soft/55 border border-olive-border/80 space-y-2.5">
-            <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-olive-ink">
+        {/* Duas Seções Compactas: Ensina vs Aprende */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div className="p-3 rounded-2xl bg-sage-soft/60 border border-sage-border/80 space-y-2">
+            <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-sage-ink">
               <GraduationCap className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Pode Ensinar</span>
+              <span>Ensina</span>
             </div>
             {teachSkills.length === 0 ? (
-              <p className="text-xs text-ink-muted italic">Não informado</p>
+              <p className="text-xs text-ink-muted italic">—</p>
             ) : (
               <div className="flex flex-wrap gap-1.5">
                 {teachSkills.map((s) => {
                   const level = LEVEL_META[s.level];
                   const LevelIcon = level.Icon;
                   return (
-                    <span key={s.skillId} className="badge-teach">
+                    <span key={s.skillId} className="badge-teach py-0.5">
                       <span>{s.name}</span>
-                      <span className="inline-flex items-center gap-0.5 text-[11px] opacity-90">
+                      <span
+                        title={`Nível ${level.label}`}
+                        className="inline-flex items-center gap-0.5 text-[10px] opacity-90"
+                      >
                         <LevelIcon className="w-3 h-3" aria-hidden="true" />
-                        {level.label}
+                        <span className="sr-only">{level.label}</span>
                       </span>
                     </span>
                   );
@@ -251,18 +250,17 @@ export default function MentorCard({
             )}
           </div>
 
-          {/* Seção 2: Quer Aprender */}
-          <div className="p-3.5 rounded-2xl bg-terracotta-soft/55 border border-terracotta-border/80 space-y-2.5">
-            <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-terracotta-ink">
+          <div className="p-3 rounded-2xl bg-brand-soft/60 border border-brand-border/80 space-y-2">
+            <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-brand-ink">
               <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Quer Aprender</span>
+              <span>Aprende</span>
             </div>
             {learnSkills.length === 0 ? (
-              <p className="text-xs text-ink-muted italic">Não informado</p>
+              <p className="text-xs text-ink-muted italic">—</p>
             ) : (
               <div className="flex flex-wrap gap-1.5">
                 {learnSkills.map((s) => (
-                  <span key={s.skillId} className="badge-learn">
+                  <span key={s.skillId} className="badge-learn py-0.5">
                     {s.name}
                   </span>
                 ))}
@@ -272,21 +270,17 @@ export default function MentorCard({
         </div>
       </div>
 
-      {/* Rodapé do Card: Link de Histórico Acadêmico + Botão Propor Troca */}
-      <div className="pt-4 border-t border-edge flex flex-wrap items-center justify-between gap-3">
+      {/* Rodapé Compacto */}
+      <div className="pt-3 border-t border-edge flex flex-wrap items-center justify-between gap-2.5">
         <Link
           href={`/profiles/${userId}`}
-          className="inline-flex items-center gap-1.5 min-h-[44px] px-2 -ml-2 rounded-full text-xs font-semibold text-ink-secondary hover:text-terracotta-ink transition-colors"
+          className="inline-flex items-center gap-1.5 min-h-[44px] px-2 -ml-2 rounded-full text-xs font-semibold text-ink-secondary hover:text-brand-ink transition-colors"
         >
-          <UserCheck
-            className="w-4 h-4 text-terracotta-ink"
-            aria-hidden="true"
-          />
-          <span>Histórico Acadêmico</span>
+          <UserCheck className="w-4 h-4 text-brand-ink" aria-hidden="true" />
+          <span>Perfil</span>
           {completedExchangesCount > 0 && (
             <span className="text-ink-muted font-normal tabular-nums">
-              ({completedExchangesCount} concluída
-              {completedExchangesCount > 1 ? "s" : ""})
+              • {completedExchangesCount}
             </span>
           )}
         </Link>
@@ -308,7 +302,7 @@ export default function MentorCard({
               className="btn-secondary text-xs py-2 px-4"
             >
               <LogIn className="w-3.5 h-3.5" aria-hidden="true" />
-              Entrar para Propor Troca
+              Entrar
             </Link>
           ))}
       </div>

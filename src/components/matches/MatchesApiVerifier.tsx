@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { RefreshCw, Code2, ChevronDown, ChevronUp } from "lucide-react";
+import InfoPopover from "@/components/ui/InfoPopover";
 
 interface ApiMatchPreview {
   userId: string;
@@ -13,7 +14,7 @@ interface ApiMatchPreview {
 
 /**
  * Componente Client-Side que demonstra o consumo direto da API própria
- * GET /api/matches a partir do navegador com fetch() + useState (Receitas 18, 19 e 23).
+ * GET /api/matches a partir do navegador com fetch() + useState.
  */
 export default function MatchesApiVerifier() {
   const [expanded, setExpanded] = useState(false);
@@ -43,25 +44,28 @@ export default function MatchesApiVerifier() {
   return (
     <section
       aria-label="Inspeção do endpoint de compatibilidade"
-      className="academic-card rounded-2xl p-4 sm:p-5 bg-stone/55 space-y-3"
+      className="academic-card rounded-2xl p-4 bg-mist/55 space-y-3"
     >
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-        <div className="flex items-center gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-2.5">
           <div
             aria-hidden="true"
-            className="w-10 h-10 rounded-2xl bg-surface border border-edge flex items-center justify-center text-terracotta-ink shrink-0"
+            className="w-9 h-9 rounded-2xl bg-surface border border-edge flex items-center justify-center text-brand-ink shrink-0"
           >
             <Code2 className="w-4 h-4" />
           </div>
-          <div>
-            <span className="text-xs font-semibold text-ink block">
-              Inspeção do Endpoint REST Próprio (GET /api/matches)
-            </span>
-            <span className="text-[11px] text-ink-muted leading-relaxed block">
-              Teste a consulta assíncrona via fetch() no cliente filtrando por
-              score mínimo.
-            </span>
-          </div>
+          <span className="text-xs font-semibold text-ink">
+            Endpoint <code className="font-mono text-brand-ink">GET /api/matches</code>
+          </span>
+          <InfoPopover
+            label="Sobre o inspetor de API"
+            title="Consulta Assíncrona REST"
+            align="left"
+            compact
+          >
+            Testa o endpoint JSON diretamente via fetch() no cliente filtrando
+            pelo percentual mínimo de compatibilidade.
+          </InfoPopover>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
@@ -87,7 +91,7 @@ export default function MatchesApiVerifier() {
               className={`w-3.5 h-3.5 ${loading ? "animate-spin" : ""}`}
               aria-hidden="true"
             />
-            {loading ? "Consultando..." : "Consultar API JSON"}
+            {loading ? "Consultando..." : "Consultar JSON"}
           </button>
 
           {apiData && (
@@ -118,18 +122,14 @@ export default function MatchesApiVerifier() {
           className="pt-3 border-t border-edge space-y-2.5 animate-fade-slide"
         >
           <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-ink-muted">
-            <span>
-              Resposta JSON de{" "}
-              <code className="font-mono text-terracotta-ink">
-                /api/matches?minScore={minScoreFilter}
-              </code>
-              :
-            </span>
+            <code className="font-mono text-brand-ink">
+              /api/matches?minScore={minScoreFilter}
+            </code>
             <span className="tabular-nums font-medium">
               {apiData.matches?.length ?? 0} resultado(s)
             </span>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
             {apiData.matches?.map((m) => (
               <div
                 key={m.userId}
@@ -141,7 +141,7 @@ export default function MatchesApiVerifier() {
                     {m.headline}
                   </p>
                 </div>
-                <span className="badge-teach tabular-nums shrink-0">
+                <span className="badge-teach tabular-nums shrink-0 py-0.5">
                   {m.score}%
                 </span>
               </div>
