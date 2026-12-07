@@ -4,13 +4,77 @@
 
 @layer base {
   :root {
-    --bg-canvas: #f8fafc;
-    --bg-surface: #ffffff;
-    --border-subtle: #e2e8f0;
-    --brand-primary: #312e81;
-    --brand-primary-hover: #3730a3;
-    --text-primary: #0f172a;
-    --text-secondary: #475569;
+    --bg-canvas: 247 244 239;
+    --bg-stone: 239 234 226;
+    --bg-surface: 252 251 248;
+    --bg-surface-hover: 243 238 230;
+    --border-subtle: 223 215 204;
+    --border-strong: 142 128 113;
+    --text-primary: 31 26 22;
+    --text-secondary: 78 68 59;
+    --text-muted: 107 94 83;
+
+    --terracotta: 154 67 30;
+    --terracotta-vivid: 180 83 42;
+    --terracotta-hover: 128 53 21;
+    --terracotta-soft: 250 236 229;
+    --terracotta-border: 229 191 169;
+    --terracotta-ink: 120 48 18;
+
+    --olive: 77 106 83;
+    --olive-hover: 61 85 66;
+    --olive-soft: 235 242 236;
+    --olive-border: 183 206 188;
+    --olive-ink: 42 65 48;
+
+    --ochre: 138 91 26;
+    --ochre-vivid: 168 116 40;
+    --ochre-hover: 112 73 19;
+    --ochre-soft: 250 241 225;
+    --ochre-border: 223 196 150;
+    --ochre-ink: 102 66 15;
+
+    --danger: 158 42 43;
+    --danger-soft: 252 234 234;
+    --danger-border: 229 179 179;
+    --danger-ink: 122 28 29;
+  }
+
+  .dark {
+    --bg-canvas: 24 21 18;
+    --bg-stone: 39 33 29;
+    --bg-surface: 34 29 25;
+    --bg-surface-hover: 46 39 34;
+    --border-subtle: 61 52 45;
+    --border-strong: 140 126 112;
+    --text-primary: 245 240 232;
+    --text-secondary: 213 203 191;
+    --text-muted: 176 163 149;
+
+    --terracotta: 180 83 42;
+    --terracotta-vivid: 196 95 52;
+    --terracotta-hover: 154 67 30;
+    --terracotta-soft: 56 35 27;
+    --terracotta-border: 110 62 43;
+    --terracotta-ink: 244 172 142;
+
+    --olive: 77 106 83;
+    --olive-hover: 63 90 69;
+    --olive-soft: 31 45 34;
+    --olive-border: 62 91 68;
+    --olive-ink: 182 216 188;
+
+    --ochre: 138 91 26;
+    --ochre-vivid: 217 155 67;
+    --ochre-hover: 115 75 20;
+    --ochre-soft: 51 39 23;
+    --ochre-border: 107 78 38;
+    --ochre-ink: 242 201 138;
+
+    --danger: 184 51 52;
+    --danger-soft: 56 29 30;
+    --danger-border: 115 50 52;
+    --danger-ink: 245 168 169;
   }
 
   html {
@@ -20,59 +84,163 @@
   }
 
   body {
-    @apply bg-slate-50 text-slate-900 font-sans selection:bg-indigo-900 selection:text-white;
+    @apply bg-canvas text-ink font-sans selection:bg-terracotta selection:text-white;
   }
 
   h1,
   h2,
+  h3,
   .font-academic {
-    font-family: var(--font-serif), Georgia, Cambria, "Times New Roman", Times, serif;
-    letter-spacing: -0.015em;
+    font-family: var(--font-display), var(--font-inter), system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--terracotta));
+    outline-offset: 2px;
   }
 }
 
 @layer components {
-  /* Superfícies e Cards Acadêmicos */
+  .skip-link {
+    @apply sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:inline-flex focus:items-center focus:min-h-[44px] focus:px-5 focus:py-2.5 focus:rounded-full focus:bg-terracotta focus:text-white focus:font-semibold focus:shadow-earth-lg;
+  }
+
+  /* Superfícies e Cards Táteis */
   .academic-card {
-    @apply bg-white border border-slate-200 rounded-xl shadow-xs transition-all duration-150;
+    @apply bg-surface border border-edge rounded-2xl shadow-xs transition-all duration-200 ease-fluid;
   }
 
   .academic-card-hover {
-    @apply hover:border-slate-300 hover:shadow-sm;
+    @apply hover:border-edge-strong/60 hover:shadow-earth hover:-translate-y-0.5 active:translate-y-0;
   }
 
-  /* Badges Semânticos de Aprendizado */
+  /* Glassmorphism contido com fallback sólido */
+  .surface-glass {
+    @apply bg-surface/80 backdrop-blur-md border border-edge/80 shadow-xs;
+  }
+
+  .surface-glass-strong {
+    @apply bg-surface/85 backdrop-blur-xl border border-edge shadow-earth;
+  }
+
+  /* Badges Semânticos (sempre acompanhados de ícones + rótulos) */
   .badge-teach {
-    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200;
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-olive-soft text-olive-ink border border-olive-border;
   }
 
   .badge-learn {
-    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-indigo-50 text-indigo-700 border border-indigo-200;
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-terracotta-soft text-terracotta-ink border border-terracotta-border;
   }
 
   .badge-pending {
-    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-amber-50 text-amber-700 border border-amber-200;
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-ochre-soft text-ochre-ink border border-ochre-border;
   }
 
   .badge-neutral {
-    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 text-slate-700 border border-slate-200;
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-stone text-ink-secondary border border-edge;
   }
 
-  /* Botões Institucionais */
+  /* Botões Táteis com alvos mínimos 44x44px */
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium bg-indigo-900 text-white hover:bg-indigo-800 focus:outline-none focus:ring-2 focus:ring-indigo-900 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-colors;
+    @apply inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full text-sm font-semibold bg-terracotta text-white hover:bg-terracotta-hover active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta focus-visible:ring-offset-2 focus-visible:ring-offset-canvas disabled:opacity-55 disabled:cursor-not-allowed transition-all duration-200 ease-fluid shadow-xs;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-300 disabled:opacity-50 transition-colors;
+    @apply inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full text-sm font-semibold bg-surface text-ink border border-edge-strong/70 hover:bg-surface-hover hover:border-edge-strong active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta focus-visible:ring-offset-2 focus-visible:ring-offset-canvas disabled:opacity-55 disabled:cursor-not-allowed transition-all duration-200 ease-fluid;
   }
 
-  /* Campos de Formulário */
+  .btn-olive {
+    @apply inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full text-sm font-semibold bg-olive text-white hover:bg-olive-hover active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive focus-visible:ring-offset-2 focus-visible:ring-offset-canvas disabled:opacity-55 disabled:cursor-not-allowed transition-all duration-200 ease-fluid shadow-xs;
+  }
+
+  .btn-ochre {
+    @apply inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full text-sm font-semibold bg-ochre text-white hover:bg-ochre-hover active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ochre focus-visible:ring-offset-2 focus-visible:ring-offset-canvas disabled:opacity-55 disabled:cursor-not-allowed transition-all duration-200 ease-fluid shadow-xs;
+  }
+
+  .btn-icon {
+    @apply inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-full text-ink-secondary hover:text-ink hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta transition-colors duration-150;
+  }
+
+  /* Campos de Formulário Acessíveis */
   .input-academic {
-    @apply w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-900 focus:outline-none focus:ring-1 focus:ring-indigo-900 transition-colors;
+    @apply w-full min-h-[44px] rounded-xl border border-edge-strong bg-surface px-4 py-2.5 text-sm text-ink placeholder:text-ink-muted focus:border-terracotta focus:outline-none focus:ring-2 focus:ring-terracotta/25 transition-colors duration-150;
   }
 
   .label-academic {
-    @apply block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5;
+    @apply block text-xs font-semibold tracking-wide text-ink-secondary mb-1.5;
+  }
+
+  /* Animações intencionais */
+  .animate-fade-slide {
+    animation: fadeSlideUp 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .animate-modal-pop {
+    animation: modalPop 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@supports not ((backdrop-filter: blur(12px)) or (-webkit-backdrop-filter: blur(12px))) {
+  .surface-glass,
+  .surface-glass-strong {
+    background-color: rgb(var(--bg-surface));
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .surface-glass,
+  .surface-glass-strong {
+    background-color: rgb(var(--bg-surface)) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .academic-card-hover:hover,
+  .btn-primary:active,
+  .btn-secondary:active,
+  .btn-olive:active,
+  .btn-ochre:active {
+    transform: none !important;
+  }
+
+  .surface-glass,
+  .surface-glass-strong {
+    background-color: rgb(var(--bg-surface) / 0.96);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
   }
 }
