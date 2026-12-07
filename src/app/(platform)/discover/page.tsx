@@ -26,8 +26,7 @@ export default async function DiscoverPage({
   const { q = "", category = "", type = "" } = await searchParams;
   const trimmedQ = q.trim();
   const trimmedCategory = category.trim();
-  const validType =
-    type === "TEACH" || type === "LEARN" ? type : "";
+  const validType = type === "TEACH" || type === "LEARN" ? type : "";
 
   const currentUser = await getCurrentUser();
 
@@ -123,6 +122,19 @@ export default async function DiscoverPage({
 
   return (
     <div className="space-y-6">
+      <div className="space-y-1.5">
+        <span className="text-xs font-semibold uppercase tracking-wider text-terracotta-ink">
+          Diretório Colaborativo da Rede
+        </span>
+        <h1 className="text-2xl sm:text-3xl font-display font-bold text-ink">
+          Explorar Mentores, Estudantes e Disciplinas
+        </h1>
+        <p className="text-sm text-ink-secondary leading-relaxed max-w-2xl">
+          Filtre por disciplina, área acadêmica ou papel na troca para encontrar
+          parceiros de estudo compatíveis.
+        </p>
+      </div>
+
       {/* Formulário de Pesquisa GET via next/form (Receita 17) */}
       <DiscoverFilters
         currentQuery={trimmedQ}
@@ -131,10 +143,14 @@ export default async function DiscoverPage({
         categories={categories}
       />
 
-      {/* Resumo dos Resultados */}
-      <div className="flex items-center justify-between text-xs text-slate-600 px-1">
-        <span>
-          Exibindo <strong>{users.length}</strong>{" "}
+      {/* Resumo dos Resultados com região aria-live para leitores de tela */}
+      <div
+        role="status"
+        aria-live="polite"
+        className="flex items-center justify-between text-xs sm:text-sm text-ink-secondary px-1"
+      >
+        <span className="tabular-nums">
+          Exibindo <strong className="text-ink">{users.length}</strong>{" "}
           {users.length === 1
             ? "estudante/mentor encontrado"
             : "estudantes/mentores encontrados"}
@@ -147,20 +163,21 @@ export default async function DiscoverPage({
 
       {/* Grade de Fichas de Mentoria */}
       {users.length === 0 ? (
-        <div className="academic-card p-10 text-center space-y-4">
-          <div className="w-12 h-12 rounded-full bg-slate-100 border border-slate-200 text-slate-600 flex items-center justify-center mx-auto">
-            <Compass className="w-6 h-6" />
+        <div className="academic-card rounded-3xl p-10 text-center space-y-4">
+          <div className="w-14 h-14 rounded-2xl bg-stone border border-edge text-ink-secondary flex items-center justify-center mx-auto">
+            <Compass className="w-6 h-6" aria-hidden="true" />
           </div>
-          <div className="space-y-1 max-w-md mx-auto">
-            <h3 className="text-lg font-serif font-bold text-slate-900">
+          <div className="space-y-1.5 max-w-md mx-auto">
+            <h2 className="text-lg font-display font-bold text-ink">
               Nenhum colega ou disciplina corresponde aos filtros aplicados
-            </h3>
-            <p className="text-xs text-slate-600">
-              Tente remover o filtro de categoria ou buscar por um termo mais abrangente.
+            </h2>
+            <p className="text-xs sm:text-sm text-ink-secondary leading-relaxed">
+              Tente remover o filtro de categoria ou buscar por um termo mais
+              abrangente.
             </p>
           </div>
           <Link href="/discover" className="btn-secondary text-xs">
-            <RotateCcw className="w-3.5 h-3.5" />
+            <RotateCcw className="w-4 h-4" aria-hidden="true" />
             Limpar Filtros de Pesquisa
           </Link>
         </div>

@@ -24,7 +24,10 @@ export default function DiscoverFilters({
     Boolean(currentQuery) || Boolean(currentCategory) || Boolean(currentType);
 
   return (
-    <div className="academic-card p-5 space-y-4">
+    <section
+      aria-label="Filtros de busca do catálogo"
+      className="surface-glass-strong rounded-3xl p-5 sm:p-6 space-y-4"
+    >
       <Form
         action="/discover"
         className="grid grid-cols-1 md:grid-cols-12 gap-4 items-end"
@@ -35,7 +38,10 @@ export default function DiscoverFilters({
             Pesquisar Disciplina, Mentor ou Instituição
           </label>
           <div className="relative">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
+            <Search
+              className="w-4 h-4 text-ink-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+              aria-hidden="true"
+            />
             <input
               id="idSearchQuery"
               name="q"
@@ -86,33 +92,38 @@ export default function DiscoverFilters({
 
         {/* Botões de Ação */}
         <div className="md:col-span-2 flex items-center gap-2">
-          <button type="submit" className="btn-primary w-full py-2.5">
-            <Filter className="w-4 h-4" />
+          <button type="submit" className="btn-primary w-full">
+            <Filter className="w-4 h-4" aria-hidden="true" />
             Filtrar
           </button>
           {hasActiveFilters && (
             <Link
               href="/discover"
+              aria-label="Limpar filtros de pesquisa"
               title="Limpar filtros"
-              className="btn-secondary py-2.5 px-3"
+              className="btn-secondary min-w-[44px] px-3"
             >
-              <RotateCcw className="w-4 h-4" />
+              <RotateCcw className="w-4 h-4" aria-hidden="true" />
             </Link>
           )}
         </div>
       </Form>
 
       {/* Atalhos Rápidos de Categoria via <Link> (Receita 15) */}
-      <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-100">
-        <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mr-1">
+      <nav
+        aria-label="Atalhos por área de estudo"
+        className="flex flex-wrap items-center gap-2 pt-3 border-t border-edge"
+      >
+        <span className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted mr-1">
           Áreas de estudo:
         </span>
         <Link
           href="/discover"
-          className={`px-2.5 py-1 rounded-md text-xs font-medium transition-colors ${
+          aria-current={!currentCategory ? "true" : undefined}
+          className={`inline-flex items-center min-h-[38px] px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors ${
             !currentCategory
-              ? "bg-indigo-900 text-white"
-              : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+              ? "bg-terracotta text-white shadow-xs"
+              : "bg-stone/75 text-ink-secondary hover:bg-stone hover:text-ink border border-edge"
           }`}
         >
           Todas
@@ -126,17 +137,18 @@ export default function DiscoverFilters({
               href={`/discover?category=${encodeURIComponent(cat)}${
                 currentType ? `&type=${encodeURIComponent(currentType)}` : ""
               }${currentQuery ? `&q=${encodeURIComponent(currentQuery)}` : ""}`}
-              className={`px-2.5 py-1 rounded-md text-xs font-medium transition-colors ${
+              aria-current={active ? "true" : undefined}
+              className={`inline-flex items-center min-h-[38px] px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors ${
                 active
-                  ? "bg-indigo-900 text-white"
-                  : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                  ? "bg-terracotta text-white shadow-xs"
+                  : "bg-stone/75 text-ink-secondary hover:bg-stone hover:text-ink border border-edge"
               }`}
             >
               {cat}
             </Link>
           );
         })}
-      </div>
-    </div>
+      </nav>
+    </section>
   );
 }
