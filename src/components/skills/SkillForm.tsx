@@ -65,56 +65,82 @@ export default function SkillForm({ catalogSkills }: SkillFormProps) {
   };
 
   return (
-    <div className="academic-card p-6 space-y-5">
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-slate-200 pb-4">
+    <section
+      aria-labelledby="add-skill-heading"
+      className="academic-card rounded-3xl p-6 sm:p-7 space-y-5"
+    >
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-edge pb-4">
         <div>
-          <span className="text-[11px] font-semibold uppercase tracking-wider text-indigo-900">
-            Cadastro de Competência • Server Action (Receita 20)
+          <span className="text-[11px] font-semibold uppercase tracking-wider text-terracotta-ink block">
+            Cadastro de Competência
           </span>
-          <h3 className="text-lg font-serif font-bold text-slate-900">
+          <h2
+            id="add-skill-heading"
+            className="text-lg font-display font-bold text-ink mt-0.5"
+          >
             Adicionar Habilidade ao Portfólio Acadêmico
-          </h3>
+          </h2>
         </div>
 
-        {/* Seletor Visual de Papel: Ensina vs Quer Aprender */}
-        <div className="inline-flex rounded-lg p-1 bg-slate-100 border border-slate-200 self-start">
+        {/* Seletor Visual e Acessível de Papel: Ensina vs Quer Aprender */}
+        <div
+          role="group"
+          aria-label="Tipo de vínculo com a competência"
+          className="inline-flex rounded-full p-1 bg-stone border border-edge self-start"
+        >
           <button
             type="button"
+            aria-pressed={selectedType === "TEACH"}
             onClick={() => setSelectedType("TEACH")}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold transition-all ${
+            className={`inline-flex items-center gap-1.5 min-h-[40px] px-4 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 ease-fluid ${
               selectedType === "TEACH"
-                ? "bg-emerald-700 text-white shadow-xs"
-                : "text-slate-600 hover:text-slate-900"
+                ? "bg-olive text-white shadow-xs"
+                : "text-ink-secondary hover:text-ink"
             }`}
           >
-            <GraduationCap className="w-3.5 h-3.5" />
+            <GraduationCap className="w-3.5 h-3.5" aria-hidden="true" />
             Posso Ensinar
           </button>
           <button
             type="button"
+            aria-pressed={selectedType === "LEARN"}
             onClick={() => setSelectedType("LEARN")}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold transition-all ${
+            className={`inline-flex items-center gap-1.5 min-h-[40px] px-4 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 ease-fluid ${
               selectedType === "LEARN"
-                ? "bg-indigo-900 text-white shadow-xs"
-                : "text-slate-600 hover:text-slate-900"
+                ? "bg-terracotta text-white shadow-xs"
+                : "text-ink-secondary hover:text-ink"
             }`}
           >
-            <BookOpen className="w-3.5 h-3.5" />
+            <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
             Quero Aprender
           </button>
         </div>
       </div>
 
       {state.error && (
-        <div className="p-3.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-xs flex items-start gap-2.5">
-          <AlertCircle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+        <div
+          role="alert"
+          aria-live="assertive"
+          className="p-3.5 rounded-2xl bg-danger-soft border border-danger-border text-danger-ink text-xs flex items-start gap-2.5"
+        >
+          <AlertCircle
+            className="w-4 h-4 text-danger-ink shrink-0 mt-0.5"
+            aria-hidden="true"
+          />
           <span>{state.error}</span>
         </div>
       )}
 
       {state.success && state.message && (
-        <div className="p-3.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs flex items-start gap-2.5">
-          <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
+        <div
+          role="status"
+          aria-live="polite"
+          className="p-3.5 rounded-2xl bg-olive-soft border border-olive-border text-olive-ink text-xs flex items-start gap-2.5"
+        >
+          <CheckCircle2
+            className="w-4 h-4 text-olive-ink shrink-0 mt-0.5"
+            aria-hidden="true"
+          />
           <span>{state.message}</span>
         </div>
       )}
@@ -136,6 +162,7 @@ export default function SkillForm({ catalogSkills }: SkillFormProps) {
               required
               value={skillName}
               onChange={(e) => handleSelectCatalogSkill(e.target.value)}
+              aria-invalid={Boolean(state.fieldErrors?.skillName)}
               placeholder="Ex.: Python, Inglês, Cálculo..."
               className="input-academic"
             />
@@ -147,7 +174,7 @@ export default function SkillForm({ catalogSkills }: SkillFormProps) {
               ))}
             </datalist>
             {state.fieldErrors?.skillName && (
-              <p className="text-xs text-amber-700 mt-1">
+              <p role="alert" className="text-xs text-danger-ink mt-1.5 font-medium">
                 {state.fieldErrors.skillName[0]}
               </p>
             )}
@@ -172,7 +199,7 @@ export default function SkillForm({ catalogSkills }: SkillFormProps) {
               ))}
             </select>
             {state.fieldErrors?.category && (
-              <p className="text-xs text-amber-700 mt-1">
+              <p role="alert" className="text-xs text-danger-ink mt-1.5 font-medium">
                 {state.fieldErrors.category[0]}
               </p>
             )}
@@ -202,20 +229,28 @@ export default function SkillForm({ catalogSkills }: SkillFormProps) {
 
         {/* Sugestões Rápidas do Catálogo */}
         {catalogSkills.length > 0 && (
-          <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
-            <span className="text-[11px] font-medium text-slate-500 mr-1">
+          <div className="flex flex-wrap items-center gap-2 pt-0.5">
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted mr-1">
               Catálogo rápido:
             </span>
-            {catalogSkills.slice(0, 8).map((s) => (
-              <button
-                key={s.id}
-                type="button"
-                onClick={() => handleSelectCatalogSkill(s.name)}
-                className="px-2 py-0.5 text-[11px] rounded bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition-colors"
-              >
-                {s.name}
-              </button>
-            ))}
+            {catalogSkills.slice(0, 8).map((s) => {
+              const isSelected =
+                skillName.trim().toLowerCase() === s.name.toLowerCase();
+              return (
+                <button
+                  key={s.id}
+                  type="button"
+                  onClick={() => handleSelectCatalogSkill(s.name)}
+                  className={`min-h-[36px] px-3.5 py-1 text-xs font-medium rounded-full border transition-colors ${
+                    isSelected
+                      ? "bg-terracotta-soft border-terracotta-border text-terracotta-ink font-semibold"
+                      : "bg-stone/70 hover:bg-stone text-ink-secondary border-edge"
+                  }`}
+                >
+                  {s.name}
+                </button>
+              );
+            })}
           </div>
         )}
 
@@ -232,10 +267,10 @@ export default function SkillForm({ catalogSkills }: SkillFormProps) {
                 ? "Ex.: Posso auxiliar com listas práticas, estruturação de projetos, conversação ou revisão de artigos..."
                 : "Ex.: Busco desenvolver base prática para leitura de artigos ou aplicação no meu TCC..."
             }
-            className="input-academic resize-none"
+            className="input-academic resize-none leading-relaxed"
           />
           {state.fieldErrors?.notes && (
-            <p className="text-xs text-amber-700 mt-1">
+            <p role="alert" className="text-xs text-danger-ink mt-1.5 font-medium">
               {state.fieldErrors.notes[0]}
             </p>
           )}
@@ -245,13 +280,9 @@ export default function SkillForm({ catalogSkills }: SkillFormProps) {
           <button
             type="submit"
             disabled={isPending}
-            className={
-              selectedType === "TEACH"
-                ? "inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium bg-emerald-700 text-white hover:bg-emerald-800 disabled:opacity-50 transition-colors"
-                : "btn-primary"
-            }
+            className={selectedType === "TEACH" ? "btn-olive" : "btn-primary"}
           >
-            <PlusCircle className="w-4 h-4" />
+            <PlusCircle className="w-4 h-4" aria-hidden="true" />
             {isPending
               ? "Registrando no Portfólio..."
               : selectedType === "TEACH"
@@ -260,6 +291,6 @@ export default function SkillForm({ catalogSkills }: SkillFormProps) {
           </button>
         </div>
       </form>
-    </div>
+    </section>
   );
 }
