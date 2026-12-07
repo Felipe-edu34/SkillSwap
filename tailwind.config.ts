@@ -31,7 +31,7 @@ const config: Config = {
       },
       colors: {
         canvas: "rgb(var(--bg-canvas) / <alpha-value>)",
-        stone: "rgb(var(--bg-stone) / <alpha-value>)",
+        mist: "rgb(var(--bg-mist) / <alpha-value>)",
         surface: "rgb(var(--bg-surface) / <alpha-value>)",
         "surface-hover": "rgb(var(--bg-surface-hover) / <alpha-value>)",
         edge: "rgb(var(--border-subtle) / <alpha-value>)",
@@ -39,28 +39,27 @@ const config: Config = {
         ink: "rgb(var(--text-primary) / <alpha-value>)",
         "ink-secondary": "rgb(var(--text-secondary) / <alpha-value>)",
         "ink-muted": "rgb(var(--text-muted) / <alpha-value>)",
-        terracotta: {
-          DEFAULT: "rgb(var(--terracotta) / <alpha-value>)",
-          vivid: "rgb(var(--terracotta-vivid) / <alpha-value>)",
-          hover: "rgb(var(--terracotta-hover) / <alpha-value>)",
-          soft: "rgb(var(--terracotta-soft) / <alpha-value>)",
-          border: "rgb(var(--terracotta-border) / <alpha-value>)",
-          ink: "rgb(var(--terracotta-ink) / <alpha-value>)",
+        brand: {
+          DEFAULT: "rgb(var(--brand) / <alpha-value>)",
+          hover: "rgb(var(--brand-hover) / <alpha-value>)",
+          soft: "rgb(var(--brand-soft) / <alpha-value>)",
+          border: "rgb(var(--brand-border) / <alpha-value>)",
+          ink: "rgb(var(--brand-ink) / <alpha-value>)",
         },
-        olive: {
-          DEFAULT: "rgb(var(--olive) / <alpha-value>)",
-          hover: "rgb(var(--olive-hover) / <alpha-value>)",
-          soft: "rgb(var(--olive-soft) / <alpha-value>)",
-          border: "rgb(var(--olive-border) / <alpha-value>)",
-          ink: "rgb(var(--olive-ink) / <alpha-value>)",
+        sage: {
+          DEFAULT: "rgb(var(--sage) / <alpha-value>)",
+          hover: "rgb(var(--sage-hover) / <alpha-value>)",
+          soft: "rgb(var(--sage-soft) / <alpha-value>)",
+          border: "rgb(var(--sage-border) / <alpha-value>)",
+          ink: "rgb(var(--sage-ink) / <alpha-value>)",
         },
-        ochre: {
-          DEFAULT: "rgb(var(--ochre) / <alpha-value>)",
-          vivid: "rgb(var(--ochre-vivid) / <alpha-value>)",
-          hover: "rgb(var(--ochre-hover) / <alpha-value>)",
-          soft: "rgb(var(--ochre-soft) / <alpha-value>)",
-          border: "rgb(var(--ochre-border) / <alpha-value>)",
-          ink: "rgb(var(--ochre-ink) / <alpha-value>)",
+        amber: {
+          DEFAULT: "rgb(var(--amber) / <alpha-value>)",
+          vivid: "rgb(var(--amber-vivid) / <alpha-value>)",
+          hover: "rgb(var(--amber-hover) / <alpha-value>)",
+          soft: "rgb(var(--amber-soft) / <alpha-value>)",
+          border: "rgb(var(--amber-border) / <alpha-value>)",
+          ink: "rgb(var(--amber-ink) / <alpha-value>)",
         },
         danger: {
           DEFAULT: "rgb(var(--danger) / <alpha-value>)",
@@ -70,11 +69,11 @@ const config: Config = {
         },
       },
       boxShadow: {
-        xs: "0 1px 2px 0 rgba(31, 26, 22, 0.05)",
-        earth:
-          "0 8px 24px -6px rgba(31, 26, 22, 0.07), 0 2px 6px -2px rgba(31, 26, 22, 0.04)",
-        "earth-lg":
-          "0 18px 40px -12px rgba(31, 26, 22, 0.14), 0 4px 12px -4px rgba(31, 26, 22, 0.06)",
+        xs: "0 1px 2px 0 rgba(16, 32, 39, 0.05)",
+        calm:
+          "0 8px 24px -6px rgba(16, 32, 39, 0.08), 0 2px 6px -2px rgba(16, 32, 39, 0.04)",
+        "calm-lg":
+          "0 18px 40px -12px rgba(16, 32, 39, 0.16), 0 4px 12px -4px rgba(16, 32, 39, 0.06)",
       },
       transitionTimingFunction: {
         fluid: "cubic-bezier(0.22, 1, 0.36, 1)",

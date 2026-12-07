@@ -24,8 +24,8 @@ export default function ThemeToggle({ className = "" }: { className?: string }) 
   };
 
   const label = isDark
-    ? "Alternar para tema claro areia"
-    : "Alternar para tema escuro terroso";
+    ? "Alternar para tema claro névoa"
+    : "Alternar para tema escuro ardósia";
 
   return (
     <button
@@ -34,12 +34,12 @@ export default function ThemeToggle({ className = "" }: { className?: string }) 
       aria-label={label}
       aria-pressed={mounted ? isDark : false}
       title={label}
-      className={`inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-full border border-edge bg-surface/85 text-ink-secondary hover:text-ink hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta transition-colors duration-200 ${className}`}
+      className={`inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-full border border-edge bg-surface/85 text-ink-secondary hover:text-ink hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand transition-colors duration-200 ${className}`}
     >
       {mounted && isDark ? (
-        <Sun className="w-4 h-4 text-ochre-vivid" aria-hidden="true" />
+        <Sun className="w-4 h-4 text-amber-vivid" aria-hidden="true" />
       ) : (
-        <Moon className="w-4 h-4 text-terracotta-ink" aria-hidden="true" />
+        <Moon className="w-4 h-4 text-brand-ink" aria-hidden="true" />
       )}
     </button>
   );
