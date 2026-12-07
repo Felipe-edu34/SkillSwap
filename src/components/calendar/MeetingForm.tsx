@@ -16,6 +16,7 @@ import {
   CheckCircle2,
   AlertCircle,
   Loader2,
+  Info,
 } from "lucide-react";
 
 export interface SchedulableExchangeOption {
@@ -124,68 +125,102 @@ export default function MeetingForm({
 
   if (exchanges.length === 0) {
     return (
-      <div className="academic-card p-6 bg-amber-50/50 border-amber-200 text-xs text-amber-900 space-y-1">
-        <p className="font-semibold text-sm font-serif">
-          Nenhuma troca confirmada ou em andamento disponível para agendamento
-        </p>
-        <p className="text-slate-600">
-          Para agendar uma sessão na agenda acadêmica, aceite uma solicitação ou aguarde a confirmação de uma proposta em <strong>Painel de Trocas</strong>.
-        </p>
+      <div
+        role="status"
+        className="academic-card rounded-3xl p-6 bg-ochre-soft/75 border-ochre-border text-xs sm:text-sm text-ochre-ink flex items-start gap-3.5"
+      >
+        <Info className="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true" />
+        <div className="space-y-1">
+          <p className="font-semibold text-base font-display text-ink">
+            Nenhuma troca confirmada ou em andamento disponível para agendamento
+          </p>
+          <p className="text-ink-secondary leading-relaxed">
+            Para agendar uma sessão na agenda acadêmica, aceite uma solicitação
+            ou aguarde a confirmação de uma proposta em{" "}
+            <strong className="text-ink">Painel de Trocas</strong>.
+          </p>
+        </div>
       </div>
     );
   }
 
   return (
-    <div className="academic-card p-6 space-y-5">
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-slate-200 pb-4">
+    <section
+      aria-labelledby="schedule-meeting-heading"
+      className="academic-card rounded-3xl p-6 sm:p-7 space-y-5"
+    >
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-edge pb-4">
         <div>
-          <span className="text-[11px] font-semibold uppercase tracking-wider text-indigo-900">
+          <span className="text-[11px] font-semibold uppercase tracking-wider text-terracotta-ink block">
             Agendamento de Sessão • Google Calendar & Geolocation
           </span>
-          <h3 className="text-lg font-serif font-bold text-slate-900">
+          <h2
+            id="schedule-meeting-heading"
+            className="text-lg font-display font-bold text-ink mt-0.5"
+          >
             Agendar Novo Encontro de Mentoria
-          </h3>
+          </h2>
         </div>
 
-        {/* Seletor de Modalidade: PRESENCIAL vs ONLINE */}
-        <div className="inline-flex rounded-lg p-1 bg-slate-100 border border-slate-200 self-start">
+        {/* Seletor Acessível de Modalidade: PRESENCIAL vs ONLINE */}
+        <div
+          role="group"
+          aria-label="Modalidade do encontro"
+          className="inline-flex rounded-full p-1 bg-stone border border-edge self-start"
+        >
           <button
             type="button"
+            aria-pressed={mode === "PRESENCIAL"}
             onClick={() => setMode("PRESENCIAL")}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold transition-all ${
+            className={`inline-flex items-center gap-1.5 min-h-[40px] px-4 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 ease-fluid ${
               mode === "PRESENCIAL"
-                ? "bg-emerald-700 text-white shadow-xs"
-                : "text-slate-600 hover:text-slate-900"
+                ? "bg-olive text-white shadow-xs"
+                : "text-ink-secondary hover:text-ink"
             }`}
           >
-            <MapPin className="w-3.5 h-3.5" />
+            <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
             Presencial (Campus)
           </button>
           <button
             type="button"
+            aria-pressed={mode === "ONLINE"}
             onClick={() => setMode("ONLINE")}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold transition-all ${
+            className={`inline-flex items-center gap-1.5 min-h-[40px] px-4 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 ease-fluid ${
               mode === "ONLINE"
-                ? "bg-indigo-900 text-white shadow-xs"
-                : "text-slate-600 hover:text-slate-900"
+                ? "bg-terracotta text-white shadow-xs"
+                : "text-ink-secondary hover:text-ink"
             }`}
           >
-            <Video className="w-3.5 h-3.5" />
+            <Video className="w-3.5 h-3.5" aria-hidden="true" />
             Online (Sala Virtual)
           </button>
         </div>
       </div>
 
       {state.error && (
-        <div className="p-3.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-xs flex items-start gap-2.5">
-          <AlertCircle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+        <div
+          role="alert"
+          aria-live="assertive"
+          className="p-3.5 rounded-2xl bg-danger-soft border border-danger-border text-danger-ink text-xs flex items-start gap-2.5"
+        >
+          <AlertCircle
+            className="w-4 h-4 text-danger-ink shrink-0 mt-0.5"
+            aria-hidden="true"
+          />
           <span>{state.error}</span>
         </div>
       )}
 
       {state.success && state.message && (
-        <div className="p-3.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs flex items-start gap-2.5">
-          <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
+        <div
+          role="status"
+          aria-live="polite"
+          className="p-3.5 rounded-2xl bg-olive-soft border border-olive-border text-olive-ink text-xs flex items-start gap-2.5"
+        >
+          <CheckCircle2
+            className="w-4 h-4 text-olive-ink shrink-0 mt-0.5"
+            aria-hidden="true"
+          />
           <span>{state.message}</span>
         </div>
       )}
@@ -228,7 +263,7 @@ export default function MeetingForm({
               type="datetime-local"
               required
               defaultValue={defaultDateTime}
-              className="input-academic"
+              className="input-academic tabular-nums"
             />
           </div>
 
@@ -241,7 +276,7 @@ export default function MeetingForm({
               id="durationMinutes"
               name="durationMinutes"
               defaultValue="60"
-              className="input-academic"
+              className="input-academic tabular-nums"
             >
               <option value="30">30 min</option>
               <option value="45">45 min</option>
@@ -254,7 +289,7 @@ export default function MeetingForm({
 
         {/* Campos Específicos por Modalidade */}
         {mode === "PRESENCIAL" ? (
-          <div className="p-4 rounded-xl bg-emerald-50/40 border border-emerald-200 space-y-3">
+          <div className="p-4 sm:p-5 rounded-2xl bg-olive-soft/60 border border-olive-border space-y-3">
             <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
               <div className="md:col-span-8">
                 <label htmlFor="locationName" className="label-academic">
@@ -265,11 +300,15 @@ export default function MeetingForm({
                   name="locationName"
                   type="text"
                   required
+                  aria-invalid={Boolean(state.fieldErrors?.locationName)}
                   placeholder="Ex.: Biblioteca Central Zila Mamede (UFRN) — Sala 2"
-                  className="input-academic bg-white"
+                  className="input-academic bg-surface"
                 />
                 {state.fieldErrors?.locationName && (
-                  <p className="text-xs text-amber-700 mt-1">
+                  <p
+                    role="alert"
+                    className="text-xs text-danger-ink mt-1.5 font-medium"
+                  >
                     {state.fieldErrors.locationName[0]}
                   </p>
                 )}
@@ -280,45 +319,56 @@ export default function MeetingForm({
                   type="button"
                   onClick={handleCaptureBrowserLocation}
                   disabled={geoLoading}
-                  className="btn-secondary w-full text-xs py-2.5 bg-white"
+                  className="btn-secondary w-full text-xs bg-surface"
                 >
                   {geoLoading ? (
-                    <Loader2 className="w-4 h-4 animate-spin" />
+                    <Loader2
+                      className="w-4 h-4 animate-spin"
+                      aria-hidden="true"
+                    />
                   ) : (
-                    <MapPin className="w-4 h-4 text-emerald-700" />
+                    <MapPin
+                      className="w-4 h-4 text-olive-ink"
+                      aria-hidden="true"
+                    />
                   )}
                   Capturar GPS do Local
                 </button>
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 pt-1">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-ink-secondary pt-1">
               <div className="flex items-center gap-2">
                 {coords ? (
-                  <span className="text-emerald-800 font-medium">
+                  <span className="text-olive-ink font-semibold tabular-nums">
                     Coordenadas definidas: ({coords.lat}, {coords.lng})
                   </span>
                 ) : (
                   <span>
-                    Clique em &ldquo;Capturar GPS do Local&rdquo; para anexar a localização exata.
+                    Clique em &ldquo;Capturar GPS do Local&rdquo; para anexar a
+                    localização exata.
                   </span>
                 )}
               </div>
 
               {distanceToPartnerKm !== null && selectedExchange && (
-                <span className="px-2.5 py-0.5 rounded-md bg-white border border-emerald-200 text-emerald-800 font-semibold">
+                <span className="badge-teach tabular-nums">
                   Distância até {selectedExchange.partnerName.split(" ")[0]}:{" "}
                   {formatDistanceKm(distanceToPartnerKm)}
                 </span>
               )}
             </div>
 
-            {geoNotice && (
-              <p className="text-[11px] text-emerald-700">{geoNotice}</p>
-            )}
+            <div role="status" aria-live="polite">
+              {geoNotice && (
+                <p className="text-[11px] text-olive-ink font-medium">
+                  {geoNotice}
+                </p>
+              )}
+            </div>
           </div>
         ) : (
-          <div className="p-4 rounded-xl bg-indigo-50/40 border border-indigo-200 space-y-3">
+          <div className="p-4 sm:p-5 rounded-2xl bg-terracotta-soft/60 border border-terracotta-border space-y-3">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
                 <label htmlFor="meetingUrl" className="label-academic">
@@ -329,12 +379,16 @@ export default function MeetingForm({
                   name="meetingUrl"
                   type="url"
                   required
+                  aria-invalid={Boolean(state.fieldErrors?.meetingUrl)}
                   defaultValue="https://meet.google.com/skw-acad-room"
                   placeholder="https://meet.google.com/..."
-                  className="input-academic bg-white"
+                  className="input-academic bg-surface"
                 />
                 {state.fieldErrors?.meetingUrl && (
-                  <p className="text-xs text-amber-700 mt-1">
+                  <p
+                    role="alert"
+                    className="text-xs text-danger-ink mt-1.5 font-medium"
+                  >
                     {state.fieldErrors.meetingUrl[0]}
                   </p>
                 )}
@@ -349,7 +403,7 @@ export default function MeetingForm({
                   name="locationName"
                   type="text"
                   defaultValue="Sala de Videoconferência Google Meet"
-                  className="input-academic bg-white"
+                  className="input-academic bg-surface"
                 />
               </div>
             </div>
@@ -357,18 +411,14 @@ export default function MeetingForm({
         )}
 
         <div className="flex justify-end pt-1">
-          <button
-            type="submit"
-            disabled={isPending}
-            className="btn-primary text-xs py-2.5 px-5"
-          >
-            <CalendarPlus className="w-4 h-4" />
+          <button type="submit" disabled={isPending} className="btn-primary text-xs">
+            <CalendarPlus className="w-4 h-4" aria-hidden="true" />
             {isPending
               ? "Registrando e Sincronizando..."
               : "Confirmar Agendamento Acadêmico"}
           </button>
         </div>
       </form>
-    </div>
+    </section>
   );
 }

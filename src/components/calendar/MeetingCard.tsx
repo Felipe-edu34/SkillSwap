@@ -52,24 +52,27 @@ export default function MeetingCard({ item }: { item: MeetingCardItem }) {
 
   return (
     <article
-      className={`academic-card p-5 space-y-4 border-l-4 ${
-        isOnline ? "border-l-indigo-900" : "border-l-emerald-700"
+      className={`academic-card rounded-2xl p-5 sm:p-6 space-y-4 border-l-4 ${
+        isOnline ? "border-l-terracotta" : "border-l-olive"
       }`}
     >
-      <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
-        <div className="space-y-1">
+      <div className="flex items-start justify-between gap-3">
+        <div className="space-y-1.5 min-w-0">
           <div className="flex flex-wrap items-center gap-2">
             <span className={isOnline ? "badge-learn" : "badge-teach"}>
               {isOnline ? (
-                <Video className="w-3.5 h-3.5" />
+                <Video className="w-3.5 h-3.5" aria-hidden="true" />
               ) : (
-                <MapPin className="w-3.5 h-3.5" />
+                <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
               )}
               {isOnline ? "Sessão Online" : "Encontro Presencial"}
             </span>
 
-            <span className="inline-flex items-center gap-1 text-xs font-semibold text-slate-700 bg-slate-100 border border-slate-200 px-2.5 py-0.5 rounded-md">
-              <Calendar className="w-3.5 h-3.5 text-indigo-900" />
+            <span className="badge-neutral text-[11px] tabular-nums">
+              <Calendar
+                className="w-3.5 h-3.5 text-terracotta-ink"
+                aria-hidden="true"
+              />
               {dateObj.toLocaleDateString("pt-BR", {
                 weekday: "short",
                 day: "2-digit",
@@ -78,8 +81,8 @@ export default function MeetingCard({ item }: { item: MeetingCardItem }) {
               })}
             </span>
 
-            <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-600">
-              <Clock className="w-3.5 h-3.5 text-slate-400" />
+            <span className="inline-flex items-center gap-1 text-xs font-medium text-ink-secondary tabular-nums">
+              <Clock className="w-3.5 h-3.5 text-ink-muted" aria-hidden="true" />
               {dateObj.toLocaleTimeString("pt-BR", {
                 hour: "2-digit",
                 minute: "2-digit",
@@ -88,17 +91,20 @@ export default function MeetingCard({ item }: { item: MeetingCardItem }) {
             </span>
           </div>
 
-          <h4 className="text-base font-serif font-bold text-slate-900 pt-1 flex flex-wrap items-center gap-2">
+          <h3 className="text-base font-display font-bold text-ink pt-1 flex flex-wrap items-center gap-2">
             <span>{item.offeredSkillName}</span>
-            <ArrowLeftRight className="w-3.5 h-3.5 text-slate-400" />
+            <ArrowLeftRight
+              className="w-3.5 h-3.5 text-ink-muted"
+              aria-hidden="true"
+            />
             <span>{item.requestedSkillName}</span>
-          </h4>
+          </h3>
 
-          <p className="text-xs text-slate-600">
+          <p className="text-xs text-ink-secondary">
             Com{" "}
             <Link
               href={`/profiles/${item.partner.id}`}
-              className="font-semibold text-indigo-900 hover:underline"
+              className="font-semibold text-terracotta-ink hover:underline"
             >
               {item.partner.name}
             </Link>{" "}
@@ -109,44 +115,53 @@ export default function MeetingCard({ item }: { item: MeetingCardItem }) {
         </div>
 
         {/* Remoção com confirmação */}
-        <div>
-          {!confirmDelete ? (
-            <button
-              type="button"
-              onClick={() => setConfirmDelete(true)}
-              title="Cancelar encontro"
-              className="p-1.5 rounded-lg text-slate-400 hover:text-amber-700 hover:bg-amber-50 transition-colors"
-            >
-              <Trash2 className="w-4 h-4" />
-            </button>
-          ) : (
-            <div className="flex items-center gap-1.5 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-lg text-xs">
-              <span className="text-amber-900 font-semibold">Cancelar?</span>
-              <button
-                type="button"
-                disabled={isDeleting}
-                onClick={handleDelete}
-                className="px-2 py-0.5 rounded bg-amber-600 text-white font-semibold hover:bg-amber-700"
-              >
-                {isDeleting ? "..." : "Sim"}
-              </button>
-              <button
-                type="button"
-                onClick={() => setConfirmDelete(false)}
-                className="text-slate-500 hover:text-slate-800 px-1"
-              >
-                Não
-              </button>
-            </div>
-          )}
-        </div>
+        {!confirmDelete && (
+          <button
+            type="button"
+            onClick={() => setConfirmDelete(true)}
+            aria-label={`Cancelar encontro de ${item.offeredSkillName} com ${item.partner.name}`}
+            title="Cancelar encontro"
+            className="btn-icon shrink-0 hover:text-danger-ink hover:bg-danger-soft"
+          >
+            <Trash2 className="w-4 h-4" aria-hidden="true" />
+          </button>
+        )}
       </div>
 
+      {confirmDelete && (
+        <div
+          role="alertdialog"
+          aria-label="Confirmar cancelamento do encontro"
+          className="flex flex-wrap items-center justify-between gap-2.5 p-3 rounded-2xl bg-danger-soft border border-danger-border text-xs"
+        >
+          <span className="font-semibold text-danger-ink">
+            Cancelar esta sessão agendada?
+          </span>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setConfirmDelete(false)}
+              className="btn-secondary min-h-[38px] px-3.5 py-1.5 text-xs"
+            >
+              Manter
+            </button>
+            <button
+              type="button"
+              disabled={isDeleting}
+              onClick={handleDelete}
+              className="inline-flex items-center justify-center min-h-[38px] px-4 py-1.5 rounded-full bg-danger text-white text-xs font-semibold hover:opacity-90 disabled:opacity-50 transition-opacity"
+            >
+              {isDeleting ? "Cancelando..." : "Confirmar cancelamento"}
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* Detalhes do Local ou Sala Virtual + Distância Haversine */}
-      <div className="p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs space-y-1.5">
+      <div className="p-3.5 rounded-2xl bg-stone/60 border border-edge text-xs space-y-1.5">
         {isOnline ? (
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-slate-700 font-medium">
+            <span className="text-ink font-medium">
               {item.locationName || "Videoconferência Acadêmica"}
             </span>
             {item.meetingUrl && (
@@ -154,21 +169,25 @@ export default function MeetingCard({ item }: { item: MeetingCardItem }) {
                 href={item.meetingUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-semibold text-indigo-900 hover:underline"
+                className="inline-flex items-center gap-1.5 font-semibold text-terracotta-ink hover:underline"
               >
                 Acessar Sala Virtual
-                <ExternalLink className="w-3.5 h-3.5" />
+                <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                <span className="sr-only"> (abre em nova aba)</span>
               </a>
             )}
           </div>
         ) : (
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-slate-800 font-medium flex items-center gap-1.5">
-              <MapPin className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
+            <span className="text-ink font-medium flex items-center gap-1.5">
+              <MapPin
+                className="w-3.5 h-3.5 text-olive-ink shrink-0"
+                aria-hidden="true"
+              />
               {item.locationName || "Campus Universitário"}
             </span>
             {item.distanceBetweenParticipantsKm !== null && (
-              <span className="text-emerald-700 font-semibold">
+              <span className="text-olive-ink font-semibold tabular-nums">
                 Distância entre os participantes:{" "}
                 {formatDistanceKm(item.distanceBetweenParticipantsKm)}
               </span>
@@ -178,24 +197,31 @@ export default function MeetingCard({ item }: { item: MeetingCardItem }) {
       </div>
 
       {/* Ações de Exportação para Google Calendar e Arquivo .ICS */}
-      <div className="pt-2 border-t border-slate-200 flex flex-wrap items-center justify-end gap-2.5">
+      <div className="pt-3 border-t border-edge flex flex-wrap items-center justify-end gap-2.5">
         <a
           href={item.googleCalendarLink}
           target="_blank"
           rel="noopener noreferrer"
-          className="btn-secondary text-xs py-1.5 px-3"
+          className="btn-secondary text-xs py-2 px-4"
         >
-          <Calendar className="w-3.5 h-3.5 text-indigo-900" />
+          <Calendar
+            className="w-3.5 h-3.5 text-terracotta-ink"
+            aria-hidden="true"
+          />
           Adicionar ao Google Calendar
-          <ExternalLink className="w-3 h-3 text-slate-400" />
+          <ExternalLink
+            className="w-3 h-3 text-ink-muted"
+            aria-hidden="true"
+          />
+          <span className="sr-only"> (abre em nova aba)</span>
         </a>
 
         <a
           href={`/api/calendar/${item.id}/ics`}
           download={`skillswap-encontro-${item.id}.ics`}
-          className="btn-primary text-xs py-1.5 px-3"
+          className="btn-primary text-xs py-2 px-4"
         >
-          <Download className="w-3.5 h-3.5" />
+          <Download className="w-3.5 h-3.5" aria-hidden="true" />
           Baixar Arquivo .ICS
         </a>
       </div>

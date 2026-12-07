@@ -164,6 +164,19 @@ export default async function CalendarPage({
 
   return (
     <div className="space-y-8">
+      <div className="space-y-1.5">
+        <span className="text-xs font-semibold uppercase tracking-wider text-terracotta-ink">
+          Sincronização de Encontros de Mentoria
+        </span>
+        <h1 className="text-2xl sm:text-3xl font-display font-bold text-ink">
+          Agenda Acadêmica de Sessões
+        </h1>
+        <p className="text-sm text-ink-secondary leading-relaxed max-w-2xl">
+          Agende encontros presenciais no campus ou salas virtuais online com
+          exportação direta para o Google Calendar e arquivo universal .ICS.
+        </p>
+      </div>
+
       {/* Formulário de Agendamento de Sessão (Online ou Presencial com Geolocation) */}
       <MeetingForm
         exchanges={schedulableOptions}
@@ -173,35 +186,44 @@ export default async function CalendarPage({
       />
 
       {/* Lista Cronológica de Encontros Agendados */}
-      <section className="space-y-4">
-        <div className="flex items-center justify-between border-b border-slate-200 pb-3">
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-indigo-50 border border-indigo-200 text-indigo-900 flex items-center justify-center">
+      <section aria-labelledby="scheduled-meetings-heading" className="space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-edge pb-3.5">
+          <div className="flex items-center gap-3">
+            <div
+              aria-hidden="true"
+              className="w-9 h-9 rounded-2xl bg-terracotta-soft border border-terracotta-border text-terracotta-ink flex items-center justify-center"
+            >
               <CalendarIcon className="w-4 h-4" />
             </div>
             <div>
-              <h2 className="text-lg font-serif font-bold text-slate-900">
+              <h2
+                id="scheduled-meetings-heading"
+                className="text-lg font-display font-bold text-ink"
+              >
                 Sessões de Mentoria Agendadas
               </h2>
-              <p className="text-xs text-slate-500">
-                Exporte qualquer encontro para o Google Calendar ou baixe o arquivo universal .ICS
+              <p className="text-xs text-ink-muted">
+                Exporte qualquer encontro para o Google Calendar ou baixe o
+                arquivo universal .ICS
               </p>
             </div>
           </div>
 
-          <span className="badge-learn">
+          <span className="badge-learn tabular-nums">
             {meetingItems.length}{" "}
             {meetingItems.length === 1 ? "sessão" : "sessões"}
           </span>
         </div>
 
         {meetingItems.length === 0 ? (
-          <div className="academic-card p-10 text-center space-y-2 border-dashed">
-            <p className="text-sm font-semibold text-slate-700">
+          <div className="academic-card rounded-3xl p-10 text-center space-y-2 border-dashed border-edge-strong/50">
+            <p className="text-sm font-semibold text-ink">
               Nenhum encontro agendado até o momento
             </p>
-            <p className="text-xs text-slate-500 max-w-md mx-auto">
-              Utilize o formulário acima para definir a data, horário e modalidade (Online ou Presencial no campus) da sua próxima mentoria.
+            <p className="text-xs sm:text-sm text-ink-secondary max-w-md mx-auto leading-relaxed">
+              Utilize o formulário acima para definir a data, horário e
+              modalidade (Online ou Presencial no campus) da sua próxima
+              mentoria.
             </p>
           </div>
         ) : (
@@ -214,10 +236,22 @@ export default async function CalendarPage({
       </section>
 
       {/* Nota Técnica de Compatibilidade Google Calendar & RFC 5545 */}
-      <div className="academic-card p-4 bg-slate-50/80 border-slate-200 flex items-center gap-3 text-xs text-slate-600">
-        <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0" />
+      <div className="academic-card rounded-2xl p-4 sm:p-5 bg-stone/60 flex items-start gap-3 text-xs text-ink-secondary leading-relaxed">
+        <CheckCircle2
+          className="w-4 h-4 text-olive-ink shrink-0 mt-0.5"
+          aria-hidden="true"
+        />
         <span>
-          <strong>Integração Híbrida Ativa:</strong> Os agendamentos geram automaticamente links diretos para o <strong>Google Calendar</strong>, sincronizam via OAuth2 quando configurado no servidor e disponibilizam download nativo em formato <code>.ics</code> (RFC 5545) via <code>/api/calendar/[meetingId]/ics</code>.
+          <strong className="text-ink">Integração Híbrida Ativa:</strong> Os
+          agendamentos geram automaticamente links diretos para o{" "}
+          <strong className="text-ink">Google Calendar</strong>, sincronizam via
+          OAuth2 quando configurado no servidor e disponibilizam download nativo
+          em formato <code className="font-mono text-terracotta-ink">.ics</code>{" "}
+          (RFC 5545) via{" "}
+          <code className="font-mono text-terracotta-ink">
+            /api/calendar/[meetingId]/ics
+          </code>
+          .
         </span>
       </div>
     </div>
