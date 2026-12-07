@@ -1,6 +1,9 @@
+"use client";
+
 import { ExchangeStatus } from "@prisma/client";
 import { EXCHANGE_STEPS, getStepMeta } from "@/lib/exchange-state";
 import { Check, Clock, CircleDot } from "lucide-react";
+import InfoPopover from "@/components/ui/InfoPopover";
 
 interface ExchangeStepperProps {
   currentStatus: ExchangeStatus;
@@ -18,14 +21,13 @@ export default function ExchangeStepper({
   );
 
   return (
-    <div className="space-y-3.5">
+    <div className="space-y-3">
       {/* Barra de Progresso Acessível */}
       <div className="space-y-1.5">
         <div className="flex items-center justify-between text-[11px] font-semibold text-ink-muted tabular-nums">
-          <span>Progresso do ciclo de mentoria</span>
+          <span>Progresso</span>
           <span>
-            Etapa {currentStepNumber} de {EXCHANGE_STEPS.length} (
-            {progressPercentage}%)
+            Etapa {currentStepNumber}/{EXCHANGE_STEPS.length} ({progressPercentage}%)
           </span>
         </div>
         <div
@@ -34,19 +36,19 @@ export default function ExchangeStepper({
           aria-valuemin={1}
           aria-valuemax={EXCHANGE_STEPS.length}
           aria-label={`Progresso do intercâmbio: etapa ${currentStepNumber} de ${EXCHANGE_STEPS.length}, ${currentMeta.label}`}
-          className="h-2 w-full rounded-full bg-stone overflow-hidden border border-edge"
+          className="h-2 w-full rounded-full bg-mist overflow-hidden border border-edge"
         >
           <div
-            className="h-full rounded-full bg-gradient-to-r from-olive to-terracotta transition-all duration-300 ease-fluid"
+            className="h-full rounded-full bg-gradient-to-r from-sage to-brand transition-all duration-300 ease-fluid"
             style={{ width: `${progressPercentage}%` }}
           />
         </div>
       </div>
 
-      {/* Lista Ordenada Semântica com os 6 Estados */}
+      {/* Lista Ordenada Semântica com os 6 Estados + (i) sob demanda */}
       <ol
         aria-label="Etapas do fluxo de troca"
-        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5"
+        className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2"
       >
         {EXCHANGE_STEPS.map((step) => {
           const isCompleted = step.stepNumber < currentStepNumber;
@@ -56,74 +58,80 @@ export default function ExchangeStepper({
             <li
               key={step.status}
               aria-current={isActive ? "step" : undefined}
-              className={`p-3 rounded-2xl border text-xs transition-all duration-200 ease-fluid flex items-center gap-2.5 ${
+              className={`p-2.5 rounded-2xl border text-xs transition-all duration-200 ease-fluid flex items-center justify-between gap-1.5 ${
                 isCompleted
-                  ? "bg-olive-soft border-olive-border text-olive-ink"
+                  ? "bg-sage-soft border-sage-border text-sage-ink"
                   : isActive
-                  ? "bg-terracotta border-terracotta text-white shadow-earth ring-2 ring-terracotta/25"
-                  : "bg-stone/50 border-edge text-ink-muted"
+                  ? "bg-brand border-brand text-white shadow-calm ring-2 ring-brand/25"
+                  : "bg-mist/50 border-edge text-ink-muted"
               }`}
             >
-              <div
-                aria-hidden="true"
-                className={`w-6 h-6 rounded-full text-[11px] font-bold flex items-center justify-center shrink-0 tabular-nums ${
-                  isCompleted
-                    ? "bg-olive text-white"
-                    : isActive
-                    ? "bg-white text-terracotta-ink"
-                    : "bg-surface text-ink-secondary border border-edge"
-                }`}
-              >
-                {isCompleted ? (
-                  <Check className="w-3.5 h-3.5" />
-                ) : isActive ? (
-                  <CircleDot className="w-3.5 h-3.5" />
-                ) : (
-                  step.stepNumber
-                )}
-              </div>
-
-              <div className="min-w-0">
-                <span className="font-semibold block truncate leading-tight">
-                  {step.label}
-                </span>
-                <span
-                  className={`text-[10px] block truncate mt-0.5 tabular-nums ${
+              <div className="flex items-center gap-2 min-w-0">
+                <div
+                  aria-hidden="true"
+                  className={`w-5 h-5 rounded-full text-[10px] font-bold flex items-center justify-center shrink-0 tabular-nums ${
                     isCompleted
-                      ? "text-olive-ink/90 font-medium"
+                      ? "bg-sage text-white"
                       : isActive
-                      ? "text-white/90 font-medium"
-                      : "text-ink-muted"
+                      ? "bg-white text-brand-ink"
+                      : "bg-surface text-ink-secondary border border-edge"
                   }`}
                 >
-                  {isCompleted
-                    ? `Etapa ${step.stepNumber}/6 • Concluída`
-                    : isActive
-                    ? `Etapa ${step.stepNumber}/6 • Atual`
-                    : `Etapa ${step.stepNumber}/6 • Pendente`}
-                </span>
+                  {isCompleted ? (
+                    <Check className="w-3 h-3" />
+                  ) : isActive ? (
+                    <CircleDot className="w-3 h-3" />
+                  ) : (
+                    step.stepNumber
+                  )}
+                </div>
+
+                <div className="min-w-0">
+                  <span className="font-semibold block truncate leading-tight">
+                    {step.label}
+                  </span>
+                  <span
+                    className={`text-[10px] block truncate mt-0.5 tabular-nums ${
+                      isCompleted
+                        ? "text-sage-ink/90"
+                        : isActive
+                        ? "text-white/90"
+                        : "text-ink-muted"
+                    }`}
+                  >
+                    {isCompleted
+                      ? "Concluída"
+                      : isActive
+                      ? "Atual"
+                      : "Pendente"}
+                  </span>
+                </div>
               </div>
+
+              <InfoPopover
+                label={`Detalhes da etapa ${step.stepNumber}: ${step.label}`}
+                title={`Etapa ${step.stepNumber}/6 — ${step.label}`}
+                compact
+                align="center"
+              >
+                <p>{step.description}</p>
+              </InfoPopover>
             </li>
           );
         })}
       </ol>
 
-      {/* Orientação Pedagógica Contextual para o Papel do Usuário */}
+      {/* Orientação Contextual Concisa */}
       <div
         role="status"
         aria-live="polite"
-        className="px-4 py-3 rounded-2xl bg-stone/70 border border-edge flex items-start gap-2.5 text-xs leading-relaxed"
+        className="px-3.5 py-2.5 rounded-2xl bg-mist/65 border border-edge flex items-center gap-2 text-xs text-ink-secondary"
       >
         <Clock
-          className="w-4 h-4 text-terracotta-ink shrink-0 mt-0.5"
+          className="w-4 h-4 text-brand-ink shrink-0"
           aria-hidden="true"
         />
-        <span className="text-ink-secondary">
-          <strong className="text-ink tabular-nums">
-            Etapa Atual ({currentMeta.stepNumber}/6 — {currentMeta.label}):
-          </strong>{" "}
-          {currentMeta.actionGuidance[role]}
-        </span>
+        <span>{currentMeta.actionGuidance[role]}</span>
       </div>
     </div>
   );

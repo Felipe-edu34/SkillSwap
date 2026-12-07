@@ -117,10 +117,10 @@ export default function ReviewModal({
         ref={triggerRef}
         type="button"
         onClick={() => setOpen(true)}
-        className="btn-ochre text-xs py-2 px-4"
+        className="btn-amber text-xs py-2 px-4"
       >
         <Star className="w-3.5 h-3.5 fill-white" aria-hidden="true" />
-        Avaliar Troca (Etapa 6)
+        Avaliar (Etapa 6)
       </button>
 
       {open && (
@@ -138,19 +138,19 @@ export default function ReviewModal({
             aria-modal="true"
             aria-labelledby={titleId}
             aria-describedby={descId}
-            className="surface-glass-strong bg-surface/95 rounded-3xl max-w-lg w-full p-6 sm:p-7 space-y-5 shadow-earth-lg animate-modal-pop max-h-[90vh] overflow-y-auto"
+            className="surface-glass-strong bg-surface/95 rounded-3xl max-w-lg w-full p-6 space-y-4 shadow-calm-lg animate-modal-pop max-h-[90vh] overflow-y-auto"
           >
-            <div className="flex items-start justify-between gap-4 border-b border-edge pb-4">
+            <div className="flex items-start justify-between gap-4 border-b border-edge pb-3.5">
               <div>
                 <span
                   id={descId}
-                  className="text-[11px] font-semibold uppercase tracking-wider text-ochre-ink tabular-nums block"
+                  className="text-[11px] font-semibold uppercase tracking-wider text-amber-ink tabular-nums block"
                 >
-                  Certificação de Histórico • Etapa 6 (Avaliada)
+                  Etapa 6 de 6 • Certificação
                 </span>
                 <h2
                   id={titleId}
-                  className="text-xl font-display font-bold text-ink mt-0.5"
+                  className="text-lg font-display font-bold text-ink mt-0.5"
                 >
                   Avaliar Mentoria com {partnerName}
                 </h2>
@@ -171,15 +171,15 @@ export default function ReviewModal({
                 <div
                   role="status"
                   aria-live="polite"
-                  className="p-4 rounded-2xl bg-olive-soft border border-olive-border text-olive-ink text-xs flex items-start gap-3"
+                  className="p-4 rounded-2xl bg-sage-soft border border-sage-border text-sage-ink text-xs flex items-start gap-3"
                 >
                   <CheckCircle2
-                    className="w-5 h-5 text-olive-ink shrink-0 mt-0.5"
+                    className="w-5 h-5 text-sage-ink shrink-0 mt-0.5"
                     aria-hidden="true"
                   />
                   <div className="space-y-1">
                     <p className="font-semibold text-sm">
-                      Avaliação Registrada com Sucesso!
+                      Avaliação Registrada!
                     </p>
                     <p className="leading-relaxed">{state.message}</p>
                   </div>
@@ -199,15 +199,9 @@ export default function ReviewModal({
                 <input type="hidden" name="exchangeId" value={exchangeId} />
                 <input type="hidden" name="rating" value={rating} />
 
-                <div className="p-3.5 rounded-2xl bg-stone/70 border border-edge text-xs text-ink-secondary leading-relaxed">
-                  Intercâmbio:{" "}
-                  <strong className="text-olive-ink">
-                    Você ensinou {taughtSkillName}
-                  </strong>{" "}
-                  ↔{" "}
-                  <strong className="text-terracotta-ink">
-                    Aprendeu {learnedSkillName}
-                  </strong>
+                <div className="p-3 rounded-2xl bg-mist/70 border border-edge text-xs text-ink-secondary">
+                  <strong className="text-sage-ink">{taughtSkillName}</strong> ↔{" "}
+                  <strong className="text-brand-ink">{learnedSkillName}</strong>
                 </div>
 
                 {state.error && (
@@ -224,13 +218,12 @@ export default function ReviewModal({
                   </div>
                 )}
 
-                {/* Seletor Interativo WAI-ARIA de 1 a 5 Estrelas */}
                 <div className="space-y-2">
                   <span
                     id={`${modalId}-rating-label`}
                     className="label-academic mb-0"
                   >
-                    Nota Pedagógica (1 a 5 Estrelas)
+                    Nota (1 a 5)
                   </span>
                   <div
                     role="radiogroup"
@@ -253,16 +246,16 @@ export default function ReviewModal({
                           tabIndex={isChecked ? 0 : -1}
                           onClick={() => setRating(starValue)}
                           onKeyDown={(e) => handleStarKeyDown(e, starValue)}
-                          className={`min-h-[44px] min-w-[54px] px-3 py-2 rounded-xl border transition-all duration-150 flex items-center justify-center gap-1.5 text-xs font-bold tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta ${
+                          className={`min-h-[44px] min-w-[52px] px-3 py-2 rounded-xl border transition-all duration-150 flex items-center justify-center gap-1.5 text-xs font-bold tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand ${
                             isFilled
-                              ? "bg-ochre-soft border-ochre-border text-ochre-ink shadow-xs"
+                              ? "bg-amber-soft border-amber-border text-amber-ink shadow-xs"
                               : "bg-surface border-edge text-ink-muted hover:bg-surface-hover"
                           }`}
                         >
                           <Star
                             className={`w-4 h-4 ${
                               isFilled
-                                ? "fill-ochre-vivid text-ochre-vivid"
+                                ? "fill-amber-vivid text-amber-vivid"
                                 : "text-ink-muted"
                             }`}
                             aria-hidden="true"
@@ -272,21 +265,21 @@ export default function ReviewModal({
                       );
                     })}
                   </div>
-                  <p className="text-xs text-ochre-ink font-medium tabular-nums">
+                  <p className="text-xs text-amber-ink font-medium tabular-nums">
                     {RATING_LABELS[rating]}
                   </p>
                 </div>
 
                 <div>
                   <label htmlFor={commentId} className="label-academic">
-                    Parecer Acadêmico Construtivo
+                    Parecer Construtivo
                   </label>
                   <textarea
                     id={commentId}
                     name="comment"
                     required
-                    rows={4}
-                    placeholder={`Descreva como foi a didática, organização e colaboração com ${partnerName} durante as sessões...`}
+                    rows={3}
+                    placeholder={`Comentário sobre a mentoria com ${partnerName}...`}
                     className="input-academic text-xs resize-none leading-relaxed"
                   />
                   {state.fieldErrors?.comment && (
@@ -313,9 +306,7 @@ export default function ReviewModal({
                     className="btn-primary text-xs"
                   >
                     <Send className="w-3.5 h-3.5" aria-hidden="true" />
-                    {isPending
-                      ? "Certificando Avaliação..."
-                      : "Registrar Avaliação (Etapa 6)"}
+                    {isPending ? "Enviando..." : "Registrar Avaliação"}
                   </button>
                 </div>
               </form>
