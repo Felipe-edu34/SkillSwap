@@ -18,6 +18,7 @@ import {
   Loader2,
   Info,
 } from "lucide-react";
+import InfoPopover from "@/components/ui/InfoPopover";
 
 export interface SchedulableExchangeOption {
   id: string;
@@ -65,7 +66,6 @@ export default function MeetingForm({
     (ex) => ex.id === selectedExchangeId
   );
 
-  // Calcula distância Haversine em tempo real entre o local do encontro e o parceiro da troca
   const distanceToPartnerKm =
     selectedExchange && coords
       ? calculateHaversineDistanceKm(
@@ -99,21 +99,16 @@ export default function MeetingForm({
           lng: Number(pos.coords.longitude.toFixed(6)),
         });
         setGeoLoading(false);
-        setGeoNotice(
-          "Coordenadas atuais capturadas via Browser Geolocation API."
-        );
+        setGeoNotice("Coordenadas capturadas.");
       },
       () => {
         setGeoLoading(false);
-        setGeoNotice(
-          "Não foi possível obter o GPS do navegador. Mantendo coordenadas do perfil acadêmico."
-        );
+        setGeoNotice("Não foi possível obter o GPS. Mantendo perfil.");
       },
       { enableHighAccuracy: true, timeout: 8000 }
     );
   };
 
-  // Data padrão sugerida: amanhã às 15:00 no formato datetime-local (YYYY-MM-DDTHH:mm)
   const tomorrow = new Date();
   tomorrow.setDate(tomorrow.getDate() + 1);
   tomorrow.setHours(15, 0, 0, 0);
@@ -127,19 +122,13 @@ export default function MeetingForm({
     return (
       <div
         role="status"
-        className="academic-card rounded-3xl p-6 bg-ochre-soft/75 border-ochre-border text-xs sm:text-sm text-ochre-ink flex items-start gap-3.5"
+        className="academic-card rounded-3xl p-5 bg-amber-soft/75 border-amber-border text-xs sm:text-sm text-amber-ink flex items-center gap-3"
       >
-        <Info className="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true" />
-        <div className="space-y-1">
-          <p className="font-semibold text-base font-display text-ink">
-            Nenhuma troca confirmada ou em andamento disponível para agendamento
-          </p>
-          <p className="text-ink-secondary leading-relaxed">
-            Para agendar uma sessão na agenda acadêmica, aceite uma solicitação
-            ou aguarde a confirmação de uma proposta em{" "}
-            <strong className="text-ink">Painel de Trocas</strong>.
-          </p>
-        </div>
+        <Info className="w-5 h-5 shrink-0" aria-hidden="true" />
+        <span className="font-medium text-ink">
+          Confirme uma troca no <strong>Painel de Trocas</strong> para liberar
+          o agendamento de encontros.
+        </span>
       </div>
     );
   }
@@ -147,18 +136,19 @@ export default function MeetingForm({
   return (
     <section
       aria-labelledby="schedule-meeting-heading"
-      className="academic-card rounded-3xl p-6 sm:p-7 space-y-5"
+      className="academic-card rounded-3xl p-5 sm:p-6 space-y-4"
     >
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-edge pb-4">
-        <div>
-          <span className="text-[11px] font-semibold uppercase tracking-wider text-terracotta-ink block">
-            Agendamento de Sessão • Google Calendar & Geolocation
-          </span>
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-edge pb-3.5">
+        <div className="flex items-center gap-2">
+          <CalendarPlus
+            className="w-5 h-5 text-brand-ink shrink-0"
+            aria-hidden="true"
+          />
           <h2
             id="schedule-meeting-heading"
-            className="text-lg font-display font-bold text-ink mt-0.5"
+            className="text-base sm:text-lg font-display font-bold text-ink"
           >
-            Agendar Novo Encontro de Mentoria
+            Novo Encontro
           </h2>
         </div>
 
@@ -166,7 +156,7 @@ export default function MeetingForm({
         <div
           role="group"
           aria-label="Modalidade do encontro"
-          className="inline-flex rounded-full p-1 bg-stone border border-edge self-start"
+          className="inline-flex rounded-full p-1 bg-mist border border-edge self-start"
         >
           <button
             type="button"
@@ -174,12 +164,12 @@ export default function MeetingForm({
             onClick={() => setMode("PRESENCIAL")}
             className={`inline-flex items-center gap-1.5 min-h-[40px] px-4 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 ease-fluid ${
               mode === "PRESENCIAL"
-                ? "bg-olive text-white shadow-xs"
+                ? "bg-sage text-white shadow-xs"
                 : "text-ink-secondary hover:text-ink"
             }`}
           >
             <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
-            Presencial (Campus)
+            Presencial
           </button>
           <button
             type="button"
@@ -187,12 +177,12 @@ export default function MeetingForm({
             onClick={() => setMode("ONLINE")}
             className={`inline-flex items-center gap-1.5 min-h-[40px] px-4 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 ease-fluid ${
               mode === "ONLINE"
-                ? "bg-terracotta text-white shadow-xs"
+                ? "bg-brand text-white shadow-xs"
                 : "text-ink-secondary hover:text-ink"
             }`}
           >
             <Video className="w-3.5 h-3.5" aria-hidden="true" />
-            Online (Sala Virtual)
+            Online
           </button>
         </div>
       </div>
@@ -215,10 +205,10 @@ export default function MeetingForm({
         <div
           role="status"
           aria-live="polite"
-          className="p-3.5 rounded-2xl bg-olive-soft border border-olive-border text-olive-ink text-xs flex items-start gap-2.5"
+          className="p-3.5 rounded-2xl bg-sage-soft border border-sage-border text-sage-ink text-xs flex items-start gap-2.5"
         >
           <CheckCircle2
-            className="w-4 h-4 text-olive-ink shrink-0 mt-0.5"
+            className="w-4 h-4 text-sage-ink shrink-0 mt-0.5"
             aria-hidden="true"
           />
           <span>{state.message}</span>
@@ -230,11 +220,10 @@ export default function MeetingForm({
         <input type="hidden" name="latitude" value={coords?.lat ?? ""} />
         <input type="hidden" name="longitude" value={coords?.lng ?? ""} />
 
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
-          {/* Seleção da Troca Confirmada / Em Andamento */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-3.5">
           <div className="md:col-span-6">
             <label htmlFor="exchangeId" className="label-academic">
-              Intercâmbio Acadêmico Vinculado
+              Troca
             </label>
             <select
               id="exchangeId"
@@ -252,10 +241,9 @@ export default function MeetingForm({
             </select>
           </div>
 
-          {/* Data e Horário */}
           <div className="md:col-span-4">
             <label htmlFor="scheduledAt" className="label-academic">
-              Data e Horário da Sessão
+              Data e Horário
             </label>
             <input
               id="scheduledAt"
@@ -267,7 +255,6 @@ export default function MeetingForm({
             />
           </div>
 
-          {/* Duração */}
           <div className="md:col-span-2">
             <label htmlFor="durationMinutes" className="label-academic">
               Duração
@@ -280,20 +267,19 @@ export default function MeetingForm({
             >
               <option value="30">30 min</option>
               <option value="45">45 min</option>
-              <option value="60">60 min (1h)</option>
-              <option value="90">90 min (1h30)</option>
-              <option value="120">120 min (2h)</option>
+              <option value="60">60 min</option>
+              <option value="90">90 min</option>
+              <option value="120">120 min</option>
             </select>
           </div>
         </div>
 
-        {/* Campos Específicos por Modalidade */}
         {mode === "PRESENCIAL" ? (
-          <div className="p-4 sm:p-5 rounded-2xl bg-olive-soft/60 border border-olive-border space-y-3">
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+          <div className="p-4 rounded-2xl bg-sage-soft/60 border border-sage-border space-y-3">
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-3.5 items-end">
               <div className="md:col-span-8">
                 <label htmlFor="locationName" className="label-academic">
-                  Nome do Campus, Biblioteca ou Sala de Estudos
+                  Local (Campus / Biblioteca / Sala)
                 </label>
                 <input
                   id="locationName"
@@ -301,7 +287,7 @@ export default function MeetingForm({
                   type="text"
                   required
                   aria-invalid={Boolean(state.fieldErrors?.locationName)}
-                  placeholder="Ex.: Biblioteca Central Zila Mamede (UFRN) — Sala 2"
+                  placeholder="Ex.: Biblioteca Central — Sala 2"
                   className="input-academic bg-surface"
                 />
                 {state.fieldErrors?.locationName && (
@@ -314,7 +300,7 @@ export default function MeetingForm({
                 )}
               </div>
 
-              <div className="md:col-span-4">
+              <div className="md:col-span-4 flex items-center gap-2">
                 <button
                   type="button"
                   onClick={handleCaptureBrowserLocation}
@@ -328,32 +314,33 @@ export default function MeetingForm({
                     />
                   ) : (
                     <MapPin
-                      className="w-4 h-4 text-olive-ink"
+                      className="w-4 h-4 text-sage-ink"
                       aria-hidden="true"
                     />
                   )}
-                  Capturar GPS do Local
+                  Capturar GPS
                 </button>
+                <InfoPopover
+                  label="Para que serve capturar GPS"
+                  title="Cálculo Haversine"
+                  compact
+                >
+                  Calcula a distância exata entre o local do encontro e o
+                  colega sem expor endereços pessoais.
+                </InfoPopover>
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-ink-secondary pt-1">
-              <div className="flex items-center gap-2">
-                {coords ? (
-                  <span className="text-olive-ink font-semibold tabular-nums">
-                    Coordenadas definidas: ({coords.lat}, {coords.lng})
-                  </span>
-                ) : (
-                  <span>
-                    Clique em &ldquo;Capturar GPS do Local&rdquo; para anexar a
-                    localização exata.
-                  </span>
-                )}
-              </div>
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+              {coords && (
+                <span className="text-sage-ink font-medium tabular-nums">
+                  GPS: {coords.lat}, {coords.lng}
+                </span>
+              )}
 
               {distanceToPartnerKm !== null && selectedExchange && (
-                <span className="badge-teach tabular-nums">
-                  Distância até {selectedExchange.partnerName.split(" ")[0]}:{" "}
+                <span className="badge-teach tabular-nums py-0.5">
+                  Até {selectedExchange.partnerName.split(" ")[0]}:{" "}
                   {formatDistanceKm(distanceToPartnerKm)}
                 </span>
               )}
@@ -361,18 +348,18 @@ export default function MeetingForm({
 
             <div role="status" aria-live="polite">
               {geoNotice && (
-                <p className="text-[11px] text-olive-ink font-medium">
+                <p className="text-[11px] text-sage-ink font-medium">
                   {geoNotice}
                 </p>
               )}
             </div>
           </div>
         ) : (
-          <div className="p-4 sm:p-5 rounded-2xl bg-terracotta-soft/60 border border-terracotta-border space-y-3">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="p-4 rounded-2xl bg-brand-soft/60 border border-brand-border space-y-3">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
               <div>
                 <label htmlFor="meetingUrl" className="label-academic">
-                  Link da Sala Virtual (Google Meet, Zoom, Teams)
+                  Link da Sala Virtual
                 </label>
                 <input
                   id="meetingUrl"
@@ -396,13 +383,13 @@ export default function MeetingForm({
 
               <div>
                 <label htmlFor="locationNameOnline" className="label-academic">
-                  Título / Plataforma da Sala (Opcional)
+                  Plataforma / Título (Opcional)
                 </label>
                 <input
                   id="locationNameOnline"
                   name="locationName"
                   type="text"
-                  defaultValue="Sala de Videoconferência Google Meet"
+                  defaultValue="Sala Virtual Google Meet"
                   className="input-academic bg-surface"
                 />
               </div>
@@ -410,12 +397,10 @@ export default function MeetingForm({
           </div>
         )}
 
-        <div className="flex justify-end pt-1">
+        <div className="flex justify-end">
           <button type="submit" disabled={isPending} className="btn-primary text-xs">
             <CalendarPlus className="w-4 h-4" aria-hidden="true" />
-            {isPending
-              ? "Registrando e Sincronizando..."
-              : "Confirmar Agendamento Acadêmico"}
+            {isPending ? "Agendando..." : "Confirmar Agendamento"}
           </button>
         </div>
       </form>

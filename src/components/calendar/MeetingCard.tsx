@@ -52,29 +52,28 @@ export default function MeetingCard({ item }: { item: MeetingCardItem }) {
 
   return (
     <article
-      className={`academic-card rounded-2xl p-5 sm:p-6 space-y-4 border-l-4 ${
-        isOnline ? "border-l-terracotta" : "border-l-olive"
+      className={`academic-card rounded-2xl p-5 space-y-4 border-l-4 ${
+        isOnline ? "border-l-brand" : "border-l-sage"
       }`}
     >
       <div className="flex items-start justify-between gap-3">
         <div className="space-y-1.5 min-w-0">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className={isOnline ? "badge-learn" : "badge-teach"}>
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className={`${isOnline ? "badge-learn" : "badge-teach"} py-0.5`}>
               {isOnline ? (
                 <Video className="w-3.5 h-3.5" aria-hidden="true" />
               ) : (
                 <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
               )}
-              {isOnline ? "Sessão Online" : "Encontro Presencial"}
+              {isOnline ? "Online" : "Presencial"}
             </span>
 
-            <span className="badge-neutral text-[11px] tabular-nums">
+            <span className="badge-neutral text-[11px] py-0.5 tabular-nums">
               <Calendar
-                className="w-3.5 h-3.5 text-terracotta-ink"
+                className="w-3.5 h-3.5 text-brand-ink"
                 aria-hidden="true"
               />
               {dateObj.toLocaleDateString("pt-BR", {
-                weekday: "short",
                 day: "2-digit",
                 month: "short",
                 year: "numeric",
@@ -91,7 +90,7 @@ export default function MeetingCard({ item }: { item: MeetingCardItem }) {
             </span>
           </div>
 
-          <h3 className="text-base font-display font-bold text-ink pt-1 flex flex-wrap items-center gap-2">
+          <h3 className="text-base font-display font-bold text-ink pt-0.5 flex flex-wrap items-center gap-2">
             <span>{item.offeredSkillName}</span>
             <ArrowLeftRight
               className="w-3.5 h-3.5 text-ink-muted"
@@ -101,20 +100,18 @@ export default function MeetingCard({ item }: { item: MeetingCardItem }) {
           </h3>
 
           <p className="text-xs text-ink-secondary">
-            Com{" "}
             <Link
               href={`/profiles/${item.partner.id}`}
-              className="font-semibold text-terracotta-ink hover:underline"
+              className="font-semibold text-brand-ink hover:underline"
             >
               {item.partner.name}
-            </Link>{" "}
+            </Link>
             {item.partner.institutionOrArea
-              ? `(${item.partner.institutionOrArea})`
+              ? ` • ${item.partner.institutionOrArea}`
               : ""}
           </p>
         </div>
 
-        {/* Remoção com confirmação */}
         {!confirmDelete && (
           <button
             type="button"
@@ -135,7 +132,7 @@ export default function MeetingCard({ item }: { item: MeetingCardItem }) {
           className="flex flex-wrap items-center justify-between gap-2.5 p-3 rounded-2xl bg-danger-soft border border-danger-border text-xs"
         >
           <span className="font-semibold text-danger-ink">
-            Cancelar esta sessão agendada?
+            Cancelar esta sessão?
           </span>
           <div className="flex items-center gap-2">
             <button
@@ -151,78 +148,71 @@ export default function MeetingCard({ item }: { item: MeetingCardItem }) {
               onClick={handleDelete}
               className="inline-flex items-center justify-center min-h-[38px] px-4 py-1.5 rounded-full bg-danger text-white text-xs font-semibold hover:opacity-90 disabled:opacity-50 transition-opacity"
             >
-              {isDeleting ? "Cancelando..." : "Confirmar cancelamento"}
+              {isDeleting ? "Cancelando..." : "Confirmar"}
             </button>
           </div>
         </div>
       )}
 
-      {/* Detalhes do Local ou Sala Virtual + Distância Haversine */}
-      <div className="p-3.5 rounded-2xl bg-stone/60 border border-edge text-xs space-y-1.5">
+      {/* Local / Sala Virtual */}
+      <div className="px-3.5 py-2.5 rounded-2xl bg-mist/60 border border-edge text-xs flex flex-wrap items-center justify-between gap-2">
         {isOnline ? (
-          <div className="flex flex-wrap items-center justify-between gap-2">
+          <>
             <span className="text-ink font-medium">
-              {item.locationName || "Videoconferência Acadêmica"}
+              {item.locationName || "Sala Virtual"}
             </span>
             {item.meetingUrl && (
               <a
                 href={item.meetingUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 font-semibold text-terracotta-ink hover:underline"
+                className="inline-flex items-center gap-1 font-semibold text-brand-ink hover:underline"
               >
-                Acessar Sala Virtual
+                Acessar Sala
                 <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
                 <span className="sr-only"> (abre em nova aba)</span>
               </a>
             )}
-          </div>
+          </>
         ) : (
-          <div className="flex flex-wrap items-center justify-between gap-2">
+          <>
             <span className="text-ink font-medium flex items-center gap-1.5">
               <MapPin
-                className="w-3.5 h-3.5 text-olive-ink shrink-0"
+                className="w-3.5 h-3.5 text-sage-ink shrink-0"
                 aria-hidden="true"
               />
               {item.locationName || "Campus Universitário"}
             </span>
             {item.distanceBetweenParticipantsKm !== null && (
-              <span className="text-olive-ink font-semibold tabular-nums">
-                Distância entre os participantes:{" "}
-                {formatDistanceKm(item.distanceBetweenParticipantsKm)}
+              <span className="text-sage-ink font-semibold tabular-nums">
+                ~{formatDistanceKm(item.distanceBetweenParticipantsKm)}
               </span>
             )}
-          </div>
+          </>
         )}
       </div>
 
-      {/* Ações de Exportação para Google Calendar e Arquivo .ICS */}
-      <div className="pt-3 border-t border-edge flex flex-wrap items-center justify-end gap-2.5">
+      {/* Exportação */}
+      <div className="pt-2 border-t border-edge flex flex-wrap items-center justify-end gap-2">
         <a
           href={item.googleCalendarLink}
           target="_blank"
           rel="noopener noreferrer"
-          className="btn-secondary text-xs py-2 px-4"
+          className="btn-secondary text-xs py-2 px-3.5"
         >
-          <Calendar
-            className="w-3.5 h-3.5 text-terracotta-ink"
-            aria-hidden="true"
-          />
-          Adicionar ao Google Calendar
-          <ExternalLink
-            className="w-3 h-3 text-ink-muted"
-            aria-hidden="true"
-          />
+          <Calendar className="w-3.5 h-3.5 text-brand-ink" aria-hidden="true" />
+          Google Calendar
+          <ExternalLink className="w-3 h-3 text-ink-muted" aria-hidden="true" />
           <span className="sr-only"> (abre em nova aba)</span>
         </a>
 
         <a
           href={`/api/calendar/${item.id}/ics`}
           download={`skillswap-encontro-${item.id}.ics`}
-          className="btn-primary text-xs py-2 px-4"
+          className="btn-primary text-xs py-2 px-3.5"
         >
           <Download className="w-3.5 h-3.5" aria-hidden="true" />
-          Baixar Arquivo .ICS
+          .ICS
         </a>
       </div>
     </article>
