@@ -25,20 +25,20 @@ export default function GlobalError({
         role="alert"
         className="surface-glass-strong rounded-3xl max-w-lg w-full p-8 text-center space-y-5"
       >
-        <div className="mx-auto w-14 h-14 rounded-2xl bg-ochre-soft border border-ochre-border flex items-center justify-center text-ochre-ink">
+        <div className="mx-auto w-14 h-14 rounded-2xl bg-amber-soft border border-amber-border flex items-center justify-center text-amber-ink">
           <AlertTriangle className="w-6 h-6" aria-hidden="true" />
         </div>
 
         <div className="space-y-2">
-          <p className="text-xs font-semibold uppercase tracking-wider text-ochre-ink">
-            Interrupção no Ambiente Acadêmico
+          <p className="text-xs font-semibold uppercase tracking-wider text-amber-ink">
+            Interrupção no Ambiente
           </p>
           <h1 className="text-2xl font-display font-bold text-ink">
             Não foi possível concluir a operação
           </h1>
           <p className="text-sm text-ink-secondary leading-relaxed">
             {error.message ||
-              "Ocorreu uma falha inesperada ao processar sua solicitação. Tente recarregar a seção ou retornar ao painel principal."}
+              "Ocorreu uma falha inesperada. Tente recarregar ou retornar ao início."}
           </p>
         </div>
 
@@ -49,7 +49,7 @@ export default function GlobalError({
           </button>
           <Link href="/" className="btn-secondary">
             <Home className="w-4 h-4" aria-hidden="true" />
-            Voltar ao Início
+            Início
           </Link>
         </div>
       </div>
