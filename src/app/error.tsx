@@ -16,36 +16,43 @@ export default function GlobalError({
   }, [error]);
 
   return (
-    <div className="min-h-screen bg-slate-50 flex items-center justify-center p-6">
-      <div className="academic-card max-w-lg w-full p-8 text-center space-y-5">
-        <div className="mx-auto w-12 h-12 rounded-full bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-600">
-          <AlertTriangle className="w-6 h-6" />
+    <main
+      id="main-content"
+      tabIndex={-1}
+      className="min-h-screen bg-canvas flex items-center justify-center p-6 focus:outline-none"
+    >
+      <div
+        role="alert"
+        className="surface-glass-strong rounded-3xl max-w-lg w-full p-8 text-center space-y-5"
+      >
+        <div className="mx-auto w-14 h-14 rounded-2xl bg-ochre-soft border border-ochre-border flex items-center justify-center text-ochre-ink">
+          <AlertTriangle className="w-6 h-6" aria-hidden="true" />
         </div>
 
         <div className="space-y-2">
-          <p className="text-xs font-semibold uppercase tracking-wider text-amber-700">
+          <p className="text-xs font-semibold uppercase tracking-wider text-ochre-ink">
             Interrupção no Ambiente Acadêmico
           </p>
-          <h1 className="text-2xl font-serif font-bold text-slate-900">
+          <h1 className="text-2xl font-display font-bold text-ink">
             Não foi possível concluir a operação
           </h1>
-          <p className="text-sm text-slate-600 leading-relaxed">
+          <p className="text-sm text-ink-secondary leading-relaxed">
             {error.message ||
               "Ocorreu uma falha inesperada ao processar sua solicitação. Tente recarregar a seção ou retornar ao painel principal."}
           </p>
         </div>
 
         <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-          <button onClick={() => reset()} className="btn-primary">
-            <RotateCcw className="w-4 h-4" />
+          <button type="button" onClick={() => reset()} className="btn-primary">
+            <RotateCcw className="w-4 h-4" aria-hidden="true" />
             Tentar Novamente
           </button>
           <Link href="/" className="btn-secondary">
-            <Home className="w-4 h-4" />
+            <Home className="w-4 h-4" aria-hidden="true" />
             Voltar ao Início
           </Link>
         </div>
       </div>
-    </div>
+    </main>
   );
 }
