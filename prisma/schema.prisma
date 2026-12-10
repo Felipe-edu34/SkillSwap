@@ -8,9 +8,11 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
-  // A variável DATABASE_URL é lida do arquivo .env (compatível com Docker local ou Supabase)
-  url      = env("DATABASE_URL")
+  provider  = "postgresql"
+  // DATABASE_URL: usado pela aplicação em execução (no Supabase, use Transaction Pooler porta 6543 com ?pgbouncer=true)
+  url       = env("DATABASE_URL")
+  // DIRECT_URL: usado pelo Prisma CLI em db:push / migrations (no Supabase, use Session Pooler porta 5432)
+  directUrl = env("DIRECT_URL")
 }
 
 // Define se o estudante ENSINA (TEACH) ou QUER APRENDER (LEARN) determinada habilidade
