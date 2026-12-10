@@ -1,7 +1,22 @@
 "use client";
 
+/**
+ * ============================================================================
+ * INSPETOR CLIENT-SIDE DA API PRÓPRIA (GET /api/matches)
+ * Referência Pedagógica: Receitas 18 (useState), 19 (API) e 23 (fetch no cliente)
+ * ============================================================================
+ * Demonstra o consumo assíncrono da API própria conectada ao banco de dados
+ * diretamente do navegador usando `fetch("/api/matches?minScore=...")`.
+ */
+
 import { useState } from "react";
-import { RefreshCw, Code2, ChevronDown, ChevronUp } from "lucide-react";
+import Link from "next/link";
+import {
+  RefreshCw,
+  SlidersHorizontal,
+  ChevronDown,
+  ChevronUp,
+} from "lucide-react";
 import InfoPopover from "@/components/ui/InfoPopover";
 
 interface ApiMatchPreview {
@@ -13,8 +28,9 @@ interface ApiMatchPreview {
 }
 
 /**
- * Componente Client-Side que demonstra o consumo direto da API própria
- * GET /api/matches a partir do navegador com fetch() + useState.
+ * Componente Client-Side que consome a API própria GET /api/matches
+ * diretamente do navegador via fetch() + useState (Receitas 18, 19 e 23),
+ * apresentado ao estudante como um filtro rápido de afinidade.
  */
 export default function MatchesApiVerifier() {
   const [expanded, setExpanded] = useState(false);
@@ -43,7 +59,7 @@ export default function MatchesApiVerifier() {
 
   return (
     <section
-      aria-label="Inspeção do endpoint de compatibilidade"
+      aria-label="Filtro rápido de compatibilidade"
       className="academic-card rounded-2xl p-4 bg-mist/55 space-y-3"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -52,19 +68,19 @@ export default function MatchesApiVerifier() {
             aria-hidden="true"
             className="w-9 h-9 rounded-2xl bg-surface border border-edge flex items-center justify-center text-brand-ink shrink-0"
           >
-            <Code2 className="w-4 h-4" />
+            <SlidersHorizontal className="w-4 h-4" />
           </div>
-          <span className="text-xs font-semibold text-ink">
-            Endpoint <code className="font-mono text-brand-ink">GET /api/matches</code>
+          <span className="text-xs sm:text-sm font-semibold text-ink">
+            Filtrar por compatibilidade
           </span>
           <InfoPopover
-            label="Sobre o inspetor de API"
-            title="Consulta Assíncrona REST"
+            label="Sobre o filtro de compatibilidade"
+            title="Filtro Rápido de Afinidade"
             align="left"
             compact
           >
-            Testa o endpoint JSON diretamente via fetch() no cliente filtrando
-            pelo percentual mínimo de compatibilidade.
+            Escolha o percentual mínimo de afinidade para atualizar a lista de
+            colegas recomendados em tempo real sem recarregar a página.
           </InfoPopover>
         </div>
 
@@ -72,13 +88,13 @@ export default function MatchesApiVerifier() {
           <select
             value={minScoreFilter}
             onChange={(e) => setMinScoreFilter(e.target.value)}
-            aria-label="Filtrar score mínimo"
-            className="input-academic min-h-[44px] py-2 px-3 text-xs w-36 bg-surface tabular-nums"
+            aria-label="Compatibilidade mínima"
+            className="input-academic min-h-[44px] py-2 px-3 text-xs w-40 bg-surface tabular-nums"
           >
-            <option value="0">Score ≥ 0%</option>
-            <option value="50">Score ≥ 50%</option>
-            <option value="70">Score ≥ 70%</option>
-            <option value="85">Score ≥ 85%</option>
+            <option value="0">Mínimo 0%</option>
+            <option value="50">Mínimo 50%</option>
+            <option value="70">Mínimo 70%</option>
+            <option value="85">Mínimo 85%</option>
           </select>
 
           <button
@@ -91,7 +107,7 @@ export default function MatchesApiVerifier() {
               className={`w-3.5 h-3.5 ${loading ? "animate-spin" : ""}`}
               aria-hidden="true"
             />
-            {loading ? "Consultando..." : "Consultar JSON"}
+            {loading ? "Filtrando..." : "Filtrar pares"}
           </button>
 
           {apiData && (
@@ -100,7 +116,7 @@ export default function MatchesApiVerifier() {
               onClick={() => setExpanded(!expanded)}
               aria-expanded={expanded}
               aria-label={
-                expanded ? "Recolher resultados JSON" : "Expandir resultados JSON"
+                expanded ? "Recolher resultados" : "Expandir resultados"
               }
               className="btn-icon"
             >
@@ -118,35 +134,43 @@ export default function MatchesApiVerifier() {
         <div
           role="region"
           aria-live="polite"
-          aria-label="Resultados retornados pela API"
+          aria-label="Resultados filtrados por compatibilidade"
           className="pt-3 border-t border-edge space-y-2.5 animate-fade-slide"
         >
           <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-ink-muted">
-            <code className="font-mono text-brand-ink">
-              /api/matches?minScore={minScoreFilter}
-            </code>
+            <span className="font-medium text-ink-secondary">
+              Colegas com compatibilidade ≥ {minScoreFilter}%
+            </span>
             <span className="tabular-nums font-medium">
-              {apiData.matches?.length ?? 0} resultado(s)
+              {apiData.matches?.length ?? 0} encontrado(s)
             </span>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
-            {apiData.matches?.map((m) => (
-              <div
-                key={m.userId}
-                className="p-3 rounded-2xl bg-surface border border-edge text-xs flex items-center justify-between gap-2"
-              >
-                <div className="truncate">
-                  <p className="font-semibold text-ink truncate">{m.name}</p>
-                  <p className="text-[11px] text-ink-muted truncate">
-                    {m.headline}
-                  </p>
-                </div>
-                <span className="badge-teach tabular-nums shrink-0 py-0.5">
-                  {m.score}%
-                </span>
-              </div>
-            ))}
-          </div>
+
+          {apiData.matches && apiData.matches.length > 0 ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+              {apiData.matches.map((m) => (
+                <Link
+                  key={m.userId}
+                  href={`/profiles/${m.userId}`}
+                  className="p-3 rounded-2xl bg-surface border border-edge hover:border-brand-border hover:bg-surface-hover transition-colors text-xs flex items-center justify-between gap-2"
+                >
+                  <div className="truncate">
+                    <p className="font-semibold text-ink truncate">{m.name}</p>
+                    <p className="text-[11px] text-ink-muted truncate">
+                      {m.headline}
+                    </p>
+                  </div>
+                  <span className="badge-teach tabular-nums shrink-0 py-0.5">
+                    {m.score}%
+                  </span>
+                </Link>
+              ))}
+            </div>
+          ) : (
+            <p className="text-xs text-ink-muted py-2">
+              Nenhum colega atingiu esse percentual mínimo de compatibilidade.
+            </p>
+          )}
         </div>
       )}
     </section>
