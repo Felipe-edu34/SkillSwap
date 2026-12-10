@@ -1,5 +1,15 @@
 "use client";
 
+/**
+ * ============================================================================
+ * COMPONENTE DE NAVEGAÇÃO LATERAL (Sidebar Acadêmica)
+ * Referência Pedagógica: Receitas 14, 15 (<Link> de next/link) e 18 (useState)
+ * ============================================================================
+ * Renderiza o menu fixo em desktop e o drawer acessível em mobile (fecha com Esc).
+ * Utiliza `usePathname()` para destacar a rota ativa, exibe contador de trocas
+ * pendentes e aciona a Server Action `logoutAction` no rodapé.
+ */
+
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";

@@ -1,5 +1,15 @@
 "use client";
 
+/**
+ * ============================================================================
+ * ABAS DO PAINEL DE TROCAS COM ACESSIBILIDADE WAI-ARIA (ExchangesTabs)
+ * Referência Pedagógica: Receita 18 (Client Component + useState)
+ * ============================================================================
+ * Alterna entre "Recebidas", "Enviadas" e "Histórico" usando `useState`,
+ * seguindo o padrão `role="tablist"` / `role="tab"` com navegação por teclado
+ * (`ArrowLeft`, `ArrowRight`, `Home`, `End`).
+ */
+
 import { useRef, useState } from "react";
 import Link from "next/link";
 import ExchangeCard, {

@@ -1,5 +1,15 @@
 "use client";
 
+/**
+ * ============================================================================
+ * COMPONENTE REUTILIZÁVEL DE REVELAÇÃO PROGRESSIVA (InfoPopover)
+ * Referência Pedagógica: Receitas 14 (Props) e 18 (Client Component + useState)
+ * ============================================================================
+ * Exibe explicações, ementas, bios e critérios sob demanda (hover, focus ou
+ * clique no botão `(i)`), mantendo as telas minimalistas e acessíveis (WCAG 2.2:
+ * `role="dialog"`, `aria-expanded`, `aria-controls` e fechamento por `Esc`).
+ */
+
 import { useEffect, useId, useRef, useState } from "react";
 import { Info } from "lucide-react";
 

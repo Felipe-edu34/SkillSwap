@@ -1,5 +1,15 @@
 "use client";
 
+/**
+ * ============================================================================
+ * FORMULÁRIO INTERATIVO DE CADASTRO COM GEOLOCALIZAÇÃO (RegisterForm)
+ * Referência Pedagógica: Receitas 18 (Client + useState) e 20 (Server Actions)
+ * ============================================================================
+ * Submete os dados do novo estudante à Server Action `registerAction` via
+ * `useActionState` e permite capturar latitude/longitude opcionais pela
+ * Browser Geolocation API para o bônus de proximidade (Fórmula de Haversine).
+ */
+
 import { useActionState, useState } from "react";
 import { registerAction, type AuthActionState } from "@/actions/auth";
 import {

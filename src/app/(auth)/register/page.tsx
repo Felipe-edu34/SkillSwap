@@ -1,3 +1,12 @@
+/**
+ * ============================================================================
+ * PÁGINA DE CADASTRO DE ESTUDANTE & MENTOR (Rota: /register)
+ * Referência Pedagógica: Receita 13 (Páginas) + Receita 14 (Server vs Client)
+ * ============================================================================
+ * Server Component responsável pela moldura da tela de cadastro, delegando a
+ * interatividade do formulário e a geolocalização ao Client Component `<RegisterForm />`.
+ */
+
 import Link from "next/link";
 import { BookOpen, ArrowLeft } from "lucide-react";
 import RegisterForm from "@/components/auth/RegisterForm";

@@ -1,5 +1,15 @@
 "use client";
 
+/**
+ * ============================================================================
+ * CARD DE ENCONTRO AGENDADO COM GOOGLE CALENDAR & .ICS (MeetingCard)
+ * Referência Pedagógica: Receitas 14, 18, 19 (Download .ics) e 20 (Delete Action)
+ * ============================================================================
+ * Exibe data, horário, modalidade, distância Haversine entre os participantes,
+ * link direto "Adicionar ao Google Calendar", download `.ICS` (`/api/calendar/[id]/ics`)
+ * e cancelamento em 2 cliques (`deleteMeetingAction`).
+ */
+
 import { useState, useTransition } from "react";
 import Link from "next/link";
 import { deleteMeetingAction } from "@/actions/meetings";

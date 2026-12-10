@@ -1,3 +1,12 @@
+/**
+ * ============================================================================
+ * LOADING DEDICADO DE PERFIL ACADÊMICO (UI Streaming)
+ * Referência Pedagógica: Receita 21 (loading.tsx em Rota Dinâmica [id])
+ * ============================================================================
+ * Exibido imediatamente durante o carregamento de `/profiles/[id]` enquanto
+ * o servidor consulta o histórico e as avaliações do estudante no PostgreSQL.
+ */
+
 export default function ProfileLoading() {
   return (
     <div

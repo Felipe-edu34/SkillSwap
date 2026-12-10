@@ -1,5 +1,15 @@
 "use client";
 
+/**
+ * ============================================================================
+ * FORMULÁRIO INTERATIVO DE LOGIN (LoginForm)
+ * Referência Pedagógica: Receitas 18 (Client + useState) e 20 (Server Actions)
+ * ============================================================================
+ * Conecta o formulário à Server Action `loginAction` via `useActionState`,
+ * exibe mensagens de validação retornadas pelo Zod e oferece botões de
+ * preenchimento rápido para as contas de demonstração do seed (Felipe e Maria).
+ */
+
 import { useActionState, useState } from "react";
 import { loginAction, type AuthActionState } from "@/actions/auth";
 import {

@@ -1,3 +1,13 @@
+/**
+ * ============================================================================
+ * PÁGINA DINÂMICA DE PERFIL & HISTÓRICO ACADÊMICO (Rota: /profiles/[id])
+ * Referência Pedagógica: Receita 21 (Rota Dinâmica, await params, SSG e ISR)
+ * ============================================================================
+ * Server Component dinâmico que pré-gera parâmetros com `generateStaticParams()`,
+ * desestrutura `const { id } = await params`, chama `notFound()` se o registro
+ * não existir e exibe competências, Histórico de Aprendizagem e avaliações.
+ */
+
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import prisma from "@/lib/prisma";

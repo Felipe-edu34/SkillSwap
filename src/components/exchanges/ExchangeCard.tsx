@@ -1,5 +1,15 @@
 "use client";
 
+/**
+ * ============================================================================
+ * CARD INDIVIDUAL DE TROCA DE CONHECIMENTOS (ExchangeCard)
+ * Referência Pedagógica: Receitas 14, 18 e 20 + Máquina de 6 Estados
+ * ============================================================================
+ * Exibe o par recíproco de disciplinas, mensagem da proposta em `InfoPopover`,
+ * `<ExchangeStepper />`, pareceres registrados, atalho para `/calendar`, botões
+ * contextuais (`advanceExchangeStatusAction`) e `<ReviewModal />` quando elegível.
+ */
+
 import { useState, useTransition } from "react";
 import Link from "next/link";
 import { ExchangeStatus } from "@prisma/client";

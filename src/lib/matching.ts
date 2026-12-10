@@ -1,3 +1,14 @@
+/**
+ * ============================================================================
+ * MOTOR DE COMPATIBILIDADE ACADÊMICA (Algoritmo de Match Recíproco)
+ * ============================================================================
+ * Cruza as habilidades `TEACH` e `LEARN` do usuário autenticado com toda a rede:
+ * - Reciprocidade Direta (peso alto): A ensina o que B quer e B ensina o que A quer.
+ * - Categoria Complementar (peso médio): disciplinas correlatas na mesma área.
+ * - Bônus Geográfico (Haversine): prioriza colegas próximos no mesmo campus/cidade.
+ * Consumido tanto pelo Server Component `/matches` quanto por `GET /api/matches`.
+ */
+
 import prisma from "@/lib/prisma";
 import {
   calculateHaversineDistanceKm,

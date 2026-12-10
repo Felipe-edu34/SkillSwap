@@ -1,5 +1,15 @@
 "use client";
 
+/**
+ * ============================================================================
+ * CARD DE COMPETÊNCIA COM EDIÇÃO E REMOÇÃO (CRUD Update & Delete — /skills)
+ * Referência Pedagógica: Receitas 14 (Props), 18 (useState) e 20 (Server Actions)
+ * ============================================================================
+ * Exibe nível com ícones não cromáticos (SignalLow/Medium/High), ementa sob
+ * demanda via `InfoPopover`, edição inline (`updateUserSkillAction`) e exclusão
+ * com confirmação em 2 passos (`deleteUserSkillAction`).
+ */
+
 import { useActionState, useState, useTransition } from "react";
 import {
   updateUserSkillAction,

@@ -1,3 +1,14 @@
+/**
+ * ============================================================================
+ * MÁQUINA DE 6 ESTADOS DAS TROCAS DE CONHECIMENTOS (`ExchangeStatus`)
+ * ============================================================================
+ * Centraliza toda a gerência de status e permissões de transição no servidor:
+ * 1. SOLICITACAO_ENVIADA -> 2. AGUARDANDO_ACEITE -> 3. CONFIRMADA
+ * -> 4. EM_ANDAMENTO -> 5. CONCLUIDA -> 6. AVALIADA.
+ * Garante que apenas participantes autorizados (solicitante ou receptor, conforme
+ * a etapa) possam avançar o fluxo.
+ */
+
 import { ExchangeStatus } from "@prisma/client";
 
 export interface ExchangeStepMeta {

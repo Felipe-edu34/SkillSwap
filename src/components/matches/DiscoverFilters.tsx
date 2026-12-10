@@ -1,3 +1,12 @@
+/**
+ * ============================================================================
+ * BARRA DE FILTROS VIA URL COM `<Form>` DE `next/form` (/discover)
+ * Referência Pedagógica: Receita 17 (Formulário de Pesquisa com next/form)
+ * ============================================================================
+ * Envia os parâmetros `q`, `category` e `type` pela URL (`/discover?q=...`)
+ * para serem processados no servidor via `await searchParams` sem recarregar o layout.
+ */
+
 import Form from "next/form";
 import Link from "next/link";
 import { Search, Filter, RotateCcw } from "lucide-react";

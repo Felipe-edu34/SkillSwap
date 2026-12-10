@@ -1,5 +1,15 @@
 "use client";
 
+/**
+ * ============================================================================
+ * STEPPER PEDAGÓGICO DAS 6 ETAPAS DA TROCA (ExchangeStepper)
+ * Referência Pedagógica: Receita 14 (Props) + Máquina de 6 Estados + WCAG 2.2
+ * ============================================================================
+ * Desenha a barra `role="progressbar"` e a lista ordenada `<ol>` com os 6 estados
+ * de `EXCHANGE_STEPS`, trazendo a descrição de cada etapa sob `InfoPopover` e
+ * a orientação de próxima ação conforme o papel (`requester` ou `receiver`).
+ */
+
 import { ExchangeStatus } from "@prisma/client";
 import { EXCHANGE_STEPS, getStepMeta } from "@/lib/exchange-state";
 import { Check, Clock, CircleDot } from "lucide-react";

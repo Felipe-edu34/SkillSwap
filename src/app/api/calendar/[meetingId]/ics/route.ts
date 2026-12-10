@@ -1,3 +1,12 @@
+/**
+ * ============================================================================
+ * API PRÓPRIA DINÂMICA — EXPORTAÇÃO .ICS (GET /api/calendar/[meetingId]/ics)
+ * Referência Pedagógica: Receitas 19 (Route Handlers) e 21 (Rota Dinâmica)
+ * ============================================================================
+ * Lê `meetingId` via `await params`, busca o encontro no PostgreSQL e devolve
+ * um arquivo iCalendar (.ics padrão RFC 5545) pronto para download.
+ */
+
 import { NextRequest } from "next/server";
 import prisma from "@/lib/prisma";
 import { generateIcsFileContent } from "@/lib/google-calendar";

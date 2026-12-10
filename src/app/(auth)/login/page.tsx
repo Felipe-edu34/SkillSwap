@@ -1,3 +1,12 @@
+/**
+ * ============================================================================
+ * PÁGINA DE LOGIN / ACESSO ACADÊMICO (Rota: /login)
+ * Referência Pedagógica: Receitas 13 (Páginas) e 16 (await searchParams)
+ * ============================================================================
+ * Server Component que recupera eventual `callbackUrl` da URL (enviado pelo
+ * `middleware.ts` ao bloquear uma rota privada) e monta o `<LoginForm />`.
+ */
+
 import Link from "next/link";
 import { BookOpen, ArrowLeft } from "lucide-react";
 import LoginForm from "@/components/auth/LoginForm";
@@ -12,6 +21,7 @@ export default async function LoginPage({
 }: {
   searchParams: Promise<{ callbackUrl?: string }>;
 }) {
+  // Desestruturação assíncrona de searchParams no Next.js 15 (Receita 16)
   const resolvedParams = await searchParams;
 
   return (

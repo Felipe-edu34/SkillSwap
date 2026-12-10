@@ -1,5 +1,14 @@
 "use client";
 
+/**
+ * ============================================================================
+ * MODAL ACESSÍVEL DE PROPOSTA DE TROCA (Etapa 1: SOLICITACAO_ENVIADA)
+ * Referência Pedagógica: Receitas 18 (Client + useState) e 20 (Server Actions)
+ * ============================================================================
+ * Abre um modal com fechamento por `Esc`, já pré-seleciona as disciplinas
+ * sugeridas pelo algoritmo de match e dispara `createExchangeProposalAction`.
+ */
+
 import { useActionState, useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import {

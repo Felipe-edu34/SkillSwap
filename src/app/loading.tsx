@@ -1,3 +1,12 @@
+/**
+ * ============================================================================
+ * ARQUIVO ESPECIAL DE CARREGAMENTO GLOBAL (UI Streaming)
+ * Referência Pedagógica: Receita 21 (loading.tsx e UI Streaming)
+ * ============================================================================
+ * Exibido automaticamente pelo Next.js App Router como esqueleto animado
+ * enquanto páginas assíncronas da raiz estão buscando dados no servidor.
+ */
+
 export default function GlobalLoading() {
   return (
     <div

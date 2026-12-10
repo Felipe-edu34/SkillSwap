@@ -1,5 +1,14 @@
 "use client";
 
+/**
+ * ============================================================================
+ * FORMULÁRIO DE CADASTRO DE COMPETÊNCIAS (CRUD Create — /skills)
+ * Referência Pedagógica: Receitas 18 (Client + useState) e 20 (Server Actions)
+ * ============================================================================
+ * Alterna entre `TEACH` (Posso Ensinar) e `LEARN` (Quero Aprender), oferece
+ * sugestões rápidas do catálogo global e envia os dados para `createUserSkillAction`.
+ */
+
 import { useActionState, useState, useEffect, useRef } from "react";
 import {
   createUserSkillAction,

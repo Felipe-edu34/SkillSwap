@@ -1,5 +1,14 @@
 "use client";
 
+/**
+ * ============================================================================
+ * MODAL DE AVALIAÇÃO POR PARES (Etapa 6: AVALIADA — ReviewModal)
+ * Referência Pedagógica: Receitas 18 (useState) e 20 (Server Actions)
+ * ============================================================================
+ * Permite escolher nota de 1 a 5 estrelas (WAI-ARIA radiogroup) e escrever um
+ * parecer construtivo, chamando `createReviewAction` via `useActionState`.
+ */
+
 import { useActionState, useEffect, useId, useRef, useState } from "react";
 import { createReviewAction, type ReviewActionState } from "@/actions/reviews";
 import { Star, X, CheckCircle2, AlertCircle, Send } from "lucide-react";

@@ -1,3 +1,13 @@
+/**
+ * ============================================================================
+ * PÁGINA DA AGENDA ACADÊMICA DE ENCONTROS (Rota: /calendar)
+ * Referência Pedagógica: Receitas 16 (await searchParams), 20 e Google Calendar
+ * ============================================================================
+ * Server Component protegido que lê `?exchangeId=` opcional da URL, carrega
+ * trocas `CONFIRMADA`/`EM_ANDAMENTO` para agendamento (`<MeetingForm />`) e
+ * lista sessões cronológicas com distância Haversine e links `.ICS`/Google Calendar.
+ */
+
 import { requireCurrentUser } from "@/lib/auth";
 import prisma from "@/lib/prisma";
 import { calculateHaversineDistanceKm } from "@/lib/geolocation";
@@ -20,9 +30,11 @@ export default async function CalendarPage({
 }: {
   searchParams: Promise<{ exchangeId?: string }>;
 }) {
+  // Permite pré-selecionar a troca quando vindo do link em /exchanges (Receita 16)
   const { exchangeId: preselectedExchangeId } = await searchParams;
   const user = await requireCurrentUser();
 
+  // Busca trocas aptas a receber novos agendamentos de sessão
   const activeExchanges = await prisma.exchange.findMany({
     where: {
       OR: [{ requesterId: user.id }, { receiverId: user.id }],

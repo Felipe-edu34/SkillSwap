@@ -1,3 +1,13 @@
+/**
+ * ============================================================================
+ * PÁGINA DE COMPETÊNCIAS — CRUD COMPLETO (Rota: /skills)
+ * Referência Pedagógica: Receitas 13, 14, 20 (Server Actions) e 22 (Banco)
+ * ============================================================================
+ * Server Component protegido (`requireCurrentUser`) que lê as habilidades
+ * cadastradas do estudante (`UserSkill`) e o catálogo global (`Skill`) no
+ * PostgreSQL, exibindo `<SkillForm />` (Create) e `<UserSkillCard />` (Update/Delete).
+ */
+
 import Link from "next/link";
 import { requireCurrentUser } from "@/lib/auth";
 import prisma from "@/lib/prisma";
@@ -17,8 +27,10 @@ export const metadata = {
 };
 
 export default async function SkillsPage() {
+  // Garante usuário autenticado a partir do cookie JWT HttpOnly no servidor
   const user = await requireCurrentUser();
 
+  // Busca paralela no PostgreSQL (Read do CRUD)
   const [userSkills, catalogSkills] = await Promise.all([
     prisma.userSkill.findMany({
       where: { userId: user.id },

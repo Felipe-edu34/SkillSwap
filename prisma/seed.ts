@@ -1,3 +1,15 @@
+/**
+ * ============================================================================
+ * SCRIPT DE POPULAÇÃO INICIAL DO BANCO DE DADOS (Prisma Seed)
+ * Referência Pedagógica: Receita 22 (Migração e População de Banco de Dados)
+ * ============================================================================
+ * Executado via `npm run db:seed`. Limpa as tabelas em ordem segura e insere:
+ * - 10 habilidades acadêmicas variadas;
+ * - 6 estudantes/mentores (cenário obrigatório Felipe [Python <-> Inglês] e
+ *   Maria [Inglês <-> Python] na UFRN + 4 colegas de outras áreas);
+ * - 5 trocas distribuídas nos diferentes estágios da Máquina de 6 Estados.
+ */
+
 import {
   PrismaClient,
   SkillRelationType,

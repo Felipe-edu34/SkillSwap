@@ -1,3 +1,13 @@
+/**
+ * ============================================================================
+ * PÁGINA DE CATÁLOGO E DESCOBERTA (Rota: /discover)
+ * Referência Pedagógica: Receitas 16 (await searchParams) e 17 (<Form>)
+ * ============================================================================
+ * Server Component que lê os filtros da URL (`?q=`, `?category=`, `?type=`),
+ * consulta estudantes e disciplinas no PostgreSQL, calcula distância Haversine
+ * e renderiza `<DiscoverFilters />` junto à grade de `<MentorCard />`.
+ */
+
 import Link from "next/link";
 import prisma from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";

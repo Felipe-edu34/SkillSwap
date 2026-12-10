@@ -1,5 +1,15 @@
 "use client";
 
+/**
+ * ============================================================================
+ * FORMULÁRIO DE AGENDAMENTO ONLINE / PRESENCIAL (MeetingForm)
+ * Referência Pedagógica: Receitas 18 (useState + Geolocation) e 20 (Server Actions)
+ * ============================================================================
+ * Permite agendar encontros presenciais (capturando GPS do navegador e calculando
+ * distância Haversine até o colega) ou online (link da sala virtual), submetendo
+ * à Server Action `createMeetingAction`.
+ */
+
 import { useActionState, useState } from "react";
 import {
   createMeetingAction,

@@ -1,5 +1,15 @@
 "use client";
 
+/**
+ * ============================================================================
+ * ALTERNADOR DE TEMA CLARO NÉVOA / ESCURO ARDÓSIA (ThemeToggle)
+ * Referência Pedagógica: Receitas 14 (Componentes) e 18 (Client + useState)
+ * ============================================================================
+ * Alterna a classe `.dark` no elemento `<html>` e persiste a preferência em
+ * `localStorage("skillswap-theme")`. O estado `mounted` evita mismatch de
+ * hidratação entre o HTML renderizado no servidor e o estado do navegador.
+ */
+
 import { useEffect, useState } from "react";
 import { Sun, Moon } from "lucide-react";
 

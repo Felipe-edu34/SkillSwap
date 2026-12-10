@@ -1,5 +1,15 @@
 "use server";
 
+/**
+ * ============================================================================
+ * SERVER ACTIONS DE TROCAS DE CONHECIMENTOS (/exchanges)
+ * Referência Pedagógica: Receita 20 (Server Actions) + Máquina de 6 Estados
+ * ============================================================================
+ * Gerencia a criação de propostas de troca (Etapa 1: SOLICITACAO_ENVIADA) e
+ * o avanço seguro entre os 6 estados validando regras de transição e papel do
+ * usuário via `validateExchangeTransition` (`src/lib/exchange-state.ts`).
+ */
+
 import { revalidatePath } from "next/cache";
 import prisma from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";

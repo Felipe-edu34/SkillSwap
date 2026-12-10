@@ -1,5 +1,15 @@
 "use server";
 
+/**
+ * ============================================================================
+ * SERVER ACTION DE AVALIAÇÕES POR PARES (Etapa 6: AVALIADA)
+ * Referência Pedagógica: Receita 20 (Server Actions) + Transação Prisma
+ * ============================================================================
+ * Permite que cada participante registre uma única avaliação (1 a 5 estrelas +
+ * parecer construtivo) após a conclusão da troca, promovendo o status para
+ * `AVALIADA` em transação atômica (`prisma.$transaction`).
+ */
+
 import { revalidatePath } from "next/cache";
 import prisma from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";

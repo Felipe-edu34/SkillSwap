@@ -1,3 +1,13 @@
+/**
+ * ============================================================================
+ * FICHA ACADÊMICA DE MENTOR / COLEGA (MentorCard)
+ * Referência Pedagógica: Receita 14 (Componente parametrizado com Props)
+ * ============================================================================
+ * Reutilizado tanto em `/matches` quanto em `/discover`. Exibe nota em estrelas,
+ * selo de compatibilidade (%), distância Haversine, biografia/motivos sob
+ * demanda (`InfoPopover`), blocos "Pode Ensinar" vs "Quer Aprender" e botão de troca.
+ */
+
 import Link from "next/link";
 import {
   MapPin,

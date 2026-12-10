@@ -1,3 +1,12 @@
+/**
+ * ============================================================================
+ * LOADING DA PLATAFORMA INTERNA (UI Streaming)
+ * Referência Pedagógica: Receita 21 (loading.tsx) + Receita 15 (Layouts)
+ * ============================================================================
+ * Exibe skeletons apenas na área principal enquanto a Sidebar e a Topbar
+ * permanecem visíveis e interativas durante trocas de rota.
+ */
+
 export default function PlatformLoading() {
   return (
     <div

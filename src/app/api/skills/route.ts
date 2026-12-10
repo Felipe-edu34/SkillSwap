@@ -1,3 +1,12 @@
+/**
+ * ============================================================================
+ * API PRÓPRIA — CONSULTA AO CATÁLOGO DE HABILIDADES (GET /api/skills)
+ * Referência Pedagógica: Receitas 19 (Route Handlers) e 23 (API com Banco)
+ * ============================================================================
+ * Recebe filtros `?q=`, `?category=` e `?type=` via `request.nextUrl.searchParams`
+ * e retorna em JSON as habilidades e estudantes correspondentes do PostgreSQL.
+ */
+
 import { NextRequest } from "next/server";
 import prisma from "@/lib/prisma";
 import { SkillRelationType } from "@prisma/client";

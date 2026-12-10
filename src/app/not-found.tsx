@@ -1,3 +1,11 @@
+/**
+ * ============================================================================
+ * PÁGINA GLOBAL DE ERRO 404 (`not-found.tsx`)
+ * ============================================================================
+ * Renderizada automaticamente pelo App Router quando o usuário acessa uma URL
+ * inexistente ou quando um Server Component chama `notFound()`.
+ */
+
 import Link from "next/link";
 import { BookOpen, Compass, ArrowLeft } from "lucide-react";
 

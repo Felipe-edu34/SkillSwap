@@ -1,5 +1,15 @@
 "use client";
 
+/**
+ * ============================================================================
+ * BARRA SUPERIOR CONTEXTUAL (Topbar)
+ * Referência Pedagógica: Receitas 14 (Componentes) e 15 (Layout + <Link>)
+ * ============================================================================
+ * Identifica a rota ativa via `usePathname()`, exibe título da seção com
+ * explicação sob demanda (`InfoPopover`), alerta de trocas pendentes, dados
+ * institucionais do usuário logado e alternador de tema (`ThemeToggle`).
+ */
+
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Bell, MapPin, GraduationCap, PlusCircle } from "lucide-react";

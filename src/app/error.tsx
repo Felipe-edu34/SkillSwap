@@ -1,5 +1,13 @@
 "use client";
 
+/**
+ * ============================================================================
+ * ERROR BOUNDARY GLOBAL DA APLICAÇÃO (`error.tsx`)
+ * ============================================================================
+ * Componente cliente especial do App Router que intercepta exceções em tempo
+ * de execução e permite ao usuário tentar novamente (`reset()`) ou voltar à home.
+ */
+
 import { useEffect } from "react";
 import { AlertTriangle, RotateCcw, Home } from "lucide-react";
 import Link from "next/link";

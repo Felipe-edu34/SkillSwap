@@ -1,3 +1,13 @@
+/**
+ * ============================================================================
+ * PÁGINA INICIAL / LANDING PAGE INSTITUCIONAL (Rota: /)
+ * Referência Pedagógica: Receita 13 (Next.js: aplicação e páginas)
+ * ============================================================================
+ * Server Component raiz que verifica se o usuário já possui sessão ativa
+ * (`getCurrentUser`), apresenta a metodologia do SkillSwap em 3 passos com
+ * revelação progressiva (`InfoPopover`) e exibe o exemplo real Felipe <-> Maria.
+ */
+
 import Link from "next/link";
 import {
   BookOpen,

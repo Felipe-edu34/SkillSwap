@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * PÁGINA 404 DEDICADA PARA PERFIS INEXISTENTES (`/profiles/[id]/not-found.tsx`)
+ * ============================================================================
+ * Acionada automaticamente quando `profiles/[id]/page.tsx` invoca `notFound()`.
+ */
+
 import Link from "next/link";
 import { UserX, Compass } from "lucide-react";
 

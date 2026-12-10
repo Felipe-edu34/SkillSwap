@@ -1,3 +1,13 @@
+/**
+ * ============================================================================
+ * PÁGINA DE SUGESTÕES DE MATCH ACADÊMICO (Rota: /matches)
+ * Referência Pedagógica: Receitas 16, 19 e 23 (Server + Consumo API Própria)
+ * ============================================================================
+ * Server Component protegido que executa `computeMatchesForUser(user.id)` no
+ * servidor, divide os resultados entre Reciprocidade Direta (A <-> B) e
+ * Mentores Complementares por Área, e embute o inspetor `<MatchesApiVerifier />`.
+ */
+
 import Link from "next/link";
 import { requireCurrentUser } from "@/lib/auth";
 import { computeMatchesForUser } from "@/lib/matching";
@@ -17,6 +27,7 @@ export const metadata = {
 };
 
 export default async function MatchesPage() {
+  // Extrai o estudante autenticado e calcula seu ranking de compatibilidade
   const user = await requireCurrentUser();
   const { userReady, userTeachSkills, userLearnSkills, matches } =
     await computeMatchesForUser(user.id);

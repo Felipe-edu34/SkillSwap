@@ -1,3 +1,13 @@
+/**
+ * ============================================================================
+ * PÁGINA DO PAINEL PEDAGÓGICO DE TROCAS (Rota: /exchanges)
+ * Referência Pedagógica: Receitas 16, 20 e Máquina de 6 Estados
+ * ============================================================================
+ * Server Component protegido que busca todas as trocas em que o usuário logado
+ * é solicitante ou receptor, calcula indicadores e organiza as listas em 3 abas
+ * (Recebidas, Enviadas e Histórico) delegadas ao Client Component `<ExchangesTabs />`.
+ */
+
 import { requireCurrentUser } from "@/lib/auth";
 import prisma from "@/lib/prisma";
 import ExchangesTabs from "@/components/exchanges/ExchangesTabs";
@@ -12,6 +22,7 @@ export const metadata = {
 export default async function ExchangesPage() {
   const user = await requireCurrentUser();
 
+  // Busca todas as trocas em que o estudante participa (como solicitante ou receptor)
   const exchanges = await prisma.exchange.findMany({
     where: {
       OR: [{ requesterId: user.id }, { receiverId: user.id }],

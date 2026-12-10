@@ -1,5 +1,16 @@
 "use server";
 
+/**
+ * ============================================================================
+ * SERVER ACTIONS DE AUTENTICAÇÃO (Cadastro, Login e Logout)
+ * Referência Pedagógica: Receita 20 (Server Actions com "use server")
+ * ============================================================================
+ * Centraliza todas as mutações de acesso no servidor:
+ * - Valida os dados de entrada com Zod (`registerSchema` / `loginSchema`).
+ * - Gera e verifica hashes de senha com `bcryptjs` (nunca salva senha pura).
+ * - Grava/remove o token JWT assinado (`jose`) em cookie `HttpOnly`.
+ */
+
 import bcrypt from "bcryptjs";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
@@ -13,10 +24,14 @@ export interface AuthActionState {
   fieldErrors?: Record<string, string[] | undefined>;
 }
 
+/**
+ * Cadastra um novo estudante/mentor, cria sua sessão JWT HttpOnly e redireciona para /skills.
+ */
 export async function registerAction(
   _prevState: AuthActionState,
   formData: FormData
 ): Promise<AuthActionState> {
+  // Coordenadas opcionais capturadas via Browser Geolocation API no formulário
   const rawLat = formData.get("latitude");
   const rawLng = formData.get("longitude");
 
@@ -50,6 +65,7 @@ export async function registerAction(
   } = parsed.data;
 
   try {
+    // Impede cadastro duplicado com o mesmo e-mail
     const existing = await prisma.user.findUnique({
       where: { email },
       select: { id: true },
@@ -61,6 +77,7 @@ export async function registerAction(
       };
     }
 
+    // Gera hash seguro da senha com custo 10 (bcryptjs)
     const passwordHash = await bcrypt.hash(password, 10);
 
     const createdUser = await prisma.user.create({
@@ -76,6 +93,7 @@ export async function registerAction(
       },
     });
 
+    // Inicia sessão autenticada imediatamente gravando o cookie HttpOnly
     await setSessionCookie({
       sub: createdUser.id,
       name: createdUser.name,
@@ -90,10 +108,14 @@ export async function registerAction(
     };
   }
 
+  // Invalida o cache do layout raiz para refletir o usuário logado (Receita 21)
   revalidatePath("/", "layout");
   redirect("/skills");
 }
 
+/**
+ * Autentica um estudante existente comparando o hash bcrypt e grava o cookie de sessão.
+ */
 export async function loginAction(
   _prevState: AuthActionState,
   formData: FormData
@@ -124,6 +146,7 @@ export async function loginAction(
       };
     }
 
+    // Compara a senha digitada com o hash salvo no PostgreSQL
     const passwordValid = await bcrypt.compare(password, user.passwordHash);
     if (!passwordValid) {
       return {
@@ -146,6 +169,7 @@ export async function loginAction(
   }
 
   revalidatePath("/", "layout");
+  // Evita Open Redirect garantindo que callbackUrl seja um caminho interno relativo
   const safeRedirect =
     callbackUrl.startsWith("/") && !callbackUrl.startsWith("//")
       ? callbackUrl
@@ -153,6 +177,9 @@ export async function loginAction(
   redirect(safeRedirect);
 }
 
+/**
+ * Encerra a sessão removendo o cookie HttpOnly e redireciona para /login.
+ */
 export async function logoutAction(): Promise<void> {
   await clearSessionCookie();
   revalidatePath("/", "layout");

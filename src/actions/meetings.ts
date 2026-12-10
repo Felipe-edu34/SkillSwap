@@ -1,5 +1,15 @@
 "use server";
 
+/**
+ * ============================================================================
+ * SERVER ACTIONS DA AGENDA ACADÊMICA DE ENCONTROS (/calendar)
+ * Referência Pedagógica: Receita 20 (Server Actions) + Integração Google Calendar
+ * ============================================================================
+ * Agenda sessões ONLINE (link da sala) ou PRESENCIAIS (local + GPS) para trocas
+ * confirmadas ou em andamento, sincronizando com o Google Calendar e promovendo
+ * automaticamente trocas `CONFIRMADA` para `EM_ANDAMENTO`.
+ */
+
 import { revalidatePath } from "next/cache";
 import prisma from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";

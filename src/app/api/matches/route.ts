@@ -1,3 +1,12 @@
+/**
+ * ============================================================================
+ * API PRÓPRIA — MOTOR DE COMPATIBILIDADE (GET /api/matches)
+ * Referência Pedagógica: Receitas 19 (Route Handlers) e 23 (API com Banco)
+ * ============================================================================
+ * Expõe o algoritmo de match em formato JSON para consumo via `fetch()` pelo
+ * navegador (`MatchesApiVerifier.tsx`) ou clientes externos, exigindo sessão JWT.
+ */
+
 import { NextRequest } from "next/server";
 import { getCurrentUser } from "@/lib/auth";
 import { computeMatchesForUser } from "@/lib/matching";

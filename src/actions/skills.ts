@@ -1,5 +1,16 @@
 "use server";
 
+/**
+ * ============================================================================
+ * SERVER ACTIONS DE COMPETÊNCIAS — CRUD COMPLETO (/skills)
+ * Referência Pedagógica: Receita 20 (Server Actions) + Receita 21 (revalidatePath)
+ * ============================================================================
+ * Implementa as operações Create, Update e Delete sobre a tabela `UserSkill`:
+ * - Extrai o usuário autenticado estritamente da sessão no servidor.
+ * - Valida os dados recebidos com Zod (`userSkillCreateSchema` / `userSkillUpdateSchema`).
+ * - Garante propriedade do registro antes de editar ou remover.
+ */
+
 import { revalidatePath } from "next/cache";
 import prisma from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
