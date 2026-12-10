@@ -228,6 +228,11 @@ Na tela **`/login`**, você pode clicar diretamente nos botões de **Acesso Ráp
 | **Rafael Mendoza** | `rafael@skillswap.edu.br` | Relações Internacionais — UnB | Espanhol, Redação Acadêmica | Banco de Dados SQL |
 | **Helena Duarte** | `helena@skillswap.edu.br` | Ciência de Dados & Música — USP | Estatística Aplicada, Violão | Espanhol, Inglês |
 
+### Deploy Online (Supabase + Vercel)
+1. **Banco na Nuvem (Supabase):** configure `DATABASE_URL` (Transaction Pooler porta `6543` com `?pgbouncer=true`) e `DIRECT_URL` (Session Pooler porta `5432`).
+   - *Alternativa para redes com bloqueio nas portas 5432/6543 (ex.: Wi-Fi universitário):* copie e execute [`prisma/supabase_init.sql`](./prisma/supabase_init.sql) diretamente no **SQL Editor** do painel web do Supabase (via HTTPS `443`) para criar todas as tabelas e popular o seed em 1 clique.
+2. **Hospedagem (Vercel):** importe o repositório do GitHub e adicione `DATABASE_URL`, `DIRECT_URL` e `JWT_SECRET` em **Environment Variables**. O script `"build": "prisma generate && next build"` cuida da geração automática do Prisma Client no deploy.
+
 ### Comandos Úteis Adicionais
 - `npm run db:studio` — Abre a interface visual do **Prisma Studio** para inspecionar as tabelas do PostgreSQL no navegador.
 - `npm run db:seed` — Restaura o banco de dados para o estado inicial de demonstração.
@@ -237,7 +242,7 @@ Na tela **`/login`**, você pode clicar diretamente nos botões de **Acesso Ráp
 
 ## 🤖 8. Registro de Interações com a IA (Prompts do Desenvolvimento)
 
-O desenvolvimento do **SkillSwap** foi conduzido de forma incremental com auxílio de Inteligência Artificial, estruturado a partir de um **prompt arquitetural inicial em 4 fases** seguido de refinamentos técnicos para aderência às **Receitas 13 a 23**, execução local e versionamento modular.
+O desenvolvimento do **SkillSwap** foi conduzido de forma incremental com auxílio de Inteligência Artificial, estruturado a partir de um **prompt arquitetural inicial em 4 fases** seguido de refinamentos técnicos para aderência às **Receitas 13 a 23**, execução local, redesign acessível e deploy em nuvem.
 
 | Etapa | Resumo do Prompt | Principais Entregas |
 | :--- | :--- | :--- |
@@ -249,6 +254,7 @@ O desenvolvimento do **SkillSwap** foi conduzido de forma incremental com auxíl
 | **6. Documentação & Execução** | Pedidos de comentários didáticos, README completo, execução local e commits separados por módulo | Ajustes de compatibilidade Next 15/React 19, porta Docker `5433`, `README.md` completo e histórico Git modularizado |
 | **7. Redesign UI/UX & Acessibilidade (Terroso)** | Redesign visual completo com glassmorphism, fontes `Inter` + `Plus Jakarta Sans` (SIL OFL), paleta terrosa e WCAG 2.2 AA/AAA | Tokens em `tailwind.config.ts`/`globals.css`, `ThemeToggle.tsx`, WAI-ARIA Tabs/Stepper/Modais, ícones não cromáticos e 7 commits na branch inicial |
 | **8. Paleta Azul/Verde & Revelação Progressiva** | Migração para paleta calma azul/verde para estudos, redução de texto, foco em ícones e detalhes sob demanda (`hover` + `(i)`) | `InfoPopover.tsx`, tokens azul/verde (`brand`/`sage`/`amber`), simplificação visual de todas as telas e consolidação na branch `ui-redesign` |
+| **9. Refinamento UX & Deploy Supabase/Vercel** | Padronização de comentários em 100% dos arquivos, melhoria de UX no filtro de `/matches` e integração com Supabase Cloud + Vercel | Cabeçalhos didáticos em todos os módulos, filtro amigável em `MatchesApiVerifier.tsx`, `directUrl` no Prisma e `prisma/supabase_init.sql` |
 
 📄 **Leia o registro completo (incluindo o prompt inicial na íntegra e cada etapa detalhada) em:** [`docs/INTERACOES_IA.md`](./docs/INTERACOES_IA.md)
 

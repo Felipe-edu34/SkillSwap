@@ -241,3 +241,19 @@ O projeto foi conduzido por meio de **engenharia de prompt estruturada e entrega
   5. `55c5326` — `feat(discover): aplicar paleta azul/verde, icones e revelacao progressiva em matches, catalogo e perfis`
   6. `3c05675` — `feat(exchanges): simplificar painel de trocas, stepper de 6 etapas e avaliacoes com popovers`
   7. `0ecead4` — `feat(calendar): atualizar agenda academica com paleta azul/verde e detalhes sob demanda`
+
+---
+
+### Interação 12 — Comentários em 100% do Código, Refinamento de UX em `/matches` e Integração Supabase + Vercel
+
+**Prompts utilizados:**
+> tem algumas paginas que nao tem os comentarios que eu pedi / tem alguns arquivos que nao tem os comentarios
+
+> essa parte de consulta nao precisa tem a fontr do arquivo voce nao acha, mude isso ai
+
+> gostaria de intregar esses sistema ao supabase para colocar ele online e conseguir acessar o banco de dados / o site ja esta no versel faça as altereçoes e depois os commits para mandar para o git hub e atualizar la
+
+**Principais resultados gerados pela IA:**
+- **Documentação interna completa:** auditoria e adição de cabeçalhos e comentários didáticos em português nos 44 arquivos `.ts`/`.tsx` restantes (cobrindo 100% da base de código com referências às Receitas 13 a 23).
+- **Refinamento de UX em `/matches` (`MatchesApiVerifier.tsx`):** substituição dos rótulos técnicos de desenvolvedor (`Endpoint GET /api/matches` / `Consultar JSON`) por um controle voltado ao estudante (**"Filtrar por compatibilidade"** com links diretos aos perfis), preservando integralmente o consumo client-side via `fetch('/api/matches?minScore=...')` (Receita 23).
+- **Integração com Supabase Cloud & Deploy na Vercel:** configuração de `directUrl = env("DIRECT_URL")` em `prisma/schema.prisma` (suporte oficial ao Supavisor Transaction Pooler na porta `6543` + Session Pooler na porta `5432`), atualização do `.env.example` e criação de `prisma/supabase_init.sql` para inicialização completa das tabelas e do seed direto pelo SQL Editor do Supabase (via HTTPS `443`, contornando bloqueios de firewall em redes restritas).
